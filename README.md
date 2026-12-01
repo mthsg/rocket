@@ -154,4 +154,4 @@ The skill is written in English. Claude answers in the language you write in, an
 
 [Apache License, Version 2.0](LICENSE). You may use, modify and redistribute rocket, including inside a company and in a commercial product or service. When you redistribute it, keep the licence and the [NOTICE](NOTICE), say where it comes from (Mathieu Seguy, rocket.pm) and mark the files you changed. The licence gives no right to the name "rocket" or to rocket.pm (section 6).
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions, feedback and ideas: [Discussions](https://github.com/mthsg/rocket/discussions). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).

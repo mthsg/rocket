@@ -1,0 +1,30 @@
+# Every file this repository may hold, checked by scripts/publish.sh before a release.
+#
+# One shell glob per line, matched against the path of every versioned file (`*` also crosses `/`).
+# A versioned file that matches no line stops the release with its name: a guard against an internal
+# file committed by mistake. Workshop notes, test workspaces and anything about real companies never
+# enter this repository.
+#
+# What goes into rocket.zip is decided by scripts/build-zip.sh (SKILL.md, README, LICENSE, NOTICE,
+# reference/, templates/) and checked by scripts/publish.sh against this commit.
+
+# The skill
+SKILL.md
+reference/*
+templates/*
+
+# Around the skill
+README.md
+LICENSE
+NOTICE
+CHANGELOG.md
+CONTRIBUTING.md
+method.lock.json
+.gitignore
+publish.allow
+scripts/build-zip.sh
+scripts/canon_check.py
+scripts/publish.sh
+scripts/run_scenarios.sh
+docs/evals/*
+docs/release/*
