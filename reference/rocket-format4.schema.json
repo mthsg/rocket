@@ -1,0 +1,2544 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://launchpad.rocket.pm/schemas/rocket/4",
+ "title": "rocket exchange format 4: the .rocket file",
+ "description": "Two shapes: $defs/manifest for manifest.json, $defs/entry for each line of entries.jsonl. The rules that a schema cannot say (merge, passage, labels, file) are in exchange/format4-rules.json. Format 3 (rocket-project.schema.json) stays readable for migration.",
+ "anyOf": [
+  {
+   "$ref": "#/$defs/manifest"
+  },
+  {
+   "$ref": "#/$defs/entry"
+  }
+ ],
+ "$defs": {
+  "manifest": {
+   "type": "object",
+   "description": "manifest.json of a .rocket file.",
+   "required": [
+    "format",
+    "format_version",
+    "project_id",
+    "exported_at",
+    "exported_by",
+    "files"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "format": {
+     "const": "rocket"
+    },
+    "format_version": {
+     "const": 4
+    },
+    "project_id": {
+     "$ref": "#/$defs/project_id"
+    },
+    "workspace": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200,
+     "description": "The workspace or skill folder of origin, as the exporting tool names it. Optional."
+    },
+    "exported_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "exported_by": {
+     "type": "object",
+     "required": [
+      "tool"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "tool": {
+       "enum": [
+        "rocket-skill",
+        "launchpad",
+        "canon"
+       ],
+       "description": "canon: the reference migration (canon.py migrate4)."
+      },
+      "version": {
+       "type": "string",
+       "maxLength": 100
+      }
+     }
+    },
+    "files": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 10002,
+     "items": {
+      "type": "object",
+      "required": [
+       "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "path": {
+        "type": "string",
+        "pattern": "^(entries\\.jsonl|project\\.sqlite|files/[0-7][0-9A-HJKMNP-TV-Z]{25})$"
+       },
+       "size": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Bytes. Optional: written by a tool that has code."
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "Optional, never needed."
+       }
+      }
+     },
+     "description": "Every file of the zip but manifest.json itself."
+    },
+    "copied_from": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "project_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "project_id": {
+       "$ref": "#/$defs/project_id"
+      },
+      "date": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      }
+     },
+     "description": "Set by 'duplicate' only: the project this one was copied from (format4-rules.json, workspaces)."
+    },
+    "legacy_project_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": "Earlier project identifiers: the format 3 project.uid, and the project_id set aside when two copies were recognised as the same project (format4-rules.json, workspaces.same_project)."
+    },
+    "migrated_from": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "format_version": {
+       "enum": [
+        1,
+        2,
+        3
+       ]
+      },
+      "origin": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "revision": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     },
+     "description": "Optional. Carried by the output of a migration (canon.py migrate4) and by the first export of a tool that follows a migration, never by the exports after it: the format, copy and revision of the file migrated. Information only (format4-rules.json, file.manifest)."
+    }
+   }
+  },
+  "entry": {
+   "type": "object",
+   "description": "One line of entries.jsonl. The envelope is common to every type; content depends on type. The envelope is strict: a field it does not know sets the entry aside, shown. In content, a field the schema does not know is kept and passed on as it is, never interpreted, and counts in the comparison (format4-rules.json, entry.unknown_fields); the known fields are checked strictly.",
+   "required": [
+    "id",
+    "type",
+    "project_id",
+    "created_at",
+    "created_by",
+    "origin",
+    "rev",
+    "content"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/ulid",
+     "description": "Fixed once by the tool that creates the entry, never changed. Not a digest of the content."
+    },
+    "type": {
+     "enum": [
+      "project",
+      "company",
+      "bible",
+      "sub_object",
+      "idea",
+      "gate",
+      "decision",
+      "checkpoint",
+      "item",
+      "hypothesis",
+      "question",
+      "owner",
+      "plan_line",
+      "deliverable",
+      "audit",
+      "to_confirm",
+      "no_longer_holds"
+     ]
+    },
+    "project_id": {
+     "$ref": "#/$defs/project_id"
+    },
+    "created_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "created_by": {
+     "$ref": "#/$defs/person"
+    },
+    "origin": {
+     "enum": [
+      "skill",
+      "launchpad",
+      "unknown"
+     ],
+     "description": "The tool that created the entry. unknown: an inherited entry whose tool nothing says, never guessed from the tool that wrote the file migrated (format4-rules.json, migration.envelope). No rule reads origin."
+    },
+    "rev": {
+     "$ref": "#/$defs/rev"
+    },
+    "parent_rev": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/rev"
+      }
+     ],
+     "description": "The rev this version was written from. Null or absent at creation."
+    },
+    "history": {
+     "type": "array",
+     "maxItems": 64,
+     "items": {
+      "$ref": "#/$defs/rev"
+     },
+     "description": "The earlier revs of this entry known here, oldest first, without the current rev. At most 64: the oldest go first."
+    },
+    "updated_at": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/timestamp"
+      }
+     ],
+     "description": "Display only, never used to decide."
+    },
+    "updated_by": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/person"
+      }
+     ],
+     "description": "Display only, never used to decide."
+    },
+    "withdrawn": {
+     "$ref": "#/$defs/withdrawn"
+    },
+    "supersedes": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ],
+     "description": "Decision and checkpoint only: the entry of the same type this one replaces."
+    },
+    "legacy_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": "Earlier identifiers (DEC-S12, CP-L4, D-invest-S2, D07-3, item:case.who_pays, an id of invalid form replaced at import), kept for ever. An id replaced because it was taken twice is written dup:<id> and never serves to match (format4-rules.json, merge.matching); so is the inherited number (dup:DEC-7) of a decision or checkpoint absent from the base of a migration against a base (migration.base_first)."
+    },
+    "legacy_origin": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "format_version": {
+       "enum": [
+        1,
+        2,
+        3
+       ]
+      },
+      "tool": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "origin": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "revision": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     },
+     "description": "Set by the migration on every inherited entry, never removed: the format, tool, copy and revision of the file migrated. It says the entry is inherited (format4-rules.json, merge.matching); legacy_ids alone does not."
+    },
+    "content": {
+     "type": "object"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "Optional, written only by a tool that has code. Never a key, never needed to merge (format4-rules.json, entry.sha256)."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "project"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_project"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "company"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_company"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "bible"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_bible"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "sub_object"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_sub_object"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "idea"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_idea"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "gate"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_gate"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "decision"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_decision"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "checkpoint"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_checkpoint"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "item"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_item"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "hypothesis"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_hypothesis"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "question"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_question"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "owner"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_owner"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "plan_line"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_plan_line"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "deliverable"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_deliverable"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "audit"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_audit"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "to_confirm"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_to_confirm"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "no_longer_holds"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/$defs/content_no_longer_holds"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "not": {
+       "properties": {
+        "type": {
+         "enum": [
+          "decision",
+          "checkpoint"
+         ]
+        }
+       },
+       "required": [
+        "type"
+       ]
+      }
+     },
+     "then": {
+      "not": {
+       "required": [
+        "supersedes"
+       ],
+       "properties": {
+        "supersedes": {
+         "$ref": "#/$defs/ulid"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "ulid": {
+   "type": "string",
+   "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+   "description": "A ULID: 26 characters, Crockford base 32 in capitals (0-9 and A-Z without I, L, O, U), the first one 0 to 7. Example: 01JD3X7K9QW2M5N8P4R6T0V2YZ."
+  },
+  "rev": {
+   "type": "string",
+   "pattern": "^[0-9A-Za-z_-]{8,40}$",
+   "description": "A version of an entry: a ULID by preference, or 8 to 40 characters among letters, digits, '-' and '_'. Drawn at random at each write. Example: k3v9x2pa."
+  },
+  "timestamp": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$",
+   "description": "UTC, ISO 8601, seconds or milliseconds: 2026-11-15T09:30:00Z."
+  },
+  "project_id": {
+   "type": "string",
+   "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+   "description": "A ULID, for a new project and for a migrated one alike (a format 3 project.uid goes to the manifest's legacy_project_ids): the file name never carries typed text (format4-rules.json, file.name, migration.envelope)."
+  },
+  "person": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[0-9A-Za-z_.:@-]{1,64}$",
+     "description": "A Launchpad account, or a local identifier drawn once by the skill and kept in PMM.md. 'legacy' for an entry migrated from format 1, 2 or 3."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   }
+  },
+  "withdrawn": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "date"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "same_as": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ],
+     "description": "Set when the entry is withdrawn as the same entry as another one, which is kept: the id of that entry (format4-rules.json, passage.same_entry)."
+    }
+   },
+   "description": "Null or absent: the entry holds. An entry withdrawn keeps travelling in every export."
+  },
+  "date_or_null": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "string",
+     "format": "date"
+    }
+   ]
+  },
+  "nature": {
+   "enum": [
+    null,
+    "fact",
+    "hypothesis",
+    "opinion"
+   ]
+  },
+  "outcome": {
+   "enum": [
+    null,
+    "study",
+    "merge",
+    "park",
+    "drop",
+    "established",
+    "established in part",
+    "not established",
+    "pursue",
+    "reshape",
+    "stop",
+    "nothing new",
+    "build",
+    "buy",
+    "partner",
+    "mix",
+    "go",
+    "no-go",
+    "hold",
+    "roll back",
+    "scale",
+    "iterate",
+    "pivot",
+    "maintain",
+    "sunset",
+    "expand",
+    "continue",
+    "accelerate",
+    "fix"
+   ],
+   "description": "The union of every outcome of the journey matrix, plus legacy values that a recorded decision may carry and that are never rewritten: 'continue', 'accelerate', 'fix' and 'stop' on a review (now scale, iterate, pivot, maintain, sunset). Legacy values are read and displayed, never proposed for a new decision; the matrix's legacy_outcomes gives how they display. The first-reading outcome 'expand' (widen the rollout) keeps its name: it is not the competence of the same key (decided by the author)."
+  },
+  "due": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "relative_day": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Days from D0: -42, 0, 30. A week-based work-back (T-8) is exported in days (-56)."
+    },
+    "text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "'not set', or the wording when it is neither a date nor a day."
+    }
+   }
+  },
+  "handled_by": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    }
+   }
+  },
+  "text_entry": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "A piece of text with its status. Nature null means 'not stated'.",
+   "properties": {
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nature": {
+     "$ref": "#/$defs/nature"
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "content_project": {
+   "type": "object",
+   "description": "The project itself: one entry per file. Its project_id is the envelope's project_id (format 3 project.uid).",
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "slug": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string",
+     "description": "Language code of the project's deliverables: en, fr, or any other."
+    },
+    "object": {
+     "enum": [
+      "new product",
+      "feature",
+      "evolution",
+      "offer change",
+      "segment entry",
+      "repositioning",
+      "whole product"
+     ]
+    },
+    "object_sentence": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "candidate_path": {
+     "enum": [
+      null,
+      "to buy",
+      "to partner"
+     ]
+    },
+    "confidentiality": {
+     "type": "object",
+     "properties": {
+      "level": {
+       "enum": [
+        "open",
+        "inside the company only",
+        "restricted"
+       ]
+      },
+      "code_name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "who_may_know": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "context_profile": {
+     "type": "object",
+     "description": "Free text per line; expected values are listed in the skill (templates/project.md). Mixed profiles allowed.",
+     "properties": {
+      "ownership": {
+       "$ref": "#/$defs/text_entry"
+      },
+      "regulated_activity": {
+       "$ref": "#/$defs/text_entry"
+      },
+      "revenue": {
+       "$ref": "#/$defs/text_entry"
+      },
+      "customer": {
+       "$ref": "#/$defs/text_entry"
+      },
+      "route": {
+       "$ref": "#/$defs/text_entry"
+      }
+     }
+    },
+    "stage": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7,
+     "description": "The stage the project stands at: the stage of the first decision not yet taken."
+    },
+    "decision_expected": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "what_exists": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "tier": {
+     "type": "object",
+     "properties": {
+      "proposed": {
+       "enum": [
+        null,
+        1,
+        2,
+        3
+       ]
+      },
+      "frozen": {
+       "enum": [
+        null,
+        1,
+        2,
+        3
+       ]
+      },
+      "frozen_on": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "For a conditional tier: '1 if the path is to buy'."
+      }
+     }
+    },
+    "state": {
+     "enum": [
+      "active",
+      "parked",
+      "stopped",
+      "closed"
+     ],
+     "description": "Derived, not a value of the skill: the skill computes it at export from the gate decisions (park, stop, or closed after the last stage the project covers); Launchpad stores it."
+    },
+    "timing": {
+     "type": "object",
+     "properties": {
+      "d0": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "d0_note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "decision_due": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "next_review": {
+       "$ref": "#/$defs/date_or_null"
+      }
+     }
+    },
+    "decision_roles": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "decision"
+      ],
+      "properties": {
+       "decision": {
+        "type": "string",
+        "description": "each gate; the solution; going to market; price and entitlements; announcement date; purchase or negotiation lead; certification of the measure"
+       },
+       "decides": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "recommends": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "nature": {
+        "$ref": "#/$defs/nature"
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "source": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "stages": {
+     "type": "object",
+     "required": [
+      "from",
+      "to"
+     ],
+     "description": "The stages the project travels, 0 to 7. A project that came in through triage starts where it was framed (often 1): the idea travels in origin_idea, not as stage 0. Launchpad always writes it. Upgrading a format 1 file deduces it from pillars: from is the first stage of the first pillar selected, to the last stage of the last pillar selected (Understand = 1 to 2, Shape = 3 to 4, Launch = 5 to 6, Grow = 7).",
+     "properties": {
+      "from": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      },
+      "to": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      }
+     }
+    }
+   }
+  },
+  "content_company": {
+   "type": "object",
+   "description": "Only what this project needs from PMM.md (format 3 company).",
+   "properties": {
+    "offer": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "segments": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "routes": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "alternatives": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "strategic_tension": {
+     "$ref": "#/$defs/text_entry"
+    },
+    "lexicon": {
+     "$ref": "#/$defs/text_entry"
+    }
+   }
+  },
+  "content_bible": {
+   "type": "object",
+   "description": "The launch bible's control block (format 3 bible).",
+   "properties": {
+    "version": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "version_status": {
+     "enum": [
+      null,
+      "draft",
+      "validated",
+      "approved",
+      "live",
+      "superseded"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "link": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "no"
+      ],
+      "properties": {
+       "no": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 22
+       },
+       "status": {
+        "enum": [
+         null,
+         "not started",
+         "drafting",
+         "validated"
+        ]
+       },
+       "owner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "due": {
+        "$ref": "#/$defs/due"
+       },
+       "link": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Only when the object profile rewrites the section's title."
+       },
+       "built_from": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Only when the object profile rewrites what the section is built from."
+       }
+      }
+     }
+    }
+   }
+  },
+  "content_sub_object": {
+   "type": "object",
+   "required": [
+    "key",
+    "label"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[A-Z]$|^S-[0-9]+$"
+    },
+    "label": {
+     "type": "string"
+    }
+   }
+  },
+  "content_idea": {
+   "type": "object",
+   "description": "The idea of origin (format 3 origin_idea); its IDEA-<origin><n> goes to legacy_ids.",
+   "properties": {
+    "verdict": {
+     "enum": [
+      null,
+      "study",
+      "merge",
+      "park",
+      "drop"
+     ]
+    },
+    "original_wording": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "brought_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    }
+   }
+  },
+  "content_gate": {
+   "type": "object",
+   "required": [
+    "type",
+    "status"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "business_case",
+      "path",
+      "offer",
+      "go_no_go",
+      "review"
+     ],
+     "description": "Named by what it decides. Format 1: understand, shape_path, shape_offer, launch, grow; a format 1 'shape' gate becomes a path gate with in_question false plus an offer gate that carries its status, recommendation, missing inputs, risks, stop criteria and blind spots."
+    },
+    "seq": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Review gates recur: 1 = D+30, 2 = D+60, ... Only on review."
+    },
+    "file": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "business_case: gate-business-case.md; path and offer: both in gate-offer-decision.md; go_no_go: gate-go-no-go.md; review: gate-growth-review.md, one file per review when they repeat. Path and offer share one file, so one deliverable status for two gates: it is the offer gate's."
+    },
+    "status": {
+     "enum": [
+      "not started",
+      "draft",
+      "in progress",
+      "awaiting inputs",
+      "ready for decision",
+      "decided",
+      "reopened"
+     ],
+     "description": "'skipped' no longer exists: a gate outside the project's stages is omitted. An open review is 'in progress' with open_review set."
+    },
+    "status_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "conditional_on": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "decider": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "asked_for": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "recommendation": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "outcome": {
+       "$ref": "#/$defs/outcome"
+      },
+      "text": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "would_change_it": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "by_sub_object": {
+       "type": "array",
+       "description": "Business case gate only.",
+       "items": {
+        "type": "object",
+        "required": [
+         "sub_object"
+        ],
+        "properties": {
+         "sub_object": {
+          "type": "string"
+         },
+         "outcome": {
+          "$ref": "#/$defs/outcome"
+         },
+         "text": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "would_change_it": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "missing_inputs": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "risks": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stop_criteria": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "blind_spots": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stage": {
+     "enum": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "description": "The stage this gate ends."
+    },
+    "in_question": {
+     "type": "boolean",
+     "description": "Path gate only. Absent or true by default. False when the path is not discussed (most features: build): the gate still carries the path retained and why nothing lighter would do, in recommendation.outcome and recommendation.text, and is decided with the offer. It becomes true again, on the same entry, when the path comes into question."
+    },
+    "open_review": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Review gate only. 'We do not know yet' is not an outcome: the review stays open (status in progress, no entry in decisions[]) with a measure, a threshold and a reread date, and the approved plan carries on as it is. It closes later by an ordinary decision with one of the review outcomes. All three fields are required: without them it is the 'decide later' the method forbids.",
+     "required": [
+      "measure",
+      "threshold",
+      "reread_date"
+     ],
+     "properties": {
+      "measure": {
+       "type": "string",
+       "minLength": 1
+      },
+      "threshold": {
+       "type": "string",
+       "minLength": 1
+      },
+      "reread_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "threshold_set_at_review": {
+       "type": "boolean",
+       "description": "True when no threshold was set before D0: the review set it, and the first reading is the baseline. Absent or false: the threshold was set before the launch."
+      },
+      "baseline": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "The first reading taken as the baseline, when threshold_set_at_review is true."
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "content_decision": {
+   "type": "object",
+   "description": "Never modified once written: a correction is a new decision whose supersedes names this one. Only the envelope's withdrawn may be set later.",
+   "required": [
+    "kind",
+    "outcome",
+    "by",
+    "date"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "triage",
+      "gate",
+      "stage6",
+      "tier_frozen",
+      "bible_change"
+     ],
+     "description": "The stage 1 checkpoint is not a decision: it travels as item problem.checkpoint. stage6 is the first reading after the go; it overlaps the item entry.first_reading on purpose, like triage.study_envelope and decisions[kind=triage].envelope: the item is the field of the stage, the decision is the log. A decision only inferred by the skill is not exported."
+    },
+    "gate": {
+     "enum": [
+      null,
+      "business_case",
+      "path",
+      "offer",
+      "go_no_go",
+      "review"
+     ]
+    },
+    "gate_seq": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Only for review: the rank of the review (1 = D+30, 2 = D+60…). Null on every other decision."
+    },
+    "sub_object": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "outcome": {
+     "$ref": "#/$defs/outcome"
+    },
+    "outcome_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Free text when the outcome is not a closed value: the offer retained (the offer gate has no closed outcome), a path mix, a tier."
+    },
+    "fix_kind": {
+     "enum": [
+      null,
+      "product",
+      "message",
+      "offer",
+      "route",
+      "readiness"
+     ],
+     "description": "The kind of change an 'iterate' names (and a legacy 'fix')."
+    },
+    "by": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Who decided."
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "authorises": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "envelope": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "In the decider's words."
+    },
+    "differs": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Null, or the risk accepted when it differs from the recommendation."
+    },
+    "to_change_it": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "settled_by": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Who settled the conflict."
+    },
+    "settled_on": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "format": "date"
+      }
+     ]
+    },
+    "phase": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "For a first reading at stage 6 when the rollout has several phases: the phase it reads, as the project names it."
+    },
+    "reopens": {
+     "type": "integer",
+     "description": "The stage an outcome that reopens one names, as the decider names it: required on 'iterate' (4, 5 or 6) and 'pivot' (1, 3 or 4), absent on every other outcome. The allowed stages are those of outcome_details in journey-matrix.json, stage 7."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "triage"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "study",
+         "merge",
+         "park",
+         "drop"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "gate"
+       },
+       "gate": {
+        "const": "business_case"
+       }
+      },
+      "required": [
+       "kind",
+       "gate"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "pursue",
+         "reshape",
+         "park",
+         "stop"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "gate"
+       },
+       "gate": {
+        "const": "path"
+       }
+      },
+      "required": [
+       "kind",
+       "gate"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "nothing new",
+         "build",
+         "buy",
+         "partner",
+         "mix"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "gate"
+       },
+       "gate": {
+        "const": "go_no_go"
+       }
+      },
+      "required": [
+       "kind",
+       "gate"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "go",
+         "no-go"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "stage6"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "expand",
+         "hold",
+         "roll back"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "gate"
+       },
+       "gate": {
+        "const": "review"
+       }
+      },
+      "required": [
+       "kind",
+       "gate"
+      ]
+     },
+     "then": {
+      "properties": {
+       "outcome": {
+        "enum": [
+         null,
+         "scale",
+         "iterate",
+         "pivot",
+         "maintain",
+         "sunset",
+         "continue",
+         "accelerate",
+         "fix",
+         "stop"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "iterate"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "reopens"
+      ],
+      "properties": {
+       "reopens": {
+        "enum": [
+         4,
+         5,
+         6
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "outcome": {
+        "const": "pivot"
+       }
+      },
+      "required": [
+       "outcome"
+      ]
+     },
+     "then": {
+      "required": [
+       "reopens"
+      ],
+      "properties": {
+       "reopens": {
+        "enum": [
+         1,
+         3,
+         4
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "not": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          "iterate",
+          "pivot"
+         ]
+        }
+       },
+       "required": [
+        "outcome"
+       ]
+      }
+     },
+     "then": {
+      "not": {
+       "required": [
+        "reopens"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "content_checkpoint": {
+   "type": "object",
+   "description": "Never modified once written, like a decision.",
+   "required": [
+    "date",
+    "text"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "seq": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "description": "Display order within its day. Each side may number differently; never an identity."
+    },
+    "stage": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 7
+    },
+    "text": {
+     "type": "string"
+    }
+   }
+  },
+  "content_item": {
+   "type": "object",
+   "required": [
+    "key"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "For custom items."
+    },
+    "stage": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 7
+    },
+    "gate": {
+     "enum": [
+      null,
+      "business_case",
+      "path",
+      "offer",
+      "go_no_go",
+      "review"
+     ]
+    },
+    "gate_seq": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "sub_object": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "enum": [
+      "empty",
+      "in progress",
+      "filled",
+      "not applicable"
+     ],
+     "description": "filled; empty (left empty on purpose, would_settle_it says who can fill it); not applicable; in progress."
+    },
+    "reading": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Closed list given per key in exchange-keys.json. A value the exporter does not recognise is exported as null, with the wording in reading_note."
+    },
+    "reading_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence_score": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 4
+    },
+    "nature": {
+     "enum": [
+      null,
+      "fact",
+      "hypothesis",
+      "opinion"
+     ],
+     "description": "Null means 'not stated'. For an item entered in the skill, an importer keeps null and does not requalify it as a hypothesis to confirm: the To confirm list is the one in to_confirm[]. For an item entered in Launchpad with no nature, the skill writes it as hypothesis, to confirm. A cell with two natures is exported as null, with the wording in source."
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confirm_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confirmed_on": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "would_settle_it": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "link": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "phase": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "For an item of stage 6 when the rollout has several phases: the phase it belongs to. Part of the item's identity with its key and sub_object."
+    }
+   }
+  },
+  "content_hypothesis": {
+   "type": "object",
+   "required": [
+    "statement"
+   ],
+   "properties": {
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "segment, alternative, promise, offer and price, route, date, threshold, owner, or other text."
+    },
+    "statement": {
+     "type": "string"
+    },
+    "nature": {
+     "$ref": "#/$defs/nature"
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "used_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "last_change": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confirmed_on": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "owner_note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "For 'to confirm (Q-4)' on an owner: owner stays null or a name, the remark goes here."
+    }
+   }
+  },
+  "content_question": {
+   "type": "object",
+   "required": [
+    "question"
+   ],
+   "properties": {
+    "rank": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "open": {
+     "type": "boolean"
+    },
+    "question": {
+     "type": "string"
+    },
+    "why": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "default": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "closed_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "answer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "answered_on": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "answered_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "content_owner": {
+   "type": "object",
+   "description": "Who owns an entry (format 3 owners[]): ref_id names the plan line or entry owned.",
+   "properties": {
+    "person": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Null means no owner, which the method asks to flag; 'to confirm' goes in note."
+    },
+    "role": {
+     "enum": [
+      null,
+      "decides",
+      "recommends",
+      "supplies"
+     ]
+    },
+    "since": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ref_id": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ],
+     "description": "The id of the entry this one is about. Null when it names none."
+    },
+    "ref_legacy": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "A format 3 reference the migration could not resolve, kept as written and shown (never rewritten, never dropped)."
+    }
+   }
+  },
+  "content_plan_line": {
+   "type": "object",
+   "description": "A line of the plan: a deliverable D-<key>-n, an asset A-n, an input I-n, a challenge C-n, or a gate line G-*. Its format 3 id and legacy_id go to legacy_ids.",
+   "properties": {
+    "discipline": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[a-z]+(_[a-z]+)*$",
+     "description": "The key of a competence in disciplines.json of the canon, or a retired key (operate), read and never proposed. Never a number."
+    },
+    "type": {
+     "enum": [
+      null,
+      "framing: decision",
+      "framing: analysis",
+      "asset",
+      "input"
+     ],
+     "description": "input is for I-n lines; added to the plan template with project-schema 2."
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "serves_gate": {
+     "enum": [
+      null,
+      "business_case",
+      "path",
+      "offer",
+      "go_no_go",
+      "review"
+     ]
+    },
+    "serves_gate_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "priority": {
+     "enum": [
+      null,
+      "P0",
+      "P1",
+      "P2",
+      "P3"
+     ]
+    },
+    "due": {
+     "$ref": "#/$defs/due"
+    },
+    "pmm_role": {
+     "enum": [
+      null,
+      "owner and autonomous",
+      "owner with support",
+      "supplies the material",
+      "recommends",
+      "not involved"
+     ]
+    },
+    "actors": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status": {
+     "enum": [
+      "to do",
+      "partial",
+      "done",
+      "to refresh",
+      "handled by"
+     ]
+    },
+    "status_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "handled_by": {
+     "$ref": "#/$defs/handled_by"
+    },
+    "current_state": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "content_deliverable": {
+   "type": "object",
+   "required": [
+    "template",
+    "file"
+   ],
+   "properties": {
+    "template": {
+     "enum": [
+      "audit-report",
+      "battlecard",
+      "benefit-ladder",
+      "buying-table",
+      "challenge",
+      "compare",
+      "demand-engine",
+      "discovery-due-diligence",
+      "draft",
+      "evidence-loop",
+      "forces-brief",
+      "gate-business-case",
+      "gate-go-no-go",
+      "gate-growth-review",
+      "gate-offer-decision",
+      "ideas",
+      "investment-line",
+      "launch-bible",
+      "launch-plan",
+      "messaging-house",
+      "motion-design",
+      "offer-decision-note",
+      "plan",
+      "positioning-brief",
+      "pricing-design",
+      "terrain-read",
+      "value-ladder",
+      "win-loss",
+      "project",
+      "pmm"
+     ],
+     "description": "ideas is kept for older files: ideas.md is no longer exported as a deliverable; the idea of the project travels in origin_idea and the triage items."
+    },
+    "file": {
+     "type": "string"
+    },
+    "anchor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "base": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "For a delta refresh."
+    },
+    "status": {
+     "enum": [
+      null,
+      "draft",
+      "in progress",
+      "awaiting inputs",
+      "ready for decision",
+      "decided",
+      "validated",
+      "to refresh",
+      "handled by",
+      "archived",
+      "pending review by the decider"
+     ],
+     "description": "A gate file may carry its gate status here (decided, in progress)."
+    },
+    "status_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "handled_by": {
+     "$ref": "#/$defs/handled_by"
+    },
+    "updated": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "evidence_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Free text: a date, or 'October 2026'."
+    },
+    "conditional_on": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "body": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^files/[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+     "description": "files/<id of this entry> when the deliverable has a body, null otherwise. The body is the file of that name in the .rocket."
+    },
+    "media_type": {
+     "enum": [
+      null,
+      "text/markdown"
+     ],
+     "description": "The format of the body. text/markdown for every body from format 3."
+    }
+   }
+  },
+  "content_audit": {
+   "type": "object",
+   "required": [
+    "date"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scores": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "discipline",
+       "score"
+      ],
+      "properties": {
+       "discipline": {
+        "type": "string",
+        "pattern": "^[a-z]+(_[a-z]+)*$",
+        "description": "The key of a competence, never its number."
+       },
+       "score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+       },
+       "state": {
+        "enum": [
+         null,
+         "done",
+         "partial",
+         "not done"
+        ]
+       },
+       "sub_object": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "derived_from": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Set when the score was copied from a format 2 competence that was split (activate, copied on land and expand): one measure, not two."
+       }
+      }
+     }
+    }
+   }
+  },
+  "content_to_confirm": {
+   "type": "object",
+   "description": "A line of the To confirm list (format 3 to_confirm[]). entry is the text; ref_id the entry it is about.",
+   "required": [
+    "entry"
+   ],
+   "properties": {
+    "entry": {
+     "type": "string"
+    },
+    "where": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "inferred_from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confirm_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ref_id": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ],
+     "description": "The id of the entry this one is about. Null when it names none."
+    },
+    "ref_legacy": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "A format 3 reference the migration could not resolve, kept as written and shown (never rewritten, never dropped)."
+    }
+   }
+  },
+  "content_no_longer_holds": {
+   "type": "object",
+   "description": "A line of the 'No longer holds' section (format 3 withdrawn[]). The withdrawal itself is the envelope's withdrawn field of the entry named by ref_id.",
+   "required": [
+    "date",
+    "what"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "what": {
+     "type": "string"
+    },
+    "why": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "files_annotated": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ref_id": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ],
+     "description": "The id of the entry this one is about. Null when it names none."
+    },
+    "ref_legacy": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "A format 3 reference the migration could not resolve, kept as written and shown (never rewritten, never dropped)."
+    }
+   }
+  }
+ }
+}

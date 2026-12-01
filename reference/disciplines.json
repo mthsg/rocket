@@ -1,0 +1,230 @@
+{
+ "format": "rocket-disciplines",
+ "format_version": 2,
+ "canon_version": "2.3.3",
+ "note": "Canon v2: the map of the twelve competences decided on 2026-11-14. A competence is identified by its key, never by its number: the number is a display order, not the order of the process. Keys follow ^[a-z]+(_[a-z]+)*$. 'operate' is no longer a competence. Only public fields live here: every older name (numbers, slugs, anchors, titles, commands, book v1 chapters) is in legacy-map.json.",
+ "open_points": [
+  {
+   "id": "V2-4",
+   "field": "disciplines[].short",
+   "what": "the verbs of the wheel",
+   "status": "in production on rocket.pm since 2026-11-15"
+  },
+  {
+   "id": "V2-11",
+   "field": "pillars[roll_out].site_path",
+   "what": "the address of the pillar, with a 301 redirect from /launch",
+   "status": "in production on rocket.pm since 2026-11-15"
+  }
+ ],
+ "pillars": [
+  {
+   "key": "understand",
+   "number": 1,
+   "name": "Understand",
+   "axis": "Strategy",
+   "promise": "Read the board before you move a piece.",
+   "site_path": "/understand",
+   "altitude_slug": "understand"
+  },
+  {
+   "key": "shape",
+   "number": 2,
+   "name": "Shape",
+   "axis": "Strategy",
+   "promise": "Tie every opportunity to margin and payback.",
+   "site_path": "/shape",
+   "altitude_slug": "shape"
+  },
+  {
+   "key": "roll_out",
+   "number": 3,
+   "name": "Roll-out",
+   "axis": "Execution",
+   "promise": "Orchestrate the landing, not just the launch.",
+   "site_path": "/roll-out",
+   "altitude_slug": "launch"
+  },
+  {
+   "key": "grow",
+   "number": 4,
+   "name": "Grow",
+   "axis": "Execution",
+   "promise": "Measure the outcome, then move the money.",
+   "site_path": "/grow",
+   "altitude_slug": "growth"
+  }
+ ],
+ "disciplines": [
+  {
+   "key": "market",
+   "number": 1,
+   "pillar": "understand",
+   "title": "Map the Terrain",
+   "short": "Map",
+   "key_line": "Read the market as it is, not as the pitch deck needs it.",
+   "starting_tools": [
+    "The Terrain Read"
+   ],
+   "commands": [
+    "market"
+   ]
+  },
+  {
+   "key": "compete",
+   "number": 2,
+   "pillar": "understand",
+   "title": "Get Ready for a Fight",
+   "short": "Compete",
+   "key_line": "Know every way the buyer can get it done, doing nothing included.",
+   "starting_tools": [
+    "Reading the Real Competitor"
+   ],
+   "commands": [
+    "compete"
+   ]
+  },
+  {
+   "key": "buyers",
+   "number": 3,
+   "pillar": "understand",
+   "title": "Know Who's Paying",
+   "short": "Target",
+   "key_line": "Someone signs, someone recommends, someone blocks.",
+   "starting_tools": [
+    "The Buying Table"
+   ],
+   "commands": [
+    "buyers"
+   ]
+  },
+  {
+   "key": "position",
+   "number": 4,
+   "pillar": "shape",
+   "title": "Own Your Unfair Advantage",
+   "short": "Position",
+   "key_line": "Positioning doesn’t describe the product. It designs the profit.",
+   "starting_tools": [
+    "The Positioning Build",
+    "The Power Audit"
+   ],
+   "commands": [
+    "position",
+    "message"
+   ]
+  },
+  {
+   "key": "distribute",
+   "number": 5,
+   "pillar": "shape",
+   "title": "Design Your Distribution",
+   "short": "Distribute",
+   "key_line": "The best product loses to the best distributed one.",
+   "starting_tools": [
+    "Designing the Motion"
+   ],
+   "commands": [
+    "distribute"
+   ]
+  },
+  {
+   "key": "price",
+   "number": 6,
+   "pillar": "shape",
+   "title": "Design Your Revenue",
+   "short": "Monetize",
+   "key_line": "Charge for what grows when your customer wins.",
+   "starting_tools": [
+    "Designing the Price"
+   ],
+   "commands": [
+    "price"
+   ]
+  },
+  {
+   "key": "launch",
+   "number": 7,
+   "pillar": "roll_out",
+   "title": "Orchestrate the Launch",
+   "short": "Launch",
+   "key_line": "Ready to ship is not ready for market.",
+   "starting_tools": [
+    "The Launch Plan"
+   ],
+   "commands": [
+    "launch"
+   ]
+  },
+  {
+   "key": "demand",
+   "number": 8,
+   "pillar": "roll_out",
+   "title": "Build Your Demand Engine",
+   "short": "Promote",
+   "key_line": "Stop renting your growth at ad auctions.",
+   "starting_tools": [
+    "The Demand Engine"
+   ],
+   "commands": [
+    "demand"
+   ]
+  },
+  {
+   "key": "land",
+   "number": 9,
+   "pillar": "roll_out",
+   "title": "Land the First Value",
+   "short": "Land",
+   "key_line": "Nothing has landed until a customer gets the value.",
+   "starting_tools": [
+    "The First-Value Path"
+   ],
+   "commands": [
+    "land"
+   ]
+  },
+  {
+   "key": "expand",
+   "number": 10,
+   "pillar": "grow",
+   "title": "Expand What Works",
+   "short": "Expand",
+   "key_line": "The money is in the customers you already have.",
+   "starting_tools": [
+    "The Value Ladder"
+   ],
+   "commands": [
+    "expand"
+   ]
+  },
+  {
+   "key": "loop",
+   "number": 11,
+   "pillar": "grow",
+   "title": "Close the Feedback Loop",
+   "short": "Loop",
+   "key_line": "Proof beats opinion, as long as it travels.",
+   "starting_tools": [
+    "The Evidence Loop"
+   ],
+   "commands": [
+    "loop"
+   ]
+  },
+  {
+   "key": "invest",
+   "number": 12,
+   "pillar": "grow",
+   "title": "Invest in What Moves the Business",
+   "short": "Invest",
+   "key_line": "Your roadmap is a budget.",
+   "starting_tools": [
+    "The Investment Board"
+   ],
+   "commands": [
+    "invest"
+   ]
+  }
+ ]
+}

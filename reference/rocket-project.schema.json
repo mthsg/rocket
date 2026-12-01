@@ -1,0 +1,2158 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://launchpad.rocket.pm/schemas/rocket-project/3",
+ "title": "rocket-project, format_version 3",
+ "description": "Exchange file between the rocket skill and Launchpad. One file per project, same shape both ways. Format 3: a competence is identified by its key (disciplines.json of the rocket method canon), never by its number; every identifier a copy creates carries that copy's origin and never changes (DEC-S12, CP-L4; conventions.shared_identifiers). The stage is the unit: a project covers stages, a gate is named by what it decides, a catalogue key is prefixed by its stage. A format 1 or 2 file is upgraded on the way in, through the chain written once in exchange-migration.json. Closed values stay in English. Unknown fields are allowed everywhere and must be kept and returned unchanged by both sides. An importer validates entry by entry: it imports what passes, reports what fails, and never rejects the whole file for one bad entry. A tool that does not know a file's format_version refuses the file with a message; it never guesses.",
+ "type": "object",
+ "required": [
+  "format",
+  "format_version",
+  "method_version",
+  "exported_at",
+  "exported_by",
+  "revision",
+  "project"
+ ],
+ "properties": {
+  "format": {
+   "const": "rocket-project"
+  },
+  "format_version": {
+   "const": 3
+  },
+  "method_version": {
+   "type": "string",
+   "description": "The version of the method the file was written with: the skill's version for a file from the skill, 'canon <version>' for a file from Launchpad."
+  },
+  "exported_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "exported_by": {
+   "type": "object",
+   "required": [
+    "tool"
+   ],
+   "properties": {
+    "tool": {
+     "enum": [
+      "rocket-skill",
+      "launchpad"
+     ]
+    },
+    "version": {
+     "type": "string"
+    },
+    "origin": {
+     "$ref": "#/$defs/origin",
+     "description": "The copy that exports this file. Written by every export from canon 2.0.3; absent from older files and from the output of a migration."
+    }
+   }
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "The number of this export in the series of the exporting copy (exported_by.origin): each copy numbers its own exports. An exported revision is never rewritten: a correction is a new revision (conventions.revisions)."
+  },
+  "based_on_revision": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "description": "Before canon 2.0.3: the revision this export started from, in a series shared by both sides. Read, never written from 2.0.3, which writes based_on instead."
+  },
+  "restricted_export_confirmed": {
+   "type": "boolean",
+   "description": "Must be true when project.confidentiality.level is restricted: the user asked for this export explicitly."
+  },
+  "project": {
+   "type": "object",
+   "required": [
+    "uid",
+    "name"
+   ],
+   "properties": {
+    "uid": {
+     "type": "string",
+     "minLength": 8,
+     "description": "Stable, created by the side where the project is born, and never replaced by the other side. Skill: <slug>-<YYYYMMDD>-<4 chars a-z0-9>."
+    },
+    "slug": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string",
+     "description": "Language code of the project's deliverables: en, fr, or any other."
+    },
+    "object": {
+     "enum": [
+      "new product",
+      "feature",
+      "evolution",
+      "offer change",
+      "segment entry",
+      "repositioning",
+      "whole product"
+     ]
+    },
+    "object_sentence": {
+     "$ref": "#/$defs/entry"
+    },
+    "candidate_path": {
+     "enum": [
+      null,
+      "to buy",
+      "to partner"
+     ]
+    },
+    "confidentiality": {
+     "type": "object",
+     "properties": {
+      "level": {
+       "enum": [
+        "open",
+        "inside the company only",
+        "restricted"
+       ]
+      },
+      "code_name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "who_may_know": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "context_profile": {
+     "type": "object",
+     "description": "Free text per line; expected values are listed in the skill (templates/project.md). Mixed profiles allowed.",
+     "properties": {
+      "ownership": {
+       "$ref": "#/$defs/entry"
+      },
+      "regulated_activity": {
+       "$ref": "#/$defs/entry"
+      },
+      "revenue": {
+       "$ref": "#/$defs/entry"
+      },
+      "customer": {
+       "$ref": "#/$defs/entry"
+      },
+      "route": {
+       "$ref": "#/$defs/entry"
+      }
+     }
+    },
+    "stage": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7,
+     "description": "The stage the project stands at: the stage of the first decision not yet taken."
+    },
+    "decision_expected": {
+     "$ref": "#/$defs/entry"
+    },
+    "what_exists": {
+     "$ref": "#/$defs/entry"
+    },
+    "tier": {
+     "type": "object",
+     "properties": {
+      "proposed": {
+       "enum": [
+        null,
+        1,
+        2,
+        3
+       ]
+      },
+      "frozen": {
+       "enum": [
+        null,
+        1,
+        2,
+        3
+       ]
+      },
+      "frozen_on": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "For a conditional tier: '1 if the path is to buy'."
+      }
+     }
+    },
+    "state": {
+     "enum": [
+      "active",
+      "parked",
+      "stopped",
+      "closed"
+     ],
+     "description": "Derived, not a value of the skill: the skill computes it at export from the gate decisions (park, stop, or closed after the last stage the project covers); Launchpad stores it."
+    },
+    "timing": {
+     "type": "object",
+     "properties": {
+      "d0": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "d0_note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "decision_due": {
+       "$ref": "#/$defs/date_or_null"
+      },
+      "next_review": {
+       "$ref": "#/$defs/date_or_null"
+      }
+     }
+    },
+    "decision_roles": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "decision"
+      ],
+      "properties": {
+       "decision": {
+        "type": "string",
+        "description": "each gate; the solution; going to market; price and entitlements; announcement date; purchase or negotiation lead; certification of the measure"
+       },
+       "decides": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "recommends": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "nature": {
+        "$ref": "#/$defs/nature"
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "source": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "stages": {
+     "type": "object",
+     "required": [
+      "from",
+      "to"
+     ],
+     "description": "The stages the project travels, 0 to 7. A project that came in through triage starts where it was framed (often 1): the idea travels in origin_idea, not as stage 0. Launchpad always writes it. Upgrading a format 1 file deduces it from pillars: from is the first stage of the first pillar selected, to the last stage of the last pillar selected (Understand = 1 to 2, Shape = 3 to 4, Launch = 5 to 6, Grow = 7).",
+     "properties": {
+      "from": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      },
+      "to": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      }
+     }
+    }
+   }
+  },
+  "company": {
+   "type": "object",
+   "description": "Only what this project needs from PMM.md. The skill never rewrites PMM.md from it: it proposes the differences.",
+   "properties": {
+    "offer": {
+     "$ref": "#/$defs/entry"
+    },
+    "segments": {
+     "$ref": "#/$defs/entry"
+    },
+    "routes": {
+     "$ref": "#/$defs/entry"
+    },
+    "alternatives": {
+     "$ref": "#/$defs/entry"
+    },
+    "strategic_tension": {
+     "$ref": "#/$defs/entry"
+    },
+    "lexicon": {
+     "$ref": "#/$defs/entry"
+    }
+   }
+  },
+  "sub_objects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "label"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[A-Z]$|^S-[0-9]+$"
+     },
+     "label": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "origin_idea": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^IDEA-([A-Z][a-z]{0,2})?[0-9]+$",
+     "description": "IDEA-<origin><n>, in the series of the workspace copy (the company's idea register); IDEA-<n> inherited."
+    },
+    "verdict": {
+     "enum": [
+      null,
+      "study",
+      "merge",
+      "park",
+      "drop"
+     ]
+    },
+    "original_wording": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "brought_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    }
+   }
+  },
+  "gates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "status"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "business_case",
+       "path",
+       "offer",
+       "go_no_go",
+       "review"
+      ],
+      "description": "Named by what it decides. Format 1: understand, shape_path, shape_offer, launch, grow; a format 1 'shape' gate becomes a path gate with in_question false plus an offer gate that carries its status, recommendation, missing inputs, risks, stop criteria and blind spots."
+     },
+     "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Review gates recur: 1 = D+30, 2 = D+60, ... Only on review."
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "business_case: gate-business-case.md; path and offer: both in gate-offer-decision.md; go_no_go: gate-go-no-go.md; review: gate-growth-review.md, one file per review when they repeat. Path and offer share one file, so one deliverable status for two gates: it is the offer gate's."
+     },
+     "status": {
+      "enum": [
+       "not started",
+       "draft",
+       "in progress",
+       "awaiting inputs",
+       "ready for decision",
+       "decided",
+       "reopened"
+      ],
+      "description": "'skipped' no longer exists: a gate outside the project's stages is omitted. An open review is 'in progress' with open_review set."
+     },
+     "status_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "conditional_on": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "decider": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "asked_for": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "recommendation": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "outcome": {
+        "$ref": "#/$defs/outcome"
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "would_change_it": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "by_sub_object": {
+        "type": "array",
+        "description": "Business case gate only.",
+        "items": {
+         "type": "object",
+         "required": [
+          "sub_object"
+         ],
+         "properties": {
+          "sub_object": {
+           "type": "string"
+          },
+          "outcome": {
+           "$ref": "#/$defs/outcome"
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "would_change_it": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "missing_inputs": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "risks": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "stop_criteria": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "blind_spots": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "stage": {
+      "enum": [
+       2,
+       3,
+       4,
+       5,
+       7
+      ],
+      "description": "The stage this gate ends."
+     },
+     "in_question": {
+      "type": "boolean",
+      "description": "Path gate only. Absent or true by default. False when the path is not discussed (most features: build): the gate still carries the path retained and why nothing lighter would do, in recommendation.outcome and recommendation.text, and is decided with the offer. It becomes true again, on the same entry, when the path comes into question."
+     },
+     "open_review": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Review gate only. 'We do not know yet' is not an outcome: the review stays open (status in progress, no entry in decisions[]) with a measure, a threshold and a reread date, and the approved plan carries on as it is. It closes later by an ordinary decision with one of the review outcomes. All three fields are required: without them it is the 'decide later' the method forbids.",
+      "required": [
+       "measure",
+       "threshold",
+       "reread_date"
+      ],
+      "properties": {
+       "measure": {
+        "type": "string",
+        "minLength": 1
+       },
+       "threshold": {
+        "type": "string",
+        "minLength": 1
+       },
+       "reread_date": {
+        "type": "string",
+        "format": "date"
+       },
+       "threshold_set_at_review": {
+        "type": "boolean",
+        "description": "True when no threshold was set before D0: the review set it, and the first reading is the baseline. Absent or false: the threshold was set before the launch."
+       },
+       "baseline": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "The first reading taken as the baseline, when threshold_set_at_review is true."
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "description": "One gate per deciding stage inside [project.stages.from, project.stages.to]: business_case (stage 2), path (3), offer (4), go_no_go (5), review (7). A gate outside that range is absent from the file. When the project is extended, the gates of the added stages appear as not started: new entries, not entries coming back."
+  },
+  "decisions": {
+   "type": "array",
+   "description": "Append-only: an entry is never edited, except for three fields that are added when a conflict is settled (retained, settled_by, settled_on); a reopened gate adds a new line. Two gate decisions added on the same gate (and sub-object) on each side since the base are ONE conflict, whatever their dates; it is settled by a person, never by a tool. Who settled it and when is asked, never deduced. The decision not retained stays in the log with retained false. A decision taken before the stages the project covers (note 'before the project') carries its gate although that gate is not in gates[]: it is kept, the gate is not created. The skill may stop exporting an entry it had only inferred and then says so. An importer never deletes a decision that is absent from an import without showing it. Neither side exports while a conflict is open. Written by date, then origin (code point order, an inherited identifier first), then number (conventions.file_order).",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "outcome",
+     "by",
+     "date"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "triage",
+       "gate",
+       "stage6",
+       "tier_frozen",
+       "bible_change"
+      ],
+      "description": "The stage 1 checkpoint is not a decision: it travels as item problem.checkpoint. stage6 is the first reading after the go; it overlaps the item entry.first_reading on purpose, like triage.study_envelope and decisions[kind=triage].envelope: the item is the field of the stage, the decision is the log. A decision only inferred by the skill is not exported."
+     },
+     "gate": {
+      "enum": [
+       null,
+       "business_case",
+       "path",
+       "offer",
+       "go_no_go",
+       "review"
+      ]
+     },
+     "gate_seq": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Only for review: the rank of the review (1 = D+30, 2 = D+60…). Null on every other decision."
+     },
+     "sub_object": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "outcome": {
+      "$ref": "#/$defs/outcome"
+     },
+     "outcome_text": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Free text when the outcome is not a closed value: the offer retained (the offer gate has no closed outcome), a path mix, a tier."
+     },
+     "fix_kind": {
+      "enum": [
+       null,
+       "product",
+       "message",
+       "offer",
+       "route",
+       "readiness"
+      ],
+      "description": "The kind of change an 'iterate' names (and a legacy 'fix')."
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who decided."
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "recorded_in": {
+      "enum": [
+       "rocket-skill",
+       "launchpad"
+      ]
+     },
+     "authorises": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "envelope": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "In the decider's words."
+     },
+     "differs": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null, or the risk accepted when it differs from the recommendation."
+     },
+     "to_change_it": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "retained": {
+      "type": "boolean",
+      "description": "Absent or true: the decision stands. False: another decision on the same gate was retained when a conflict was settled."
+     },
+     "settled_by": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Who settled the conflict."
+     },
+     "settled_on": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "format": "date"
+       }
+      ]
+     },
+     "phase": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For a first reading at stage 6 when the rollout has several phases: the phase it reads, as the project names it."
+     },
+     "id": {
+      "type": "string",
+      "pattern": "^DEC-([A-Z][a-z]{0,2})?[0-9]+$",
+      "description": "DEC-<origin><n> (conventions.shared_identifiers): given by the copy that writes the entry, at entry time, in its own series; never changes. DEC-<n> without origin is inherited from a migration or from format 3 before 2.0.3."
+     },
+     "reopens": {
+      "type": "integer",
+      "description": "The stage an outcome that reopens one names, as the decider names it: required on 'iterate' (4, 5 or 6) and 'pivot' (1, 3 or 4), absent on every other outcome. The allowed stages are those of outcome_details in journey-matrix.json, stage 7."
+     },
+     "also": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^DEC-([A-Z][a-z]{0,2})?[0-9]+$"
+      },
+      "description": "The other identifiers of the same entry, written by another copy too. The entry keeps the identifier that comes first in code point order; the others are kept here and references to them resolve through this list."
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "triage"
+        }
+       },
+       "required": [
+        "kind"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "study",
+          "merge",
+          "park",
+          "drop"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "gate"
+        },
+        "gate": {
+         "const": "business_case"
+        }
+       },
+       "required": [
+        "kind",
+        "gate"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "pursue",
+          "reshape",
+          "park",
+          "stop"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "gate"
+        },
+        "gate": {
+         "const": "path"
+        }
+       },
+       "required": [
+        "kind",
+        "gate"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "nothing new",
+          "build",
+          "buy",
+          "partner",
+          "mix"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "gate"
+        },
+        "gate": {
+         "const": "go_no_go"
+        }
+       },
+       "required": [
+        "kind",
+        "gate"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "go",
+          "no-go"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "stage6"
+        }
+       },
+       "required": [
+        "kind"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "expand",
+          "hold",
+          "roll back"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "gate"
+        },
+        "gate": {
+         "const": "review"
+        }
+       },
+       "required": [
+        "kind",
+        "gate"
+       ]
+      },
+      "then": {
+       "properties": {
+        "outcome": {
+         "enum": [
+          null,
+          "scale",
+          "iterate",
+          "pivot",
+          "maintain",
+          "sunset",
+          "continue",
+          "accelerate",
+          "fix",
+          "stop"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "outcome": {
+         "const": "iterate"
+        }
+       },
+       "required": [
+        "outcome"
+       ]
+      },
+      "then": {
+       "required": [
+        "reopens"
+       ],
+       "properties": {
+        "reopens": {
+         "enum": [
+          4,
+          5,
+          6
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "outcome": {
+         "const": "pivot"
+        }
+       },
+       "required": [
+        "outcome"
+       ]
+      },
+      "then": {
+       "required": [
+        "reopens"
+       ],
+       "properties": {
+        "reopens": {
+         "enum": [
+          1,
+          3,
+          4
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "not": {
+        "properties": {
+         "outcome": {
+          "enum": [
+           "iterate",
+           "pivot"
+          ]
+         }
+        },
+        "required": [
+         "outcome"
+        ]
+       }
+      },
+      "then": {
+       "not": {
+        "required": [
+         "reopens"
+        ]
+       }
+      }
+     }
+    ],
+    "description": "Each decision's outcome must be one of its own gate's (or kind's) outcomes in the journey matrix, legacy values included; the offer gate's outcome is free text (outcome null, outcome_text)."
+   }
+  },
+  "items": {
+   "type": "array",
+   "description": "What the method asks to collect in the triage card and at each stage. Keys come from the skill's reference/exchange-keys.json and are prefixed by stage: triage.*, problem.*, case.*, path.*, offer.*, readiness.*, entry.*, review.*, plus bible.control.* (format 1: stage1.*, understand.*, shape.path.*, shape.offer.*, launch.*, grow.*; each key carries renamed_from in the catalogue). custom.<family>.<n> with a label for a line added by an object or path profile (from the skill) or by hand (in Launchpad). A key the files never mention is omitted. Scope fields are direct fields of project, not items. Bible sections live in bible.sections[]. Discipline deliverables are not split into items: they travel as Markdown in deliverables[]. A discipline worked on its own, outside any project, is not exported. A round trip is not neutral on entries that arrived with neither nature nor source: the skill returns them as hypothesis, source 'entered in Launchpad by <who>'. The identity of an item is its key, sub_object, gate_seq and phase, written once here and valid everywhere: matching on import, the three-way comparison, the counts, the references of changes[]. Review items repeat once per review (gate_seq), first-reading items once per phase. When its sub_object changes and the key is unique in the file, an item is matched by key alone. A catalogue key marked read_only (review.stop_kind) is read and displayed, never proposed.",
+   "items": {
+    "type": "object",
+    "required": [
+     "key"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+     },
+     "label": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For custom items."
+     },
+     "stage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+     },
+     "gate": {
+      "enum": [
+       null,
+       "business_case",
+       "path",
+       "offer",
+       "go_no_go",
+       "review"
+      ]
+     },
+     "gate_seq": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "sub_object": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "state": {
+      "enum": [
+       "empty",
+       "in progress",
+       "filled",
+       "not applicable"
+      ],
+      "description": "filled; empty (left empty on purpose, would_settle_it says who can fill it); not applicable; in progress."
+     },
+     "reading": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Closed list given per key in exchange-keys.json. A value the exporter does not recognise is exported as null, with the wording in reading_note."
+     },
+     "reading_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "evidence_score": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+     },
+     "nature": {
+      "enum": [
+       null,
+       "fact",
+       "hypothesis",
+       "opinion"
+      ],
+      "description": "Null means 'not stated'. For an item entered in the skill, an importer keeps null and does not requalify it as a hypothesis to confirm: the To confirm list is the one in to_confirm[]. For an item entered in Launchpad with no nature, the skill writes it as hypothesis, to confirm. A cell with two natures is exported as null, with the wording in source."
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confirm_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confirmed_on": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "content": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "would_settle_it": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "link": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "entered_in": {
+      "enum": [
+       "rocket-skill",
+       "launchpad"
+      ]
+     },
+     "entered_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "withdrawn": {
+      "$ref": "#/$defs/withdrawn"
+     },
+     "phase": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For an item of stage 6 when the rollout has several phases: the phase it belongs to. Part of the item's identity with its key and sub_object."
+     }
+    }
+   }
+  },
+  "hypotheses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "statement"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^H-([A-Z][a-z]{0,2})?[0-9]+$"
+     },
+     "kind": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "segment, alternative, promise, offer and price, route, date, threshold, owner, or other text."
+     },
+     "statement": {
+      "type": "string"
+     },
+     "nature": {
+      "$ref": "#/$defs/nature"
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "used_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_change": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confirmed_on": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "withdrawn": {
+      "$ref": "#/$defs/withdrawn"
+     },
+     "owner_note": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For 'to confirm (Q-4)' on an owner: owner stays null or a name, the remark goes here."
+     }
+    }
+   }
+  },
+  "checkpoints": {
+   "type": "array",
+   "description": "Append-only, matched by id. Written by date, then origin (code point order, an inherited identifier first), then number (conventions.file_order).",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "date",
+     "text"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "seq": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "description": "Display order within its day. Each side may number differently; never an identity."
+     },
+     "stage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+     },
+     "text": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string",
+      "pattern": "^CP-([A-Z][a-z]{0,2})?[0-9]+$",
+      "description": "CP-<origin><n> (conventions.shared_identifiers): given by the copy that writes the entry, at entry time, in its own series; never changes. CP-<n> without origin is inherited from a migration or from format 3 before 2.0.3."
+     },
+     "also": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^CP-([A-Z][a-z]{0,2})?[0-9]+$"
+      },
+      "description": "The other identifiers of the same entry, written by another copy too. The entry keeps the identifier that comes first in code point order; the others are kept here and references to them resolve through this list."
+     }
+    }
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "question"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^Q-([A-Z][a-z]{0,2})?[0-9]+$"
+     },
+     "rank": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "open": {
+      "type": "boolean"
+     },
+     "question": {
+      "type": "string"
+     },
+     "why": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "default": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "closed_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "answer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "answered_on": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "answered_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "owners": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "item"
+    ],
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "person": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null means no owner, which the method asks to flag; 'to confirm' goes in note."
+     },
+     "role": {
+      "enum": [
+       null,
+       "decides",
+       "recommends",
+       "supplies"
+      ]
+     },
+     "since": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "plan": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(D-[a-z]+(_[a-z]+)*-([A-Z][a-z]{0,2})?[0-9]+|A-([A-Z][a-z]{0,2})?[0-9]+|I-([A-Z][a-z]{0,2})?[0-9]+|C-([A-Z][a-z]{0,2})?[0-9]+|G-(CASE|PATH|OFFER|GO|REVIEW(-[0-9]+)?))$",
+      "description": "D-<competence key>-<origin><n> for a deliverable (D-invest-L3), A-<origin><n> asset, I-<origin><n> input, C-<origin><n> compare or challenge, G-CASE, G-PATH, G-OFFER, G-GO, G-REVIEW (G-REVIEW-2 … for later reviews). Without origin (D-invest-3): inherited. Never reused. A line whose id does not match is rejected on its own; the rest of the plan is kept."
+     },
+     "discipline": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[a-z]+(_[a-z]+)*$",
+      "description": "The key of a competence in disciplines.json of the canon, or a retired key (operate), read and never proposed. Never a number."
+     },
+     "type": {
+      "enum": [
+       null,
+       "framing: decision",
+       "framing: analysis",
+       "asset",
+       "input"
+      ],
+      "description": "input is for I-n lines; added to the plan template with project-schema 2."
+     },
+     "label": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serves_gate": {
+      "enum": [
+       null,
+       "business_case",
+       "path",
+       "offer",
+       "go_no_go",
+       "review"
+      ]
+     },
+     "serves_gate_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "priority": {
+      "enum": [
+       null,
+       "P0",
+       "P1",
+       "P2",
+       "P3"
+      ]
+     },
+     "due": {
+      "$ref": "#/$defs/due"
+     },
+     "pmm_role": {
+      "enum": [
+       null,
+       "owner and autonomous",
+       "owner with support",
+       "supplies the material",
+       "recommends",
+       "not involved"
+      ]
+     },
+     "actors": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "to do",
+       "partial",
+       "done",
+       "to refresh",
+       "handled by"
+      ]
+     },
+     "status_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "handled_by": {
+      "$ref": "#/$defs/handled_by"
+     },
+     "current_state": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "legacy_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The identifier this line had before format 3 (D07-3), kept for ever: free text and deliverable bodies still cite it and are never rewritten. An importer matches a line by id or by legacy_id."
+     }
+    }
+   }
+  },
+  "deliverables": {
+   "type": "array",
+   "description": "The deliverables index, with each file's Markdown body, PROJECT.md and plan.md included (templates project and plan). Read-only in Launchpad. On the way back, an existing local file wins; a missing one is recreated from here.",
+   "items": {
+    "type": "object",
+    "required": [
+     "template",
+     "file"
+    ],
+    "properties": {
+     "template": {
+      "enum": [
+       "audit-report",
+       "battlecard",
+       "benefit-ladder",
+       "buying-table",
+       "challenge",
+       "compare",
+       "demand-engine",
+       "discovery-due-diligence",
+       "evidence-loop",
+       "forces-brief",
+       "gate-business-case",
+       "gate-go-no-go",
+       "gate-growth-review",
+       "gate-offer-decision",
+       "ideas",
+       "investment-line",
+       "launch-bible",
+       "launch-plan",
+       "messaging-house",
+       "motion-design",
+       "offer-decision-note",
+       "plan",
+       "positioning-brief",
+       "pricing-design",
+       "terrain-read",
+       "value-ladder",
+       "win-loss",
+       "project",
+       "pmm"
+      ],
+      "description": "ideas is kept for older files: ideas.md is no longer exported as a deliverable; the idea of the project travels in origin_idea and the triage items."
+     },
+     "file": {
+      "type": "string"
+     },
+     "anchor": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "base": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For a delta refresh."
+     },
+     "status": {
+      "enum": [
+       null,
+       "draft",
+       "in progress",
+       "awaiting inputs",
+       "ready for decision",
+       "decided",
+       "validated",
+       "to refresh",
+       "handled by",
+       "archived",
+       "pending review by the decider"
+      ],
+      "description": "A gate file may carry its gate status here (decided, in progress)."
+     },
+     "status_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "handled_by": {
+      "$ref": "#/$defs/handled_by"
+     },
+     "updated": {
+      "$ref": "#/$defs/date_or_null"
+     },
+     "evidence_date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Free text: a date, or 'October 2026'."
+     },
+     "markdown": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "conditional_on": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "audits": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "scores": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "discipline",
+        "score"
+       ],
+       "properties": {
+        "discipline": {
+         "type": "string",
+         "pattern": "^[a-z]+(_[a-z]+)*$",
+         "description": "The key of a competence, never its number."
+        },
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 4
+        },
+        "state": {
+         "enum": [
+          null,
+          "done",
+          "partial",
+          "not done"
+         ]
+        },
+        "sub_object": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "derived_from": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Set when the score was copied from a format 2 competence that was split (activate, copied on land and expand): one measure, not two."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "bible": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "version": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "version_status": {
+     "enum": [
+      null,
+      "draft",
+      "validated",
+      "approved",
+      "live",
+      "superseded"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "link": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "no"
+      ],
+      "properties": {
+       "no": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 22
+       },
+       "status": {
+        "enum": [
+         null,
+         "not started",
+         "drafting",
+         "validated"
+        ]
+       },
+       "owner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "due": {
+        "$ref": "#/$defs/due"
+       },
+       "link": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Only when the object profile rewrites the section's title."
+       },
+       "built_from": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Only when the object profile rewrites what the section is built from."
+       }
+      }
+     }
+    }
+   }
+  },
+  "to_confirm": {
+   "type": "array",
+   "description": "The list the skill keeps in PROJECT.md (entries inferred, or arrived with neither nature nor source), carried as it is; counts.to_confirm counts this list. Launchpad may compute its own view from natures, but that view is not this list. 'where' names a file and a section.",
+   "items": {
+    "type": "object",
+    "required": [
+     "entry"
+    ],
+    "properties": {
+     "entry": {
+      "type": "string"
+     },
+     "where": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "inferred_from": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confirm_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ref": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Item key or H-n when it exists."
+     }
+    }
+   }
+  },
+  "withdrawn": {
+   "type": "array",
+   "description": "The 'No longer holds' section. An entry withdrawn (withdrawn { date, reason }) has its line here, with the same date (conventions.withdrawn_items).",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "what"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "files_annotated": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ref": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "counts": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "Control figures written by the exporter from its own source, so that an importer can check completeness: validation says nothing about a missing plan.",
+   "properties": {
+    "plan": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "deliverables": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "questions": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "hypotheses": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "gates": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "decisions": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "checkpoints": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "to_confirm": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "withdrawn": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "changes": {
+   "type": "array",
+   "description": "Written by Launchpad only (a program): every change since based_on_revision, one line per field. The skill uses it when present; otherwise it compares the file to its base (rocket-project.base.json). A file exported by the skill carries no changes[]: Launchpad compares it to its own base, the last file it exported or imported. The revision number says what a file is built on, not whether the other side moved since: both sides always compare three states (base, own current state, file received). Changed on one side only: taken, or kept. Changed on both sides to the same value: nothing. Changed on both sides differently: a conflict, never settled by a tool. The unit of a conflict is the whole entry for hypotheses, items and questions: an entry changed on both sides is a conflict even when the fields differ, and two halves of a claim are never merged. 'at' is the time the change was entered, not the time of the export. What follows from an entry in conflict (gate status, stage, conditional_on of later gates and deliverables, plan line, status of the gate file) is set aside BEFORE the field-by-field comparison: it follows the value retained.",
+   "items": {
+    "type": "object",
+    "required": [
+     "ref",
+     "op"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^(project|company|bible|origin_idea|bible:[0-9]+|H-([A-Z][a-z]{0,2})?[0-9]+|Q-([A-Z][a-z]{0,2})?[0-9]+|DEC-([A-Z][a-z]{0,2})?[0-9]+|CP-([A-Z][a-z]{0,2})?[0-9]+|gate:[a-z_]+(:[0-9]+)?|item|plan:(D-[a-z]+(_[a-z]+)*-([A-Z][a-z]{0,2})?[0-9]+|[A-Z]+(-[A-Z0-9][A-Za-z0-9]*)*)|owner:.+|deliverable:.+|sub_object:.+|audit:[0-9-]+)$",
+      "description": "H-L3, Q-S4, DEC-S2, CP-L5 (or inherited H-3, DEC-2), gate:business_case, gate:review:2, plan:D-invest-L3, plan:G-CASE, owner:<item>, deliverable:<file>, sub_object:<key>, bible:<no>, audit:<date>, project, company, origin_idea; 'item' for an item, which is then named by the object item. An identifier set aside in another entry's also resolves to that entry."
+     },
+     "op": {
+      "enum": [
+       "set",
+       "add",
+       "remove"
+      ]
+     },
+     "field": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null for add and remove of a whole entry. Dotted for a nested field: recommendation.outcome."
+     },
+     "from": {},
+     "to": {},
+     "by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When the change was entered in Launchpad."
+     },
+     "item": {
+      "type": "object",
+      "required": [
+       "key"
+      ],
+      "description": "The identity of the item a changes[] line names, when ref is 'item'. The fields that do not apply are absent, never null.",
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "sub_object": {
+        "type": "string"
+       },
+       "gate_seq": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "phase": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "ref": {
+         "const": "item"
+        }
+       },
+       "required": [
+        "ref"
+       ]
+      },
+      "then": {
+       "required": [
+        "item"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "origins": {
+   "type": "array",
+   "description": "The origins known for this project, one line per copy, each copy adding itself at its first export. A new copy draws an origin that is not in this list (conventions.origins).",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "tool"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/origin"
+     },
+     "tool": {
+      "enum": [
+       "rocket-skill",
+       "launchpad"
+      ]
+     },
+     "since": {
+      "$ref": "#/$defs/date_or_null",
+      "description": "The date on which this copy chose its origin. It never changes afterwards (conventions.origins)."
+     }
+    }
+   }
+  },
+  "based_on": {
+   "$ref": "#/$defs/revision_ref",
+   "description": "The file, written by another copy, that this copy had read last when it exported. Absent from a first export. It names the base of the three-way comparison (conventions.revisions)."
+  }
+ },
+ "$defs": {
+  "date_or_null": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "string",
+     "format": "date"
+    }
+   ]
+  },
+  "nature": {
+   "enum": [
+    null,
+    "fact",
+    "hypothesis",
+    "opinion"
+   ]
+  },
+  "entry": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "A piece of text with its status. Nature null means 'not stated'.",
+   "properties": {
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nature": {
+     "$ref": "#/$defs/nature"
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "outcome": {
+   "enum": [
+    null,
+    "study",
+    "merge",
+    "park",
+    "drop",
+    "established",
+    "established in part",
+    "not established",
+    "pursue",
+    "reshape",
+    "stop",
+    "nothing new",
+    "build",
+    "buy",
+    "partner",
+    "mix",
+    "go",
+    "no-go",
+    "hold",
+    "roll back",
+    "scale",
+    "iterate",
+    "pivot",
+    "maintain",
+    "sunset",
+    "expand",
+    "continue",
+    "accelerate",
+    "fix"
+   ],
+   "description": "The union of every outcome of the journey matrix, plus legacy values that a recorded decision may carry and that are never rewritten: 'continue', 'accelerate', 'fix' and 'stop' on a review (now scale, iterate, pivot, maintain, sunset). Legacy values are read and displayed, never proposed for a new decision; the matrix's legacy_outcomes gives how they display. The first-reading outcome 'expand' (widen the rollout) keeps its name: it is not the competence of the same key (decided by the author)."
+  },
+  "due": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    },
+    "relative_day": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Days from D0: -42, 0, 30. A week-based work-back (T-8) is exported in days (-56)."
+    },
+    "text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "'not set', or the wording when it is neither a date nor a day."
+    }
+   }
+  },
+  "handled_by": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "date": {
+     "$ref": "#/$defs/date_or_null"
+    }
+   }
+  },
+  "withdrawn": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "description": "An entry withdrawn by a copy (conventions.withdrawn_items): exported once with its identity as received and withdrawn { date, reason }, plus a line in withdrawn[]. The other copy then stops exporting it, with no line in changes[]; at the next reading its absence is the expected outcome, with no question. withdrawn null means kept."
+  },
+  "origin": {
+   "type": "string",
+   "pattern": "^[A-Z][a-z]{0,2}$",
+   "description": "A copy of the project: one capital for the tool (S skill, L Launchpad), followed if needed by two lower-case letters drawn at random (Lqx). Never a digit, so that an identifier reads one way only (conventions.origins)."
+  },
+  "revision_ref": {
+   "type": "object",
+   "required": [
+    "origin",
+    "revision"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "origin": {
+     "$ref": "#/$defs/origin"
+    },
+    "revision": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "description": "A revision is named by the copy that exported it and its number in that copy's series."
+  }
+ }
+}

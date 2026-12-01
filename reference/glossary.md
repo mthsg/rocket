@@ -1,0 +1,78 @@
+# Glossary
+
+Definitions in the sense of the rocket.pm method.
+
+- **Activation**: does a new user quickly reach the product's first real moment of value? The early behaviour most strongly correlated with retention; it caps each customer's lifetime value. Distinct from adoption (first use) and deep use.
+- **Ambition and appetite**: what a solved problem is worth (to the user and the company) and what you accept to invest to solve it, capped. Their ratio gives the theoretical ROI used to shortlist bets.
+- **Anti-customer**: the segment you explicitly choose not to serve.
+- **Anti-scope (public)**: what the version does not do, written and shared to avoid over-promising.
+- **Benefit Ladder**: rocket.pm ladder from features to product, client, emotional and transformational benefits; climb to build the message, climb down to prove it.
+- **Bible (launch bible)**: the single handover artefact of a launch, from which every team adapts, and the single source of truth on what is sold, to whom, at what terms and how it is measured, kept alive after D0. The skill writes its structure (control block, sections, owners, due days, decisions log); the teams write its content. See `launch-bible.md`.
+- **Buying table**: every seat that can kill a deal (champion, economic buyer, blocker, user, absent decider, external prescriber), with its job and its fear.
+- **Business case (preliminary)**: the file of the business case gate, at stage 2; an opportunity check (market there, worth it, fit with target customers, constraints compatible) ending on pursue, reshape, park or stop. It does not say how to sell, package or price.
+- **Challenge**: the `challenge` command; a sparring session on an idea or a document, claim by claim, ending with the evidence to get.
+- **Compare**: the `compare` command; options side by side on criteria written first, ending with one recommendation.
+- **Cover everything**: the coverage list in each scope reference: every input, signal and angle to check for that discipline, with what it reveals and a cadence.
+- **CAC**: full cost of acquiring a customer. Read with gross margin and contract value; the average hides the expensive paid cohort.
+- **Catalyst**: what moves demand (technology, shock, customer need, regulation), with a date or a constraint. Without a date, it is a hope.
+- **Co-investor**: a stakeholder who puts their own capital into a bet instead of only requesting it: discovery, pricing work, enablement, a pipeline or adoption number they accept to carry.
+- **Counter-positioning**: a model the incumbent cannot copy without damaging its own. The only power open to a challenger.
+- **Counterfactual**: what would happen without the object, on the same horizon: doing nothing, and the best other use of the same means. A case counts only the movement beyond it.
+- **Cost of inaction**: what not changing costs the buyer, in their own numbers.
+- **Deck factory, launch desk, content team**: the three counterfeits of Product Marketing (a queue of asset requests, an announcement service, content with no decision).
+- **Delta refresh**: refreshing an old deliverable that sits outside the project with a new file in the project that lists the old sections still holding (path and anchor) and contains only what changed. No full copy.
+- **Demand, created or captured**: created demand did not exist before (a product that spreads, a point of view that reframes a problem, a network); it widens the market and costs less over time. Captured demand already existed (brand search, review sites, retargeting); it is cheap and finite.
+- **Discovery (in this method)**: due diligence that reduces viability, desirability and feasibility risks and turns a theoretical ROI into an adjusted one; not brainstorming.
+- **Early customer profile**: the profile of first customers, before a stable ICP exists.
+- **Enablement**: equipping Sales, Marketing, CS and partners to be effective from the first conversation, not just informed.
+- **Feature factory**: product run as an end in itself, cut off from the business it should serve.
+- **Feature-to-benefit**: translating a feature into a customer benefit and an expected business result.
+- **Forces Brief**: the monthly one-page note of the market intelligence engine (what changed, so what, now what), tied to a decision within 30 days.
+- **Grandfathering**: keeping existing customers' terms during a price or offer change.
+- **Exchange file**: the `.rocket` file (`YYYY-MM-DD-<project_id>.rocket`, exchange format 4), written by `rocket export`; it carries a project to Launchpad and back, one entry per element, each with its identifier and its version. See `exchange.md`.
+- **Evidence scale**: real testimonial, real verbatim, reworded, missing verbatim; and fact (sourced), hypothesis, opinion. For the audit, the evidence for the decision is scored 0 (nothing) to 4 (two sources of different kinds and a named owner).
+- **Gate**: the decision that ends a stage of the journey on a project, prepared by a gate file and taken by the named decider. Five of them, named by what they decide: business case, path, offer, go / no-go, review.
+- **Growth mix**: the share of growth from new logos against expansion of the base; the most telling market maturity signal.
+- **ICP**: ideal customer profile, with refused segments.
+- **Active indecision**: the paralysis of a buyer who wants the change, out of fear of getting it wrong.
+- **Launchpad**: the web board (coming soon) that follows projects through the same stages and gates; usable on its own.
+- **Leading indicator**: an early behaviour that predicts revenue before it arrives and that can still be changed this quarter. Its opposite: a lagging result such as revenue.
+- **Journey**: the eight stages a project travels from an idea to revenue (intake, problem and market, business case, path, offer, readiness, market entry, review), each calling the disciplines it needs. See `journey.md`.
+- **Jobs (JTBD)**: the job the customer is trying to get done, with its trigger.
+- **Land**: effective adoption. Release = engineering, launch = announcement, land = the only one that pays.
+- **Launch brief**: the one-page framing started at the offer gate and signed by PM and PMM.
+- **Lexicon**: forbidden words, authorised phrasings, displayed naming, held by the PMM for every channel; binding.
+- **LTV**: lifetime value in gross margin; extrapolated from a churn assumption, so read by cohort and with CAC.
+- **Magic number**: new ARR of the quarter over the previous quarter's sales and marketing spend; a reading of a motion's efficiency.
+- **Market intelligence engine**: market watch turned into living documents wired to decisions (quarterly Market Map, monthly Forces Brief, living sizing, behavioural segmentation).
+- **Messaging house**: main promise, value pillars, proof per pillar, language by audience.
+- **Motion**: how the product reaches and converts the customer (self-serve or product-led, assisted or sales-led, hybrid, indirect, partners).
+- **Object profile**: what the journey becomes for a kind of project (feature, offer change, segment entry, repositioning) or a path that is not simply to build (to buy, to partner): the stages that weigh most, who decides, what day 0 is. See `objects.md`.
+- **North Star**: the leading indicator, per product line, that predicts revenue and reflects real value to the customer.
+- **NRR / GRR**: net and gross revenue retention. Always read together, by segment.
+- **Path**: stage 3 and its gate: deliver the outcome with nothing new, by building, buying, partnering, or a mix; decided with what is committed to it. When the path is not in question, its gate holds one line and is decided with the offer.
+- **PQL / PQA**: lead or account qualified by product usage rather than a marketing form.
+- **Prescriber**: the person the buyer trusts more than the vendor (accountant, banker, adviser); a seat at the buying table and a distribution channel.
+- **Reflex question**: on a project, the question of the stage the project stands at (journey.md), which every deliverable produced at that stage must answer; on a topic, the question written in the discipline's own reference.
+- **Plan**: `plan.md`, one line per deliverable a project's decision needs, with type (framing or asset), the gate it serves, priority (P0 needed before that gate), due day, owner and status.
+- **Project**: the unit of work: a new product, a feature, an evolution, an offer change, a segment entry, a repositioning or the whole product, delivered by building, buying or partnering, with its own folder, decision and gates.
+- **Profit pool**: where in the value chain margin (not revenue) concentrates.
+- **Ready to ship / ready for market**: two distinct decisions; the first belongs to the PM, the second to the PMM.
+- **Message reference**: the single, versioned source of positioning and messages; adaptations derive from it, never rewritten.
+- **Seam**: the handover between two functions, everyone's job and so nobody's; where a strategy leaks.
+- **Strategic value (not monetised)**: value that does not show up as revenue (partner relationship, reference channel status, regulatory positioning), recorded with its mechanism and the flag "value not monetised", never added to the revenue number.
+- **Sub-object**: one part of a project's object that the decider could pursue or stop on its own; assessed on its own rows at the gate, with its own decision.
+- **Strategic tension**: the one tension every decision of the company must answer (for example a free alternative against a paid offer), recorded in `PMM.md`.
+- **Stage**: one of the eight steps of the journey (intake, problem and market, business case, path, offer, readiness, market entry, review). The unit of work on a project: each has a question, a command, and the disciplines it involves.
+- **Status quo**: one of the alternatives, never to be forgotten in competition: doing nothing, keeping the current way. The only one that needs no consensus.
+- **Topic**: a subject worked with one discipline outside any project, kept under `pmm/topics/`.
+- **To confirm**: the list in `PROJECT.md` of every inferred entry not yet confirmed, refreshed by each command.
+- **Surface**: where in the product a feature will be discovered (empty state, onboarding, trigger); the number of users who cross it is the ceiling of its adoption.
+- **Terrain Read**: the tool of discipline 01; profit pools, catalyst, sizing, maturity.
+- **Tier**: launch class (1, 2, 3) that sets assets, lead times and prerequisites; proposed at init, frozen at the offer gate.
+- **Value Ladder**: the tool of discipline 10; find the first rung (activation), build the path, design the ascent (expansion), watch the right gauge (net and gross retention).
+- **Value metric**: the billed unit. Good if the customer links it to value, if it grows when they succeed, and if it is measurable on the invoice.
+- **Working hypotheses**: the assumptions several deliverables of a project share (segment, alternative, promise, price, date, threshold), recorded in `PROJECT.md` so every command uses the same ones.
+- **Win/loss**: analysis of won and lost deals from buyers' words, not reasons entered in the CRM.
+
+The 12 disciplines: 01 Map the Terrain, 02 Get Ready for a Fight, 03 Know Who's Paying, 04 Own Your Unfair Advantage, 05 Design Your Distribution, 06 Design Your Revenue, 07 Orchestrate the Launch, 08 Build Your Demand Engine, 09 Land the First Value, 10 Expand What Works, 11 Close the Feedback Loop, 12 Invest in What Moves the Business. Pillars: Understand (01 to 03), Shape (04 to 06), Roll-out (07 to 09), Grow (10 to 12). The number is a display order, not the order of the work. Before 4.0.0-beta.51 (canon v1): 07 was Fund (now `invest`, 12), 08 Orchestrate the Landing (now `launch`, 07, whose command was `land`), 09 Demand (now 08), 10 Activate, then Expand (now split into `land` and `expand`), 12 Run the Operating Model (no longer a discipline).

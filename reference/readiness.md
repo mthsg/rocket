@@ -1,0 +1,34 @@
+# readiness: stage 5, readiness and the go / no-go gate
+
+`rocket readiness` runs stage 5 and assembles [gate-go-no-go.md](../templates/gate-go-no-go.md). The decision: go or no-go to market, with a review date if no-go. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+
+## The stage
+
+**The question.** Can we actually bill, and is the field ready?
+
+**Comes in with** an offer decided and a tier. **Leaves with** the framing documents, the bible structure, the thresholds, and the go / no-go gate (below).
+
+<!-- @generated roles -->
+- **Lead**: `launch` (launch brief, phasing and beta, landing definition, readiness by function, work-back, go / no-go criteria, bible structure).
+- **Contribute**: `compete` (the frame of the sales cards), `buyers` (qualification: who to pitch, who not to), `position` (the promise the bible carries), `message` (the language the bible carries), `distribute` (routing and handovers), `price` (the price in the billing tool, the discount rules), `demand` (the runway brief), `land` (the activation path and its sequences, framed), `loop` (thresholds and instrumentation: no go without them), `invest` (the launch tranche, if not yet committed).
+- **Not yet**: `market` (allowed: a refresh only if a catalyst moved), `expand`.
+- **Governance**: each function concerned, blocking or consulted, and its answer recorded; written in the decision roles of `PROJECT.md`.
+<!-- @end roles -->
+
+**Traps.** A beta that measures affection; a yes in a meeting taken as readiness; a threshold with no instrumentation; several descriptions of the object in circulation; the date deciding instead of the readiness.
+
+## The gate: go / no-go, framing documents and bible structure
+
+The skill produces the framing; it does not write the content of the bible. Lines it usually needs:
+
+- `land` and `loop`, each for one question answered in section 4 of the launch plan, with no deliverable and without loading their reference: the activation event and its path, the thresholds and how they are instrumented (what the measurement agrees, short: [instrumentation.md](instrumentation.md)). Without them the landing definition is empty, and the go says so;
+- `invest`, only when something is still to be committed (a launch spend, a build not finished): the return it must produce and the stop threshold;
+- `launch`: the launch brief (from the offer gate, completed), the tier, phasing, the falsifiable landing definition, readiness by function, the work-back, the go / no-go criteria, and the **bible structure**: its sections, the owner of each, its due day relative to D0, what each section is built from, its status;
+- `demand`, when the tier needs a runway: the runway brief, not the campaigns.
+- `compete`, part 2 of the battlecard file as a frame (`launch` asks for it; `compete` frames it; Sales enablement writes the answers; a part 2 framed earlier stays a draft not released to Sales until this run): the frame of the sales cards built on the field read of stage 1, when the tier puts Sales in front of the alternatives (the field read itself is refreshed first if it is older than the working hypotheses).
+
+Asset content (FAQ, pitches, objection answers, demo scripts, activation sequences, pages, emails) is written by its owners from the framing. The plan lists each asset with its owner and due day; the skill can review a draft with `challenge`.
+
+Assembled long before D0, the gate reads each criterion as it stands and names what each still needs; its status follows step 9 of the protocol; it is "awaiting inputs" too while criteria are not met because the work is still to be done before the decision date. The object profile can replace the criteria and the roles (the announcement of a purchase, a launch with a partner: [objects.md](objects.md)).
+
+The gate deliverable is the go / no-go page: the criteria written before, readiness line by line with its evidence (a test invoice, a seller's recorded pitch, a published article; a yes in a meeting is not evidence), the adoption threshold and its instrumentation (no instrumentation, no threshold; no threshold, no Tier 1), the bible structure's status, and the recommendation: go, or no-go with its reason and a review date. A no-go blocks the announcement and the enablement, not the technical release. The PMM owner pronounces it; Marketing sets the announcement date inside the window the go opens. Each function concerned answers as a blocking approver or as consulted, as agreed before the gate, and the user records the answer with who gave it and when; a refusal says what would lift it; and readiness asks whether the organisation can carry the object and whether what is delivered is what was decided, without reopening the offer: that was the earlier gates' question. A refusal on a legal or regulatory ground is not open to arbitration. An amber that the go accepted (a dashboard promised for after day 0) is carried to the first reading, which checks it.

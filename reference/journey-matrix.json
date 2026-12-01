@@ -1,0 +1,1622 @@
+{
+ "format": "rocket-journey-matrix",
+ "format_version": 2,
+ "canon_version": "2.3.3",
+ "note": "The journey of the rocket method for a program: eight stages, what each ends on, and for each of the twelve competences its role at that stage. Rows are identified by the key of the competence and are by command: 'position' has two (position, message). 'outcomes' lists the closed values of the decision; the offer gate's outcome is free text. 'governance' is what discipline 12 (operate) brought in canon v1: it now belongs to the stage and its gate. A null text has no validated wording yet in that language. An object or path profile can move a role (reference/objects.md).",
+ "roles": [
+  "leads",
+  "contributes",
+  "not yet"
+ ],
+ "stages": [
+  {
+   "number": 0,
+   "key": "intake",
+   "command": "triage",
+   "name": {
+    "en": "Intake",
+    "fr": "Intake"
+   },
+   "question": {
+    "en": "Does this idea deserve a study?",
+    "fr": "Cette idée mérite-t-elle une étude ?"
+   },
+   "comes_in_with": {
+    "en": "An idea, usually worded as a solution",
+    "fr": "Une idée, souvent formulée comme une solution"
+   },
+   "leaves_with": {
+    "en": "A problem confirmed by whoever brought it, a first reading on seven lines, a verdict; for a study, what it must learn first, its envelope and its decision date",
+    "fr": "Un problème confirmé par la personne qui l'a apporté, une première lecture sur sept lignes, un verdict ; pour une étude, ce qu'elle doit apprendre d'abord, son enveloppe et sa date de décision"
+   },
+   "ends_on": {
+    "kind": "verdict",
+    "gate": null,
+    "file": "pmm/ideas.md",
+    "outcomes": [
+     "study",
+     "merge",
+     "park",
+     "drop"
+    ]
+   },
+   "who_decides": {
+    "en": "Whoever owns the roadmap",
+    "fr": "La personne qui tient la roadmap"
+   },
+   "a_yes_authorises": {
+    "en": "A study, within the envelope and by the date that person gives",
+    "fr": "Une étude, dans l'enveloppe et à la date que cette personne donne"
+   },
+   "governance": {
+    "en": "Who owns the roadmap and decides whether the idea is studied",
+    "fr": "Qui tient la roadmap et décide d'étudier l'idée"
+   },
+   "traps": [
+    {
+     "en": "The rank of whoever brought the idea standing in for evidence",
+     "fr": "Le rang de la personne qui apporte l'idée tenant lieu de preuve"
+    },
+    {
+     "en": "A solution studied when a change to what exists would do",
+     "fr": "Une solution étudiée alors qu'un changement de l'existant suffirait"
+    },
+    {
+     "en": "A study with no end date",
+     "fr": "Une étude sans date de fin"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "contributes",
+     "brings": {
+      "en": "Is anything moving that makes it matter now",
+      "fr": "Quelque chose bouge-t-il qui le rend important maintenant"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "What two or three alternatives already offer",
+      "fr": "Ce que proposent déjà deux ou trois alternatives"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Who has the problem, and are they ours",
+      "fr": "Qui a le problème, et est-ce notre clientèle"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": "An idea has no offer yet: collect, do not design",
+      "fr": "Une idée n'a pas encore d'offre : collecter, ne pas concevoir"
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "contributes",
+     "brings": {
+      "en": "The traces already in hand: tickets, requests, reviews, usage, lost deals",
+      "fr": "Les traces déjà disponibles : tickets, demandes, avis, usage, affaires perdues"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "contributes",
+     "brings": {
+      "en": "The envelope and the date of the study; a first guess at the path: build, buy or partner",
+      "fr": "L'enveloppe et la date de l'étude ; un premier avis sur la voie : build, buy ou partner"
+     }
+    }
+   ],
+   "reference": "reference/triage.md"
+  },
+  {
+   "number": 1,
+   "key": "problem",
+   "command": "problem",
+   "name": {
+    "en": "Problem and market",
+    "fr": "Problème et marché"
+   },
+   "question": {
+    "en": "Is there a problem worth sizing: who has it, how hard, what do they do instead?",
+    "fr": "Y a-t-il un problème qui vaut d'être chiffré : qui l'a, à quel point, que font-ils à la place ?"
+   },
+   "comes_in_with": {
+    "en": "The triage card or the project scope",
+    "fr": "La fiche de triage ou le périmètre du projet"
+   },
+   "leaves_with": {
+    "en": "The one-hour draft and what it could not answer, the field read, the buying table, the eligible base, the first use case, and a checkpoint",
+    "fr": "Le brouillon d'une heure et ce qu'il n'a pas su dire, la lecture du champ, la buying table, la base éligible, le premier cas d'usage, et un point d'étape"
+   },
+   "ends_on": {
+    "kind": "checkpoint",
+    "gate": null,
+    "file": "PROJECT.md",
+    "outcomes": [
+     "established",
+     "established in part",
+     "not established"
+    ]
+   },
+   "who_decides": {
+    "en": "Nobody: the user states it",
+    "fr": "Personne : l'utilisateur le constate"
+   },
+   "a_yes_authorises": {
+    "en": "The sizing work of stage 2",
+    "fr": "Le chiffrage de l'étape 2"
+   },
+   "governance": null,
+   "traps": [
+    {
+     "en": "Describing the market by its total size instead of who is eligible",
+     "fr": "Décrire le marché par sa taille totale plutôt que par qui est éligible"
+    },
+    {
+     "en": "A persona portrait where a negotiation map is needed",
+     "fr": "Un portrait de persona là où il faut une carte de négociation"
+    },
+    {
+     "en": "Taking stated interest for a need",
+     "fr": "Prendre un intérêt déclaré pour un besoin"
+    },
+    {
+     "en": "Skipping the customers who left or chose something else",
+     "fr": "Oublier les clients partis ou qui ont choisi autre chose"
+    },
+    {
+     "en": "A first draft polished in private instead of shown and corrected",
+     "fr": "Un premier brouillon peaufiné en privé au lieu d'être montré et corrigé"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "leads",
+     "brings": {
+      "en": "Eligible base by segment, the dated reason it matters now, where margin sits",
+      "fr": "Base éligible par segment, raison datée de l'urgence, où se trouve la marge"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "leads",
+     "brings": {
+      "en": "The whole field ranked, doing nothing included; what lost and hesitant buyers say",
+      "fr": "Tout le champ classé, ne rien faire compris ; ce que disent les acheteurs perdus ou hésitants"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "leads",
+     "brings": {
+      "en": "Who signs, uses, blocks, recommends; the trigger; fit with our customers",
+      "fr": "Qui signe, utilise, bloque, recommande ; le déclencheur ; l'adéquation avec nos clients"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "Do our routes reach these people at all",
+      "fr": "Nos routes atteignent-elles ces personnes"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing is worded, priced, funded or launched before the problem is established; collect what this discipline will need",
+      "fr": "Trop tôt : rien ne se formule, ne se tarife, ne se finance ni ne se lance avant que le problème soit établi ; collecter ce dont la discipline aura besoin"
+     }
+    }
+   ],
+   "reference": "reference/problem.md"
+  },
+  {
+   "number": 2,
+   "key": "case",
+   "command": "case",
+   "name": {
+    "en": "Business case",
+    "fr": "Business case"
+   },
+   "question": {
+    "en": "Is it worth pursuing, against doing nothing and against the best other use of the same means?",
+    "fr": "Cela vaut-il d'être poursuivi, face à ne rien faire et face au meilleur autre usage des mêmes moyens ?"
+   },
+   "comes_in_with": {
+    "en": "An established problem",
+    "fr": "Un problème établi"
+   },
+   "leaves_with": {
+    "en": "The preliminary business case, with its announcement test, and its gate",
+    "fr": "Le business case préliminaire, avec son test de l'annonce, et son gate"
+   },
+   "ends_on": {
+    "kind": "gate",
+    "gate": "business_case",
+    "file": "gate-business-case.md",
+    "outcomes": [
+     "pursue",
+     "reshape",
+     "park",
+     "stop"
+    ]
+   },
+   "who_decides": {
+    "en": "The project's decider",
+    "fr": "Le décideur du projet"
+   },
+   "a_yes_authorises": {
+    "en": "The work on the path and the offer and the tests named, not the build",
+    "fr": "Le travail sur la voie et l'offre et les tests nommés, pas la construction"
+   },
+   "governance": {
+    "en": "Who decides the business case, and by when",
+    "fr": "Qui décide du business case, et pour quand"
+   },
+   "traps": [
+    {
+     "en": "A case measured against zero instead of against what would happen anyway",
+     "fr": "Un cas mesuré contre zéro plutôt que contre ce qui se passerait de toute façon"
+    },
+    {
+     "en": "A case that only holds in the high case",
+     "fr": "Un cas qui ne tient que dans le cas haut"
+    },
+    {
+     "en": "A cost filled in by anyone but the team",
+     "fr": "Un coût rempli par quelqu'un d'autre que l'équipe"
+    },
+    {
+     "en": "A mandatory object dressed in a revenue forecast",
+     "fr": "Un objet obligatoire habillé d'une prévision de revenu"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "leads",
+     "brings": {
+      "en": "The order of magnitude: low, central and high, by lever, formulas and assumptions shown",
+      "fr": "L'ordre de grandeur : bas, central, haut, par levier, formules et hypothèses montrées"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "The likely reaction, and what doing nothing costs the buyer",
+      "fr": "La réaction probable, et ce que coûte l'inaction à l'acheteur"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Fit and weight of the segments",
+      "fr": "Adéquation et poids des segments"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing here decides a price, a tier or a channel",
+      "fr": "Trop tôt : rien ici ne décide un prix, un tier ou un canal"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing here decides a price, a tier or a channel",
+      "fr": "Trop tôt : rien ici ne décide un prix, un tier ou un canal"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "The share reachable through our routes over the horizon",
+      "fr": "La part atteignable par nos routes sur l'horizon"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "contributes",
+     "brings": {
+      "en": "Who pays, and how the value comes back",
+      "fr": "Qui paie, comment la valeur revient"
+     },
+     "limit": {
+      "en": "Allowed: a range to size the case, bounded by the company's own plans, never a price",
+      "fr": "Permis : une fourchette pour dimensionner, bornée par nos propres plans, jamais un prix"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "not yet",
+     "brings": {
+      "en": "Allowed: at most a first tier proposal",
+      "fr": "Permis : au plus une première proposition de tier"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing here decides a price, a tier or a channel",
+      "fr": "Trop tôt : rien ici ne décide un prix, un tier ou un canal"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "contributes",
+     "brings": {
+      "en": "The first-value threshold",
+      "fr": "Seuil de première valeur"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "contributes",
+     "brings": {
+      "en": "What the base's usage says for the expansion and retention levers",
+      "fr": "Ce que dit l'usage de la base pour les leviers d'expansion et de rétention"
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: nothing here decides a price, a tier or a channel",
+      "fr": "Trop tôt : rien ici ne décide un prix, un tier ou un canal"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "leads",
+     "brings": {
+      "en": "What the decider would invest, and what the same means would deliver otherwise",
+      "fr": "Ce que le décideur investirait, et ce que les mêmes moyens produiraient sinon"
+     }
+    }
+   ],
+   "reference": "reference/case.md"
+  },
+  {
+   "number": 3,
+   "key": "path",
+   "command": "path",
+   "name": {
+    "en": "Path",
+    "fr": "Voie"
+   },
+   "question": {
+    "en": "What is the smallest and best way to deliver it: nothing new, build, buy, partner, or a mix?",
+    "fr": "Quelle est la plus petite et la meilleure façon de le livrer : rien de neuf, build, buy, partner, ou un mix ?"
+   },
+   "comes_in_with": {
+    "en": "A pursue decision",
+    "fr": "Une décision pursue"
+   },
+   "leaves_with": {
+    "en": "The path chosen, what is committed to it, and its gate",
+    "fr": "La voie choisie, ce qui y est engagé, et son gate"
+   },
+   "ends_on": {
+    "kind": "gate",
+    "gate": "path",
+    "file": "gate-offer-decision.md",
+    "outcomes": [
+     "nothing new",
+     "build",
+     "buy",
+     "partner",
+     "mix"
+    ]
+   },
+   "who_decides": {
+    "en": "The decider, with the PM and whoever holds the money",
+    "fr": "Le décideur, avec le PM et la personne qui tient le budget"
+   },
+   "a_yes_authorises": {
+    "en": "The first tranche on the chosen path",
+    "fr": "La première tranche sur la voie choisie"
+   },
+   "governance": {
+    "en": "Who decides the path, and who must agree",
+    "fr": "Qui décide de la voie, et qui doit être d'accord"
+   },
+   "traps": [
+    {
+     "en": "Assuming that an attractive opportunity must be built in-house",
+     "fr": "Supposer qu'une opportunité attirante doit se construire en interne"
+    },
+    {
+     "en": "Renting what differentiates",
+     "fr": "Louer ce qui différencie"
+    },
+    {
+     "en": "Comparing options on different horizons",
+     "fr": "Comparer des options sur des horizons différents"
+    },
+    {
+     "en": "A partner chosen for speed that keeps the customer",
+     "fr": "Un partenaire choisi pour la vitesse et qui garde le client"
+    },
+    {
+     "en": "Funding with no stop written",
+     "fr": "Financer sans seuil d'arrêt écrit"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "contributes",
+     "brings": {
+      "en": "The window, and what each month of delay costs",
+      "fr": "La fenêtre, et ce que coûte chaque mois de retard"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "Is the capability why customers choose us; who else could buy or sign the same partner",
+      "fr": "La capacité est-elle la raison pour laquelle on nous choisit ; qui d'autre pourrait acheter ou signer le même partenaire"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Whose customer it would be on each path",
+      "fr": "À qui serait le client sur chaque voie"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "contributes",
+     "brings": {
+      "en": "What must stay ours because it differentiates",
+      "fr": "Ce qui doit rester à nous parce que cela nous différencie"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "A partner as a route; channel conflict",
+      "fr": "Un partenaire comme route ; le conflit de canal"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "contributes",
+     "brings": {
+      "en": "The margin each path leaves",
+      "fr": "La marge que laisse chaque voie"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: the path comes before the wording and the launch",
+      "fr": "Trop tôt : la voie passe avant les mots et le lancement"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "leads",
+     "brings": {
+      "en": "The business reading of the path at rough grain (top line or bottom line, return, payback, cost of the route), who commits to it, the stop threshold",
+      "fr": "La lecture business de la voie à grosse maille (top line ou bottom line, retour, payback, coût de la route), qui s'y engage, le seuil d'arrêt"
+     }
+    }
+   ],
+   "reference": "reference/path.md"
+  },
+  {
+   "number": 4,
+   "key": "offer",
+   "command": "offer",
+   "name": {
+    "en": "Offer",
+    "fr": "Offre"
+   },
+   "question": {
+    "en": "What do we sell, to whom, against what, with what promise, at what price or in which plan, through which route?",
+    "fr": "Que vend-on, à qui, contre quoi, avec quelle promesse, à quel prix ou dans quel plan, par quelle route ?"
+   },
+   "comes_in_with": {
+    "en": "A path",
+    "fr": "Une voie"
+   },
+   "leaves_with": {
+    "en": "The offer decision, the tier frozen, the launch brief started, and its gate",
+    "fr": "La décision d'offre, le tier gelé, le launch brief commencé, et son gate"
+   },
+   "ends_on": {
+    "kind": "gate",
+    "gate": "offer",
+    "file": "gate-offer-decision.md",
+    "outcomes": []
+   },
+   "who_decides": {
+    "en": "The decider; the revenue owner signs price and entitlements",
+    "fr": "Le décideur ; le responsable du revenu signe prix et droits"
+   },
+   "a_yes_authorises": {
+    "en": "The build to market, the launch brief",
+    "fr": "La construction jusqu'au marché, le launch brief"
+   },
+   "governance": {
+    "en": "Who signs price and entitlements; the requester confirming the offer covers the need",
+    "fr": "Qui signe prix et droits ; le demandeur qui confirme que l'offre couvre le besoin"
+   },
+   "traps": [
+    {
+     "en": "A price set with no market in the room",
+     "fr": "Un prix fixé sans le marché dans la salle"
+    },
+    {
+     "en": "An offer chosen by removing short-term risks",
+     "fr": "Une offre choisie en éliminant les risques de court terme"
+    },
+    {
+     "en": "Positioning written as a tagline",
+     "fr": "Un positionnement écrit comme un slogan"
+    },
+    {
+     "en": "A value metric picked because it is easy to bill",
+     "fr": "Une value metric choisie parce qu'elle est facile à facturer"
+    },
+    {
+     "en": "An offer the product cannot meter, entitle or bill",
+     "fr": "Une offre que le produit ne sait ni compter, ni ouvrir, ni facturer"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "contributes",
+     "brings": {
+      "en": "Refreshed where the working hypotheses moved",
+      "fr": "Rafraîchi là où les hypothèses de travail ont bougé"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "Refreshed where the working hypotheses moved",
+      "fr": "Rafraîchi là où les hypothèses de travail ont bougé"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Refreshed where the working hypotheses moved",
+      "fr": "Rafraîchi là où les hypothèses de travail ont bougé"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "leads",
+     "brings": {
+      "en": "The object against its real alternative",
+      "fr": "L'objet face à son alternative réelle"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "leads",
+     "brings": {
+      "en": "The messaging house the bible will be built from",
+      "fr": "La messaging house dont la bible sera tirée"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "leads",
+     "brings": {
+      "en": "The route and its cost; the surface that carries discovery",
+      "fr": "La route et son coût ; la surface qui porte la découverte"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "leads",
+     "brings": {
+      "en": "Place in the offer, value metric, level, evidence of willingness to pay",
+      "fr": "Place dans l'offre, value metric, niveau, preuve de consentement à payer"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "contributes",
+     "brings": {
+      "en": "The tier, and the first sections of the launch brief",
+      "fr": "Le tier, et les premières sections du launch brief"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "contributes",
+     "brings": {
+      "en": "Does the tier need a runway",
+      "fr": "Le tier demande-t-il une piste d'élan"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "contributes",
+     "brings": {
+      "en": "The first act of value, defined before any beta",
+      "fr": "Le premier acte de valeur, défini avant toute bêta"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": null,
+      "fr": null
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "not yet",
+     "brings": {
+      "en": "Too early: thresholds are written at readiness, once the offer exists",
+      "fr": "Trop tôt : les seuils s'écrivent à la préparation, une fois l'offre définie"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "contributes",
+     "brings": {
+      "en": "The financial movement the offer must produce, read against what the path committed",
+      "fr": "Le mouvement financier que l'offre doit produire, lu face à ce que la voie a engagé"
+     }
+    }
+   ],
+   "reference": "reference/offer.md"
+  },
+  {
+   "number": 5,
+   "key": "readiness",
+   "command": "readiness",
+   "name": {
+    "en": "Readiness",
+    "fr": "Préparation"
+   },
+   "question": {
+    "en": "Can we actually bill, and is the field ready?",
+    "fr": "Peut-on vraiment facturer, et le terrain est-il prêt ?"
+   },
+   "comes_in_with": {
+    "en": "An offer decided and a tier",
+    "fr": "Une offre décidée et un tier"
+   },
+   "leaves_with": {
+    "en": "The framing documents, the bible structure, the thresholds, and the go / no-go gate",
+    "fr": "Les documents de cadrage, la structure de la bible, les seuils, et le gate go / no-go"
+   },
+   "ends_on": {
+    "kind": "gate",
+    "gate": "go_no_go",
+    "file": "gate-go-no-go.md",
+    "outcomes": [
+     "go",
+     "no-go"
+    ]
+   },
+   "who_decides": {
+    "en": "The PMM owner pronounces it, for the decider",
+    "fr": "Le responsable PMM le prononce, pour le décideur"
+   },
+   "a_yes_authorises": {
+    "en": "The announcement and the enablement",
+    "fr": "L'annonce et l'enablement"
+   },
+   "governance": {
+    "en": "Each function concerned, blocking or consulted, and its answer recorded",
+    "fr": "Chaque fonction concernée, bloquante ou consultée, et sa réponse notée"
+   },
+   "pilot": {
+    "position": "first_half",
+    "read_by_gate": "go_no_go",
+    "reads": "value_proof",
+    "statement": {
+     "en": "The pilot is the first half of stage 5, Readiness: the go / no-go reads its proof of value.",
+     "fr": "Le pilote est la première moitié de l'étape 5 Readiness : le go / no-go lit sa preuve de valeur."
+    }
+   },
+   "traps": [
+    {
+     "en": "A beta that measures affection",
+     "fr": "Une bêta qui mesure l'affection"
+    },
+    {
+     "en": "A yes in a meeting taken as readiness",
+     "fr": "Un oui en réunion pris pour de la readiness"
+    },
+    {
+     "en": "A threshold with no instrumentation",
+     "fr": "Un seuil sans instrumentation"
+    },
+    {
+     "en": "Several descriptions of the object in circulation",
+     "fr": "Plusieurs descriptions de l'objet en circulation"
+    },
+    {
+     "en": "The date deciding instead of the readiness",
+     "fr": "La date qui décide à la place de la readiness"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "not yet",
+     "brings": {
+      "en": "Allowed: a refresh only if a catalyst moved",
+      "fr": "Permis : un rafraîchissement seulement si un catalyseur a bougé"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "The frame of the sales cards",
+      "fr": "Le cadre des cartes de vente"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Qualification: who to pitch, who not to",
+      "fr": "Qualification : à qui présenter, à qui ne pas présenter"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "contributes",
+     "brings": {
+      "en": "The promise the bible carries",
+      "fr": "La promesse que porte la bible"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "contributes",
+     "brings": {
+      "en": "The language the bible carries",
+      "fr": "Le langage que porte la bible"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "Routing and handovers",
+      "fr": "Routage et passages de relais"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "contributes",
+     "brings": {
+      "en": "The price in the billing tool, the discount rules",
+      "fr": "Le prix dans l'outil de facturation, les règles de remise"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "leads",
+     "brings": {
+      "en": "Launch brief, phasing and beta, landing definition, readiness by function, work-back, go / no-go criteria, bible structure",
+      "fr": "Launch brief, phasage et bêta, définition de l'atterrissage, readiness par fonction, rétroplanning, critères de go / no-go, structure de la bible"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "contributes",
+     "brings": {
+      "en": "The runway brief",
+      "fr": "Le brief de piste d'élan"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "contributes",
+     "brings": {
+      "en": "The activation path and its sequences, framed",
+      "fr": "Le chemin d'activation et ses séquences, cadrés"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": null,
+      "fr": null
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "contributes",
+     "brings": {
+      "en": "Thresholds and instrumentation: no go without them",
+      "fr": "Seuils et instrumentation : pas de go sans eux"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "contributes",
+     "brings": {
+      "en": "The launch tranche, if not yet committed",
+      "fr": "La tranche de lancement, si elle n'est pas encore engagée"
+     }
+    }
+   ],
+   "reference": "reference/readiness.md"
+  },
+  {
+   "number": 6,
+   "key": "entry",
+   "command": "entry",
+   "name": {
+    "en": "Market entry",
+    "fr": "Mise en marché"
+   },
+   "question": {
+    "en": "Does the market see, understand and reach the offer?",
+    "fr": "Le marché voit-il, comprend-il et atteint-il l'offre ?"
+   },
+   "comes_in_with": {
+    "en": "A go",
+    "fr": "Un go"
+   },
+   "leaves_with": {
+    "en": "The rollout done phase by phase and a first reading",
+    "fr": "Le déploiement fait phase par phase et une première lecture"
+   },
+   "ends_on": {
+    "kind": "first_reading",
+    "gate": null,
+    "file": "gate-go-no-go.md",
+    "outcomes": [
+     "expand",
+     "hold",
+     "roll back"
+    ]
+   },
+   "who_decides": {
+    "en": "The PMM owner, under the runbook's rollback rule",
+    "fr": "Le responsable PMM, selon la règle de retour arrière du runbook"
+   },
+   "a_yes_authorises": {
+    "en": "The next phase of the rollout",
+    "fr": "La phase suivante du déploiement"
+   },
+   "governance": {
+    "en": "Who pronounces expand, hold or roll back",
+    "fr": "Qui prononce étendre, tenir ou revenir en arrière"
+   },
+   "reads": [
+    "first_value"
+   ],
+   "traps": [
+    {
+     "en": "Treating day 0 as the end",
+     "fr": "Prendre le jour 0 pour la fin"
+    },
+    {
+     "en": "Re-announcing when the problem is activation",
+     "fr": "Réannoncer quand le problème est l'activation"
+    },
+    {
+     "en": "Changing the price on the first objection",
+     "fr": "Changer le prix à la première objection"
+    },
+    {
+     "en": "Reading volumes with no denominator",
+     "fr": "Lire des volumes sans dénominateur"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "not yet",
+     "brings": {
+      "en": "Nothing is re-decided on a few days of data: note it for the review",
+      "fr": "Rien ne se redécide sur quelques jours de données : le noter pour la revue"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "The alternatives' reaction, the first objections heard",
+      "fr": "La réaction des alternatives, les premières objections entendues"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "not yet",
+     "brings": {
+      "en": "Nothing is re-decided on a few days of data: note it for the review",
+      "fr": "Rien ne se redécide sur quelques jours de données : le noter pour la revue"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "contributes",
+     "brings": {
+      "en": "Message gaps found in the field",
+      "fr": "Écarts de message relevés sur le terrain"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "contributes",
+     "brings": {
+      "en": "Message gaps logged as bible versions",
+      "fr": "Écarts de message consignés comme versions de la bible"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "Each route doing its part",
+      "fr": "Chaque route fait sa part"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "not yet",
+     "brings": {
+      "en": "Nothing is re-decided on a few days of data: note it for the review",
+      "fr": "Rien ne se redécide sur quelques jours de données : le noter pour la revue"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "leads",
+     "brings": {
+      "en": "Day 0, the phases, the first reading",
+      "fr": "Le jour 0, les phases, la première lecture"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "leads",
+     "brings": {
+      "en": "The runway turning into demand, by audience",
+      "fr": "La piste d'élan qui devient demande, par audience"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "leads",
+     "brings": {
+      "en": "The first users reaching first value",
+      "fr": "Les premiers utilisateurs atteignent la première valeur"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "not yet",
+     "brings": {
+      "en": null,
+      "fr": null
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "contributes",
+     "brings": {
+      "en": "The instruments reading true",
+      "fr": "Les instruments lisent juste"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "not yet",
+     "brings": {
+      "en": "Nothing is re-decided on a few days of data: note it for the review",
+      "fr": "Rien ne se redécide sur quelques jours de données : le noter pour la revue"
+     }
+    }
+   ],
+   "reference": "reference/entry.md"
+  },
+  {
+   "number": 7,
+   "key": "review",
+   "command": "review",
+   "name": {
+    "en": "Review",
+    "fr": "Revue"
+   },
+   "question": {
+    "en": "What revenue or retention movement did this produce, and what do we change?",
+    "fr": "Quel mouvement de revenu ou de rétention cela a-t-il produit, et que change-t-on ?"
+   },
+   "comes_in_with": {
+    "en": "Thresholds set before D0 and a business case with its driving assumptions",
+    "fr": "Des seuils fixés avant D0 et un business case avec ses hypothèses motrices"
+   },
+   "leaves_with": {
+    "en": "The review gate, and the business case reread against what happened",
+    "fr": "Le gate de revue, et le business case relu face à ce qui s'est passé"
+   },
+   "ends_on": {
+    "kind": "gate",
+    "gate": "review",
+    "file": "gate-growth-review.md",
+    "outcomes": [
+     "scale",
+     "iterate",
+     "pivot",
+     "maintain",
+     "sunset"
+    ],
+    "outcome_details": [
+     {
+      "key": "scale",
+      "meaning": {
+       "en": "The evidence holds: invest more.",
+       "fr": "La preuve tient : on investit davantage."
+      },
+      "reopens": []
+     },
+     {
+      "key": "iterate",
+      "meaning": {
+       "en": "Same customer, same problem, same proposition: correct it. An iterate names its kind (product, message, offer, route or readiness).",
+       "fr": "Même client, même problème, même proposition : on corrige. Nomme sa nature (produit, message, offre, route, readiness)."
+      },
+      "reopens": [
+       4,
+       5,
+       6
+      ],
+      "reopens_rule": {
+       "en": "The stage it names: 4, 5 or 6.",
+       "fr": "L'étape nommée : 4, 5 ou 6."
+      }
+     },
+     {
+      "key": "pivot",
+      "meaning": {
+       "en": "A meaningful change to the target customer, the problem, the proposition, the commercial model or the delivery approach.",
+       "fr": "Changement significatif de client cible, de problème, de proposition, de modèle commercial ou de mode de livraison."
+      },
+      "reopens": [
+       1,
+       3,
+       4
+      ],
+      "reopens_when": [
+       {
+        "stage": 1,
+        "when": {
+         "en": "The customer or the problem changes",
+         "fr": "Le client ou le problème change"
+        }
+       },
+       {
+        "stage": 3,
+        "when": {
+         "en": "The path (build, buy, partner) changes",
+         "fr": "Le chemin (build, buy, partner) change"
+        }
+       },
+       {
+        "stage": 4,
+        "when": {
+         "en": "The proposition or the commercial model changes",
+         "fr": "La proposition ou le modèle commercial change"
+        }
+       }
+      ]
+     },
+     {
+      "key": "maintain",
+      "meaning": {
+       "en": "Keep the offer, stop developing it. An active decision, not neglect.",
+       "fr": "On garde l'offre, on arrête de la développer. Décision active, pas un abandon."
+      },
+      "reopens": []
+     },
+     {
+      "key": "sunset",
+      "meaning": {
+       "en": "Withdraw the offer. Designed like a launch: the customers to migrate, the commitments to honour, who tells whom.",
+       "fr": "On retire l'offre. Se conçoit comme un lancement (clients à migrer, engagements, qui prévient qui)."
+      },
+      "reopens": []
+     }
+    ],
+    "open_review": {
+     "is_outcome": false,
+     "requires": [
+      "measure",
+      "threshold",
+      "reread_date"
+     ],
+     "when": {
+      "en": "A threshold is not readable yet, or was not set before D0.",
+      "fr": "Un seuil n'est pas encore lisible, ou n'a pas été posé avant D0."
+     },
+     "effect": {
+      "en": "The review stays open, with the measure, the threshold and the reread date; the approved plan carries on as it is.",
+      "fr": "La revue reste ouverte, avec la mesure, le seuil et la date de relecture ; le plan approuvé se poursuit tel quel."
+     },
+     "rule": {
+      "en": "\"We do not know yet\" is not an outcome. \"Decide later\" stays forbidden without these three.",
+      "fr": "« On ne sait pas encore » n'est pas une issue. « Decide later » reste interdit sans ces trois éléments."
+     }
+    },
+    "legacy_outcomes": {
+     "note": "Canon v1 values. A recorded decision is never rewritten: these values stay readable for ever and are never proposed. 'display_as' is approximate and serves display and statistics only.",
+     "values": [
+      {
+       "key": "continue",
+       "display_as": [],
+       "display_rule": "No equivalent: shown as it is."
+      },
+      {
+       "key": "accelerate",
+       "display_as": [
+        "scale"
+       ]
+      },
+      {
+       "key": "fix",
+       "display_as": [
+        "iterate"
+       ]
+      },
+      {
+       "key": "stop",
+       "display_as": [
+        "sunset",
+        "maintain"
+       ],
+       "display_rule": "sunset when the offer is withdrawn, maintain when it is not."
+      }
+     ]
+    }
+   },
+   "who_decides": {
+    "en": "The decider",
+    "fr": "Le décideur"
+   },
+   "a_yes_authorises": {
+    "en": "The next tranche, or the money moved elsewhere",
+    "fr": "La tranche suivante, ou l'argent déplacé ailleurs"
+   },
+   "governance": {
+    "en": "The review calendar and who decides each review",
+    "fr": "Le calendrier des revues et qui décide chacune"
+   },
+   "reads": [
+    "retention",
+    "expansion"
+   ],
+   "contributors_note": {
+    "en": "Every other competence contributes, as the place an iterate or a pivot sends the work back to.",
+    "fr": "Toutes les autres compétences contribuent, comme lieu où un iterate ou un pivot renvoie le travail."
+   },
+   "traps": [
+    {
+     "en": "Reporting instead of deciding",
+     "fr": "Rendre compte au lieu de décider"
+    },
+    {
+     "en": "Crediting the object with what would have happened anyway",
+     "fr": "Créditer l'objet de ce qui se serait produit de toute façon"
+    },
+    {
+     "en": "An assumption quietly replaced by its actual",
+     "fr": "Une hypothèse discrètement remplacée par son réel"
+    },
+    {
+     "en": "Nothing ever stopped",
+     "fr": "Rien n'est jamais arrêté"
+    }
+   ],
+   "disciplines": [
+    {
+     "key": "market",
+     "command": "market",
+     "role": "contributes",
+     "brings": {
+      "en": "Did the base or the catalyst move",
+      "fr": "La base ou le catalyseur ont-ils bougé"
+     }
+    },
+    {
+     "key": "compete",
+     "command": "compete",
+     "role": "contributes",
+     "brings": {
+      "en": "Win/loss since launch",
+      "fr": "Win/loss depuis le lancement"
+     }
+    },
+    {
+     "key": "buyers",
+     "command": "buyers",
+     "role": "contributes",
+     "brings": {
+      "en": "Who really bought and used",
+      "fr": "Qui a réellement acheté et utilisé"
+     }
+    },
+    {
+     "key": "position",
+     "command": "position",
+     "role": "contributes",
+     "brings": {
+      "en": "Message gaps",
+      "fr": "Écarts de message"
+     }
+    },
+    {
+     "key": "position",
+     "command": "message",
+     "role": "contributes",
+     "brings": {
+      "en": "Message gaps",
+      "fr": "Écarts de message"
+     }
+    },
+    {
+     "key": "distribute",
+     "command": "distribute",
+     "role": "contributes",
+     "brings": {
+      "en": "Routes read by their cost and yield",
+      "fr": "Routes lues par leur coût et leur rendement"
+     }
+    },
+    {
+     "key": "price",
+     "command": "price",
+     "role": "contributes",
+     "brings": {
+      "en": "Price realised, discounts given",
+      "fr": "Prix réalisé, remises accordées"
+     }
+    },
+    {
+     "key": "launch",
+     "command": "launch",
+     "role": "contributes",
+     "brings": {
+      "en": "Readiness misses",
+      "fr": "Manques de readiness"
+     }
+    },
+    {
+     "key": "demand",
+     "command": "demand",
+     "role": "contributes",
+     "brings": {
+      "en": "Created against captured demand",
+      "fr": "Demande créée face à demande captée"
+     }
+    },
+    {
+     "key": "land",
+     "command": "land",
+     "role": "contributes",
+     "brings": {
+      "en": "Who reached first value, and where the path breaks",
+      "fr": "Qui a atteint la première valeur, et où le chemin casse"
+     }
+    },
+    {
+     "key": "expand",
+     "command": "expand",
+     "role": "leads",
+     "brings": {
+      "en": "Retention, recurring use and expansion, read against their thresholds",
+      "fr": "Rétention, usage récurrent et expansion, lus face à leurs seuils"
+     }
+    },
+    {
+     "key": "loop",
+     "command": "loop",
+     "role": "leads",
+     "brings": {
+      "en": "The reading against thresholds, the decision rule, the reallocation",
+      "fr": "La lecture face aux seuils, la règle de décision, la réallocation"
+     }
+    },
+    {
+     "key": "invest",
+     "command": "invest",
+     "role": "leads",
+     "brings": {
+      "en": "Expected against actual return, the next tranche or the stop",
+      "fr": "Retour attendu face au retour réel, la tranche suivante ou l'arrêt"
+     }
+    }
+   ],
+   "reference": "reference/review.md"
+  }
+ ]
+}

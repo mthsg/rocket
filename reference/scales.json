@@ -1,0 +1,52 @@
+{
+ "format": "rocket-scales",
+ "format_version": 1,
+ "canon_version": "2.3.3",
+ "note": "The evidence scale, the only one. English as written in the skill (reference/audit.md); French is a plain translation.",
+ "scales": [
+  {
+   "key": "evidence",
+   "name": {
+    "en": "The evidence scale",
+    "fr": "L'échelle de preuve"
+   },
+   "levels": [
+    {
+     "score": 0,
+     "meaning": {
+      "en": "Nothing, or nobody has thought about it",
+      "fr": "Rien, ou personne n'y a réfléchi"
+     }
+    },
+    {
+     "score": 1,
+     "meaning": {
+      "en": "An opinion, an unsourced claim",
+      "fr": "Une opinion, une affirmation sans source"
+     }
+    },
+    {
+     "score": 2,
+     "meaning": {
+      "en": "Hypotheses partly supported, contradictions still open",
+      "fr": "Des hypothèses en partie étayées, des contradictions encore ouvertes"
+     }
+    },
+    {
+     "score": 3,
+     "meaning": {
+      "en": "Enough to decide, from one source",
+      "fr": "De quoi décider, à partir d'une seule source"
+     }
+    },
+    {
+     "score": 4,
+     "meaning": {
+      "en": "Ready for the decision: two sources of different kinds, a named owner",
+      "fr": "Prêt pour la décision : deux sources de nature différente, un responsable nommé"
+     }
+    }
+   ]
+  }
+ ]
+}

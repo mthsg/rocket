@@ -1,0 +1,46 @@
+{
+ "canon": "rocket-method (the method's canon)",
+ "canon_version": "2.3.3",
+ "files": [
+  {
+   "file": "method/journey-matrix.json",
+   "sha256": "fad6dcdff03d0de4bdc760ef85b82b340e06972186a912a25b3eb0f5aee53215"
+  },
+  {
+   "file": "method/disciplines.json",
+   "sha256": "816361d1c95023638cd205f3cc981255d78c549df8c7511f011adea51074908e"
+  },
+  {
+   "file": "method/convictions.json",
+   "sha256": "63815ea8bc5c41939427c3321172b4e334b9e189ebcd59f8227ea61c1215f171"
+  },
+  {
+   "file": "method/scales.json",
+   "sha256": "2cd5ce704e5d4c50123b1da2776777500827cb7a64585e3844754851effff000"
+  },
+  {
+   "file": "method/legacy-map.json",
+   "sha256": "f32dc4cf5f780fcc6714d630419c6c50a8d5632f6e57ee53a194d0f383ed1969"
+  },
+  {
+   "file": "exchange/rocket-project.schema.json",
+   "sha256": "7a1cd3e3a112cb760ba04e738804a02adce15409451f882a1038dc2c38f6f493"
+  },
+  {
+   "file": "exchange/exchange-keys.json",
+   "sha256": "9d9410d1b9ededf31d8bf4d6cb266e884695117e7ad4a053d38367f398bb47ac"
+  },
+  {
+   "file": "exchange/exchange-migration.json",
+   "sha256": "5f5624763ffdfe27d23777741f621b55670deb62cb12fd101d53ac0fba831fad"
+  },
+  {
+   "file": "exchange/rocket-format4.schema.json",
+   "sha256": "f0dd5cca3b3201aa94187e25cc6cbb26aee405d81e9cfb7d16c07d83d26959e3"
+  },
+  {
+   "file": "exchange/format4-rules.json",
+   "sha256": "85014eb86e63553f8da047837859a8ea922433277c9bca40927e74a6d0f04cbf"
+  }
+ ]
+}

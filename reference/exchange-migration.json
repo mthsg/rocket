@@ -1,0 +1,188 @@
+{
+ "format": "rocket-exchange-migration",
+ "format_version": 3,
+ "canon_version": "2.3.3",
+ "note": "Single source for reading an older rocket-project.json as format 3. The chain runs step by step: a format 1 file goes through v1_to_v2, then v2_to_v3. Each step is written once, here; the skill and Launchpad apply it, they never rewrite it. A tool that meets a format_version it does not know refuses the file with a message.",
+ "chain": [
+  1,
+  2,
+  3
+ ],
+ "v1_to_v2": {
+  "gate_types": {
+   "understand": "business_case",
+   "shape_path": "path",
+   "shape_offer": "offer",
+   "launch": "go_no_go",
+   "grow": "review"
+  },
+  "gate_type_shape": {
+   "becomes": [
+    "path",
+    "offer"
+   ],
+   "rule": "A format 1 gate of type 'shape' (one decision) becomes two gates, path (stage 3, in_question false) and offer (stage 4). The offer gate keeps everything the shape gate carried. The path gate carries status, and file, decider, asked_for and conditional_on when the shape gate carried them, nothing else. The recommendation: when its outcome is a path outcome (nothing new, build, buy, partner, mix), the path gate gets it (that outcome, and the text if any) and the offer gate gets it with outcome null, text kept; otherwise only the offer gate has it. Items shape.path.* go on path, items shape.offer.* on offer.",
+   "decisions": "Decisions recorded on a format 1 'shape' gate go on offer. A path gate with in_question false can be 'decided' with no decision of its own: it is decided with the offer."
+  },
+  "gate_status_skipped": "A gate with status 'skipped' is removed when its stage is outside project.stages, and becomes 'not started' inside. A skipped 'shape' gate is split first, then the rule applies to path and to offer, each by its own stage.",
+  "gate_stage": {
+   "business_case": 2,
+   "path": 3,
+   "offer": 4,
+   "go_no_go": 5,
+   "review": 7
+  },
+  "gate_file": {
+   "business_case": "gate-business-case.md",
+   "path": "gate-offer-decision.md",
+   "offer": "gate-offer-decision.md",
+   "go_no_go": "gate-go-no-go.md",
+   "review": "gate-growth-review.md"
+  },
+  "gate_file_note": "path and offer share one file, so one deliverable status for two gates: that of the offer gate. Reviews that recur take one file each (gate-growth-review-<topic>.md).",
+  "plan_gate_ids": {
+   "G-U": "G-CASE",
+   "G-S1": "G-PATH",
+   "G-S2": "G-OFFER",
+   "G-S": "G-OFFER",
+   "G-L": "G-GO",
+   "G-G": "G-REVIEW"
+  },
+  "plan_serves_gate": {
+   "Understand": "business_case",
+   "Shape": "offer",
+   "Launch": "go_no_go",
+   "Grow": "review"
+  },
+  "plan_serves_gate_note": "A format 1 line serving 'Shape' serves the offer gate, unless its discipline is 07 (fund), its identifier is G-S1, or its serves_gate_note says 'time 1', in which case it serves the path gate. A serves_gate_note of 'time 1' or 'time 2' is then removed.",
+  "pillars_to_stages": {
+   "Understand": [
+    1,
+    2
+   ],
+   "Shape": [
+    3,
+    4
+   ],
+   "Launch": [
+    5,
+    6
+   ],
+   "Grow": [
+    7
+   ],
+   "rule": "project.stages.from is the first stage of the first pillar selected, project.stages.to the last stage of the last pillar selected. A format 1 file without pillars takes its stages from its gates that are not 'skipped' (shape counting as offer, stage 4): from the lowest to the highest; without such gates, 0 to 7. The idea of origin travels in origin_idea and does not make the project start at stage 0."
+  },
+  "decision_kinds": {
+   "stage1": "removed: the stage 1 checkpoint is the item problem.checkpoint; a decision of kind stage1 is removed and the report says so",
+   "stage6": "kept: the first reading after the go"
+  },
+  "key_prefixes": {
+   "stage1.checkpoint": "problem.checkpoint",
+   "understand.": "case.",
+   "shape.path.": "path.",
+   "shape.offer.": "offer.",
+   "launch.criterion.": "readiness.criterion.",
+   "launch.readiness.": "readiness.function.",
+   "launch.landing_definition": "readiness.landing_definition",
+   "launch.first_reading": "entry.first_reading",
+   "grow.": "review."
+  },
+  "keys_retired": {
+   "bible.section.*": "bible.sections[]",
+   "understand.authorises": "decisions[].authorises and decisions[].envelope",
+   "understand.stop_criteria": "gates[].stop_criteria"
+  },
+  "commands": {
+   "understand": [
+    "problem",
+    "case"
+   ],
+   "shape": [
+    "path",
+    "offer"
+   ],
+   "launch": [
+    "readiness",
+    "entry"
+   ],
+   "grow": [
+    "review"
+   ]
+  },
+  "key_prefixes_note": "The same prefixes apply to what follows 'custom.' in a custom key: custom.understand.1 becomes custom.case.1, custom.launch.criterion.2 becomes custom.readiness.criterion.2, custom.launch.readiness.3 becomes custom.readiness.function.3, custom.grow.level.1 becomes custom.review.level.1, custom.shape.path.1 becomes custom.path.1. The number is kept.",
+  "item_gate": "The gate of an item is read from exchange-keys.json, not from gate_types: entry.first_reading has no gate.",
+  "in_question": "A format 1 pair shape_path and shape_offer becomes path and offer with in_question true on path (the format did not carry the information); a single 'shape' gate becomes path with in_question false. The skill corrects it at its next export.",
+  "note": "Single source for reading a format 1 rocket-project.json as format 2. Format 1 grouped the journey by pillar; format 2 names stages and gates by what they decide. Discipline numbers (01 to 12) and the identifiers D<discipline>-<n>, A-n, I-n, C-n, Q-n, H-n, IDEA-n do not change.",
+  "keys_retired_rule": "An item whose key matches keys_retired is removed (not renamed, not moved), and the report says where the information now lives.",
+  "rewrite_refs": "Rewritten with the entry they name: changes[].ref (gate:<type> and decision:<gate> to the format 2 gate names, item:<key> to the format 2 key, plan:<id> and owner:<id> to the format 2 gate line ids), owners[].item, to_confirm[].ref and withdrawn[].ref. Free text is never rewritten.",
+  "counts": "counts follows what the migration adds or removes: a shape gate becomes two, a skipped gate outside the stages, a stage1 decision and a retired item are no longer counted."
+ },
+ "v2_to_v3": {
+  "note": "Format 2 named a competence by its canon v1 number (01 to 12) in plan[].discipline, in the deliverable identifiers D<NN>-<n> and in audits[].scores[].discipline. Format 3 names it by its canon v2 key. The rule goes through the v1 number, never through a command or a short name (legacy-map.json, migration_rule): the v1 command 'land' meant 08, which is 'launch'.",
+  "discipline_number_to_key": {
+   "01": "market",
+   "02": "compete",
+   "03": "buyers",
+   "04": "position",
+   "05": "distribute",
+   "06": "price",
+   "07": "invest",
+   "08": "launch",
+   "09": "demand",
+   "11": "loop",
+   "12": "operate"
+  },
+  "discipline_number_to_key_note": "The v1 numbers and their keys, as in legacy-map.json disciplines_v1. 10 (activate) is split by the rule below. 12 (operate) is a retired key: read and never proposed.",
+  "split_10": {
+   "rule": "A plan line of the old 10 (activate) whose serves_gate is 'review' goes to 'expand'; every other line, serves_gate null included, goes to 'land'. A line of the old 10 that serves the go (a retention or expansion task prepared before the launch) goes to 'land' like any line that does not serve the review: this is the rule, not a mistake to correct.",
+   "serves_review": "expand",
+   "otherwise": "land"
+  },
+  "retired": {
+   "operate": "A line D12-n becomes D-operate-n with discipline 'operate', flagged as a retired competence. Never dropped: an importer drops nothing."
+  },
+  "plan_ids": {
+   "rule": "D<NN>-<n> becomes D-<key>-<n> with the key given by the number (split_10 for 10) and <n> written as an integer without a leading zero; the old identifier goes to legacy_id. A, I, C and G identifiers do not change. A number that is not 01 to 12 is refused with a message. Two lines that would get the same new identifier (D02-01 and D02-1) make the file refused with a message.",
+   "legacy_id": "the format 2 id, kept for ever"
+  },
+  "rewrite_refs": "Every structured reference to a plan identifier is rewritten with the line: owners[].item, changes[].ref (plan:<id> and owner:<id>), to_confirm[].ref and withdrawn[].ref. Items carry no structured reference to a plan line. Free text (status_note, current_state, notes, item content) and the Markdown bodies of deliverables are never rewritten: they keep citing the old identifier, which legacy_id resolves.",
+  "audits": {
+   "rule": "audits[].scores[].discipline: the number becomes the key. A score of the old 10 is copied on 'land' and on 'expand', each with derived_from 'activate'. A score of the old 12 (operate) is dropped, and the importer says so in its report.",
+   "copied_from_10": [
+    "land",
+    "expand"
+   ],
+   "dropped": [
+    "12"
+   ]
+  },
+  "decision_ids": {
+   "rule": "Every decision receives an id DEC-<n>, n from 1, in an order drawn from its content so that two copies of the same project give the same ids: date, rank of the stage (triage 0; a gate decision: its stage; stage6 6; tier_frozen 4; bible_change 5), gate_seq, sub_object, phase, then the order of the file. Only two decisions on the same gate, the same day, the same sub_object and the same phase (reopen, then decide again) keep the order of the file, which is the order they were written on both sides (the skill's register, Launchpad's append-only log). Later decisions take the next number; a number is never reused. The decisions keep their place in the file: only id is added.",
+   "changes_refs": "A changes[] reference decision:<gate or kind>:<date>[:<sub_object>][:<phase>] becomes the DEC-<n> of the decision it names (same gate or kind, date, sub_object and phase). When it names several, the references are matched in the order of their 'at', then of the file, to the decisions in their DEC order.",
+   "two_copies": "When a side migrates its own state against a common base (Launchpad's stored projects, the skill's files with their base), the base is migrated first and gives its numbers; an entry of the state found in the base, matched by content, takes the base's number; an entry absent from the base takes no number from the migration and gets the next free one when it is first exported, whatever its date (canon 2.0.1)."
+  },
+  "checkpoint_ids": {
+   "rule": "Every checkpoint receives an id CP-<n>, n from 1 in date order, then in seq order within a day, then in file order. seq stays as a display order.",
+   "changes_refs": "A changes[] reference checkpoint:<date>:<seq> becomes the CP-<n> of that checkpoint."
+  },
+  "outcomes": "Recorded outcomes are never rewritten. A first reading keeps expand, hold or roll back (the outcome 'expand' is not the competence of the same key). A review 'continue', 'accelerate', 'fix' or 'stop' stays as it is (journey-matrix.json, stage 7, legacy_outcomes). A legacy 'stop' on a review can be read with the item review.stop_kind (development or offer).",
+  "items": "No item key is renamed between format 2 and format 3. Items gain an optional phase; a first-reading item of format 2 has none.",
+  "open_review": "Format 2 has no open review: a review gate keeps its status, open_review is absent.",
+  "format_version": "set to 3 once every rule above has run",
+  "base_first": "The common base of a three-way comparison (the last file exchanged) is migrated with these same rules before any comparison: otherwise every line looks removed and added. When a local state holds decisions or checkpoints that the base does not, the base is migrated first: its decisions and checkpoints take the numbers of the migrated base, identical on both sides, and the purely local ones take the following numbers (or none until their first export), whatever their date. Numbering the whole local state at once, in the order of its content, would shift the numbers of the base.",
+  "item_refs": "A changes[] line naming an item becomes { ref: 'item', item: { key, sub_object, gate_seq, phase } }, the fields that do not apply being absent. A format 2 string is item:<key>[:<sub_object>][:<phase>], each segment present only when the item carries that field; ':' separates the segments, a comma belongs to the value. The string resolves when exactly one item of the file, written that way, gives it; item:<key> alone resolves when the key is unique in the file. A string that names no item or several is removed from changes[] and the report says so: the three-way comparison does not need it."
+ },
+ "conventions": {
+  "absent_and_null": "Absent means 'not said', null means 'emptied'. A migration never writes null, nor any field, that the source did not carry, except the fields format 3 requires (decisions[].id, checkpoints[].id) and the ones a rule below names. A field that loses its meaning is removed, not set to null.",
+  "identifiers": "The number of an identifier is an integer without a leading zero: D02-01 becomes D-compete-1, and the original spelling stays in legacy_id. A file in which two lines would give the same identifier (D02-01 and D02-1) is refused with a message; the migration never invents a number.",
+  "report": "What a migration removes or flags is said in its report: a decision or an item removed, a retired competence, an audit score dropped, a changes[] line that names no single item.",
+  "shared_identifiers": "Every identifier a copy creates carries its origin: <prefix>-<origin><n>, for DEC, CP, H, Q, A, I, C, IDEA and the plan lines D-<key>-<origin><n> (DEC-S12, CP-L4, H-Sqx3, D-invest-L2). An entry receives its identifier from the copy that writes it, at entry time, in that copy's own series; it never changes. No tool renumbers, sorts for numbering or tie-breaks identifiers: each copy numbers only its own entries. Inherited identifiers, without origin (DEC-7, D-land-1), come from the migration of a format 1 or 2 file (canon.py migrate, the base first) or from format 3 before canon 2.0.3; none is created afterwards, and an entry that is purely local when a copy migrates takes the origin of that copy. The same entry written by two copies is one entry. A checkpoint: same date and same text, character for character. A decision: same identity fields (kind, gate, gate_seq, sub_object, phase, date, outcome, by) and same texts (outcome_text, the decider's words, notes, every other field), character for character; provenance (recorded_in, entered_in, entered_by), the identifier, also and the not-retained mention are not part of it; an absent field and a null field are the same, and gate_seq 1 is the first review like an absent gate_seq. That entry keeps the identifier that comes first in code point order (an inherited one, then L…, then S…), and the others go to its also list. Both copies find the same winner, and a merge is never undone. Two nearly identical entries stay two; two identical entries written by the same copy (a gate reopened and decided again) stay two. A reference that cites an identifier set aside (free text, changes[], to_confirm[]) resolves through also; free text is never rewritten. The only refusal tied to identifiers: a received file that carries my origin with an entry I did not write, or one of my identifiers for another entry. Another copy uses my origin (an identical draw, or a folder copied by hand): the copy that exported nothing under that origin draws a new one and rewrites its entries that were never exported, which nobody else has seen; if both exported, a person settles the case, and the tool says what to do. This check is made on one side, with no shared computation. Sub-object keys (A, B…) stay outside this rule: the same key created by two copies for two different sub-objects is a content conflict, settled by the user. A conflict between two decisions on the same gate is detected on their content, never on their identifier. A merge through also is the only change allowed to a line of a journal (decisions[], checkpoints[]): the line keeps its text character for character, it is filed under the identifier that wins, and its former identifier stays in also. A decision received on a gate already decided here, with no reopening reported (the gate is not reopened here nor in the base, and the received file does not mark the earlier decision as not retained), is written as received, after the earlier one, and marked to be confirmed by the decider: a line in to_confirm[] whose ref is the decision's identifier, whose confirm_by is the gate's decider, and whose entry asks the question (confirm it, replace it after reopening the gate, or it is an error). The earlier decision holds until the answer; what would follow from the new one (gate status, plan line) waits. No tool chooses which one holds. Two questions are kept apart (canon 2.0.5): merging two identifiers (also) needs identity fields and texts identical; the only refusal, my identifier for another entry, is the same identifier with different identity fields. A text or a field that differs on an entry of the same identifier and the same identity fields is a change of content, handled by the three-way comparison; for a decision, which is never rewritten, it is a question to the decider (to_confirm[]), never a refusal and never a field-by-field conflict. Provenance enters neither identity nor a conflict nor a question. Two decisions on the same gate: added on both sides since the base (each decided without reading the other), they are one decision conflict, which gathers every decision added on each side on that gate since the base (decided, reopened, decided again); all stay in the journal, one question is asked to the decider, and the export waits for the answer; once settled, those of the side not retained are marked not retained. Received on a gate already decided in the base, with no reopening reported: to be confirmed (to_confirm[]), the earlier one holds, the export does not wait. In both cases, whatever field differs (outcome, outcome_text, notes), they are two decisions as soon as they are not the same entry. A comparison, with or without a base, that finds no difference asks no question and writes nothing: no to_confirm[] line, no question, no change.",
+  "origins": "An origin names a copy of the project, not a tool: two people may follow the same project each with the skill, a folder may live on two machines or two branches, a file may go through two Launchpad workspaces. Form: one capital for the tool (S skill, L Launchpad), followed if needed by two lower-case letters, ^[A-Z][a-z]{0,2}$, never a digit, so that DEC-L412 reads one way only. It is chosen when the copy is created, before anything is written: a new project takes the tool's letter; a project born elsewhere takes the letter if origins[] does not carry it, otherwise two lower-case letters drawn at random and absent from the file; a folder from before canon 2.0.3 chooses at its first write. The origin belongs first to the workspace copy (the skill's pmm/ folder, a Launchpad workspace): it serves identifiers that are not a project's (IDEA) and, by default, every project of that copy. A project whose file already carries that origin, from another copy, draws its own. In the file, exported_by.origin says which copy exports, and origins[] lists the origins known for the project (id, tool, since); each copy adds itself at its first export. A project born elsewhere whose file already carries the letter of my tool, anywhere (origins[], an identifier, also, or only a based_on), draws its own origin: keeping the letter would make the next file built on that revision refused, as a revision this copy never exported. origins[].since is the date on which the copy chose its origin; it never changes afterwards.",
+  "file_order": "decisions[] and checkpoints[] are written by date, then by origin (code point order, an inherited identifier first), then by number. The identifier no longer tells the order: registers and screens sort by date. A file is read in any order: a wrong order gives a warning, never a refusal, and the copy that reads it writes it back in this order (canon 2.0.5). Two decisions on the same gate from two copies follow shared_identifiers.",
+  "revisions": "Each copy numbers its own exports in its own series; a revision is named by the pair origin and number. based_on is { origin, revision }: the file, written by another copy, that this copy had read last when it exported; it is absent from a first export. based_on_revision, from before canon 2.0.3, is read and never written. An exported revision is never rewritten: a new export takes the next revision, even to correct the previous one. Each copy keeps the complete file of every revision it exported or received, as long as the other copies have not gone past it; these files hold the project's data and are protected like it (encrypted per workspace in Launchpad, never in the skill's zip). Base of a three-way comparison, in one sentence: among the revisions I keep, take those the received file is built on (a revision is built on the earlier revisions of its own copy and on its based_on, and so on), and keep the most recent one, the one built on all the others. Example, reading in sequence: I exported L3, the other side read it and exported S5 with based_on L3; the base is L3, my own export. Example, the other side exported several times without reading me: I read S4 and exported L3 with based_on S4; the other side, which has not read L3, exports S5 then S6; S6 is built on S5, S4 and everything S4 was built on, so the base is S4, a received file (L3 is not a base: the other side never read it). If two of these revisions are not built on each other (each copy exported again before reading the other's), the base is the one whose origin comes first in code point order, so that both copies choose the same; both choices give the same result because a change present on both sides is never a conflict. If there is none (a first exchange), there is no base: a project unknown here is created; a project known here is compared without a base. A revision I never had, not even its header (a based_on naming a file another copy wrote and I never received), is not common and does not count. If the file of the base is missing, the tool says so and compares without a base: nothing is taken until the user says which side holds. A received file whose based_on carries my origin with a revision I never exported is the refusal of shared_identifiers. Each tool says which revision it reads and recommends dropping the last exported file. Reference: canon.py base, with exchange/fixtures/base. A file from before canon 2.0.3, which declares no origin, is named by the letter of the tool that wrote it and its number in the former shared series ({ origin: \"L\", revision: 3 }); origins[] lists only the copies that declared themselves. The series of a copy continues after the highest number already known for its letter, former files included: a new L3 would carry the name of the former one. At its first write from canon 2.0.3, each tool files the former exchange files it finds under their revision name when the tool and the number can be read, otherwise says they are missing; it never overwrites a former file. changes[] is cumulative from one export to the next: a line whose base already carries the value it arrives at is not a change since the base, and the reader drops it without a question. The three-way comparison stays the reference; changes[] only helps. The based_on_revision of a file from before canon 2.0.3 only names a revision of the former shared series: if the copy keeps none of that number, the base is missing and every difference is a question; never a revision of the new series, even of the same number. A revision of the former series is never built on a revision of the new series, even of the same letter and a lower number; the other way is possible, the series of a copy continuing after its former numbers. Reference: canon.py base, fixtures old-series-new-not-target, old-series-target, new-built-on-old. Purge: every copy one of whose files was read counts, declared in origins[] or not; a copy of which nothing was read prevents any purge. Reference: canon.py purgeables, exchange/fixtures/purge.",
+  "withdrawn_items": "An item (or hypothesis) withdrawn by a copy is exported once more with its identity as received (key, sub_object, gate_seq, phase) and withdrawn { date, reason }, plus a line in withdrawn[] with the same date. Once both copies hold it as withdrawn (the last file received carries it withdrawn, or the other copy has read one of my exports that carried it withdrawn), it is no longer exported, and changes[] carries no line for it: this is not a removal. At the next reading its absence is the expected outcome: no question, it is not reported as missing. A withdrawn entry is never deleted from a copy. withdrawn null means kept: the entry is alive again, a change like any other.",
+  "unknown_format_version": "A file whose format_version is not the integer 1, 2 or 3 is refused as a whole (true, \"2\" and 2.0 are refused: in Python, true equals 1), with a message that names the version read and the versions the reader knows; nothing is taken from it.",
+  "text_form": "An export writes its text in Unicode normalisation form NFC, so that the same text has the same code points on both sides."
+ }
+}

@@ -1,0 +1,519 @@
+{
+ "format": "rocket-legacy-map",
+ "format_version": 2,
+ "canon_version": "2.3.3",
+ "note": "Every name of canon v1 (numbers, keys, titles, short names, key lines, commands, site slugs and anchors, book v1 chapters, starting tools, pillars, convictions) mapped to its canon v2 key. In canon v2 the site anchors are the keys (#invest); the old anchors #d01 to #d12 are taken over from 'disciplines_v1'. 'site_target' is null where the proposal does not say where the old page goes.",
+ "migration_rule": "Any migration goes through the v1 number or the v1 key, never through the command or the short name. The v1 command 'land' and the v1 short name 'Land' meant the old 08, whose key was already 'launch'. The key 'land' is new in canon v2: no key changes meaning, and no line of the old 08 may arrive on 'land'. In a format 2 file or a schema 3 PROJECT.md, 'land' reads '08'.",
+ "retired_keys": [
+  "operate"
+ ],
+ "aliases": {
+  "fund": "invest"
+ },
+ "disciplines_v1": [
+  {
+   "number": "01",
+   "key": "market",
+   "pillar": "understand",
+   "title": "Map the Terrain",
+   "short": "Map",
+   "key_line": "Read the market as it is, not as the pitch deck needs it.",
+   "commands": [
+    "market"
+   ],
+   "site_slug": "map-the-terrain",
+   "site_anchor": "#d01",
+   "book_v1": "Chapter 1, Mapping the Terrain",
+   "to": [
+    "market"
+   ],
+   "site_target": "market"
+  },
+  {
+   "number": "02",
+   "key": "compete",
+   "pillar": "understand",
+   "title": "Get Ready for a Fight",
+   "short": "Compete",
+   "key_line": "The competitor nobody tracks is the customer who does nothing.",
+   "commands": [
+    "compete"
+   ],
+   "site_slug": "get-ready-for-a-fight",
+   "site_anchor": "#d02",
+   "book_v1": "Chapter 2, The Enemy is Inaction",
+   "to": [
+    "compete"
+   ],
+   "site_target": "compete"
+  },
+  {
+   "number": "03",
+   "key": "buyers",
+   "pillar": "understand",
+   "title": "Know Who's Paying",
+   "short": "Target",
+   "key_line": "Someone signs, someone recommends, someone blocks.",
+   "commands": [
+    "buyers"
+   ],
+   "site_slug": "know-whos-paying",
+   "site_anchor": "#d03",
+   "book_v1": "Chapter 3, Who Actually Signs the Check?",
+   "to": [
+    "buyers"
+   ],
+   "site_target": "buyers"
+  },
+  {
+   "number": "04",
+   "key": "position",
+   "pillar": "shape",
+   "title": "Own Your Unfair Advantage",
+   "short": "Position",
+   "key_line": "Positioning doesn’t describe the product. It designs the profit.",
+   "commands": [
+    "position",
+    "message"
+   ],
+   "site_slug": "own-your-unfair-advantage",
+   "site_anchor": "#d04",
+   "book_v1": "Chapter 4, Positioning and the Unfair Advantage",
+   "to": [
+    "position"
+   ],
+   "site_target": "position"
+  },
+  {
+   "number": "05",
+   "key": "distribute",
+   "pillar": "shape",
+   "title": "Design Your Distribution",
+   "short": "Distribute",
+   "key_line": "The best product loses to the best distributed one.",
+   "commands": [
+    "distribute"
+   ],
+   "site_slug": "design-your-distribution",
+   "site_anchor": "#d05",
+   "book_v1": "Chapter 5, Designing Distribution",
+   "to": [
+    "distribute"
+   ],
+   "site_target": "distribute"
+  },
+  {
+   "number": "06",
+   "key": "price",
+   "pillar": "shape",
+   "title": "Design Your Revenue",
+   "short": "Monetize",
+   "key_line": "Charge for what grows when your customer wins.",
+   "commands": [
+    "price"
+   ],
+   "site_slug": "design-your-revenue",
+   "site_anchor": "#d06",
+   "book_v1": "Chapter 6, Designing Revenue",
+   "to": [
+    "price"
+   ],
+   "site_target": "price"
+  },
+  {
+   "number": "07",
+   "key": "invest",
+   "pillar": "launch",
+   "title": "Fund What Moves the Business",
+   "short": "Prioritize",
+   "key_line": "Your roadmap is a budget.",
+   "commands": [
+    "fund"
+   ],
+   "site_slug": "fund-what-moves-the-business",
+   "site_anchor": "#d07",
+   "book_v1": "Chapter 7, The Revenue-First Roadmap",
+   "to": [
+    "invest"
+   ],
+   "site_target": "invest"
+  },
+  {
+   "number": "08",
+   "key": "launch",
+   "pillar": "launch",
+   "title": "Orchestrate the Landing",
+   "short": "Land",
+   "key_line": "A feature announced but not adopted is a cost dressed up as news.",
+   "commands": [
+    "land"
+   ],
+   "site_slug": "orchestrate-the-landing",
+   "site_anchor": "#d08",
+   "book_v1": "Chapter 8, Orchestrating the Launch",
+   "to": [
+    "launch"
+   ],
+   "site_target": "launch",
+   "warning": "The v1 command 'land' and the v1 short name 'Land' meant this discipline. Its lines go to the key 'launch', never to the key 'land'.",
+   "key_line_status": "Discarded in canon v2; it stays online on the site until the switch."
+  },
+  {
+   "number": "09",
+   "key": "demand",
+   "pillar": "launch",
+   "title": "Build Your Demand Engine",
+   "short": "Promote",
+   "key_line": "Stop renting your growth at ad auctions.",
+   "commands": [
+    "demand"
+   ],
+   "site_slug": "build-your-demand-engine",
+   "site_anchor": "#d09",
+   "book_v1": "Chapter 9, The Demand Engine",
+   "to": [
+    "demand"
+   ],
+   "site_target": "demand"
+  },
+  {
+   "number": "10",
+   "key": "activate",
+   "pillar": "grow",
+   "title": "Activate, then Expand",
+   "short": "Grow",
+   "key_line": "The money is in the customers you already have.",
+   "commands": [
+    "activate"
+   ],
+   "site_slug": "activate-then-expand",
+   "site_anchor": "#d10",
+   "book_v1": "Chapter 10, Activation and Expansion",
+   "to": [
+    "land",
+    "expand"
+   ],
+   "site_target": null,
+   "split": {
+    "plan_lines": {
+     "expand": "A line that serves the review.",
+     "land": "Any other line, including a line whose serves_gate is null."
+    },
+    "audit_scores": {
+     "copied_to": [
+      "land",
+      "expand"
+     ],
+     "marked": {
+      "derived_from": "activate"
+     }
+    }
+   }
+  },
+  {
+   "number": "11",
+   "key": "loop",
+   "pillar": "grow",
+   "title": "Close the Feedback Loop",
+   "short": "Loop",
+   "key_line": "Proof beats opinion, as long as it travels.",
+   "commands": [
+    "loop"
+   ],
+   "site_slug": "close-the-feedback-loop",
+   "site_anchor": "#d11",
+   "book_v1": "Chapter 11, The Feedback Loop",
+   "to": [
+    "loop"
+   ],
+   "site_target": "loop"
+  },
+  {
+   "number": "12",
+   "key": "operate",
+   "pillar": "grow",
+   "title": "Run the Operating Model",
+   "short": "Operate",
+   "key_line": "How you’re organised beats what you want to do.",
+   "commands": [],
+   "site_slug": "run-the-operating-model",
+   "site_anchor": "#d12",
+   "book_v1": "Chapter 12, The Operating Model",
+   "to": [
+    "operate"
+   ],
+   "site_target": null,
+   "retired": {
+    "read": true,
+    "proposed": false,
+    "plan_lines": "A line D12-n becomes D-operate-n, flagged as a retired competence.",
+    "audit_scores": "Dropped, and the migration says so.",
+    "moved_to": "What it carried (who decides, who must agree, when the reviews are) moves to the gates of the process (who_decides) and to 'invest' for the investment rhythm."
+   }
+  }
+ ],
+ "commands_v1": [
+  {
+   "command": "market",
+   "kind": "discipline",
+   "v1_number": "01",
+   "v1_key": "market",
+   "to": [
+    "market"
+   ],
+   "status": "kept",
+   "v2_command": "market"
+  },
+  {
+   "command": "compete",
+   "kind": "discipline",
+   "v1_number": "02",
+   "v1_key": "compete",
+   "to": [
+    "compete"
+   ],
+   "status": "kept",
+   "v2_command": "compete"
+  },
+  {
+   "command": "buyers",
+   "kind": "discipline",
+   "v1_number": "03",
+   "v1_key": "buyers",
+   "to": [
+    "buyers"
+   ],
+   "status": "kept",
+   "v2_command": "buyers"
+  },
+  {
+   "command": "position",
+   "kind": "discipline",
+   "v1_number": "04",
+   "v1_key": "position",
+   "to": [
+    "position"
+   ],
+   "status": "kept",
+   "v2_command": "position"
+  },
+  {
+   "command": "message",
+   "kind": "discipline",
+   "v1_number": "04",
+   "v1_key": "position",
+   "to": [
+    "position"
+   ],
+   "status": "kept",
+   "v2_command": "message"
+  },
+  {
+   "command": "distribute",
+   "kind": "discipline",
+   "v1_number": "05",
+   "v1_key": "distribute",
+   "to": [
+    "distribute"
+   ],
+   "status": "kept",
+   "v2_command": "distribute"
+  },
+  {
+   "command": "price",
+   "kind": "discipline",
+   "v1_number": "06",
+   "v1_key": "price",
+   "to": [
+    "price"
+   ],
+   "status": "kept",
+   "v2_command": "price"
+  },
+  {
+   "command": "fund",
+   "kind": "discipline",
+   "v1_number": "07",
+   "v1_key": "invest",
+   "to": [
+    "invest"
+   ],
+   "status": "alias",
+   "v2_command": "invest",
+   "note": "'fund' stays an alias of 'invest'."
+  },
+  {
+   "command": "land",
+   "kind": "discipline",
+   "v1_number": "08",
+   "v1_key": "launch",
+   "to": [
+    "launch"
+   ],
+   "status": "changed_meaning",
+   "v2_command": "launch",
+   "warning": "In canon v1 the command 'land' meant the old 08, the orchestration of the launch, whose key was already 'launch'. In canon v2 'land' is the command of the new key 'land', the first value.",
+   "hint": "On a request for a bible, a tiering or a readiness addressed to 'land', the skill says once that this is now 'launch'."
+  },
+  {
+   "command": "demand",
+   "kind": "discipline",
+   "v1_number": "09",
+   "v1_key": "demand",
+   "to": [
+    "demand"
+   ],
+   "status": "kept",
+   "v2_command": "demand"
+  },
+  {
+   "command": "activate",
+   "kind": "discipline",
+   "v1_number": "10",
+   "v1_key": "activate",
+   "to": [
+    "land",
+    "expand"
+   ],
+   "status": "retired",
+   "v2_command": null,
+   "routing": "The skill routes to 'land' or 'expand' according to the subject, and asks a question when it is ambiguous. No silent alias."
+  },
+  {
+   "command": "loop",
+   "kind": "discipline",
+   "v1_number": "11",
+   "v1_key": "loop",
+   "to": [
+    "loop"
+   ],
+   "status": "kept",
+   "v2_command": "loop"
+  },
+  {
+   "command": "understand",
+   "kind": "pillar_shortcut",
+   "v1_pillar": "understand",
+   "to": [],
+   "status": "retired",
+   "v2_command": null
+  },
+  {
+   "command": "shape",
+   "kind": "pillar_shortcut",
+   "v1_pillar": "shape",
+   "to": [],
+   "status": "retired",
+   "v2_command": null
+  },
+  {
+   "command": "launch",
+   "kind": "pillar_shortcut",
+   "v1_pillar": "launch",
+   "to": [],
+   "status": "retired",
+   "v2_command": null,
+   "note": "'launch' becomes the command of the competence 'launch'."
+  },
+  {
+   "command": "grow",
+   "kind": "pillar_shortcut",
+   "v1_pillar": "grow",
+   "to": [],
+   "status": "retired",
+   "v2_command": null
+  }
+ ],
+ "pillars_v1": [
+  {
+   "key": "understand",
+   "name": "Understand",
+   "to": "understand",
+   "site_path": "/understand",
+   "altitude_slug": "understand"
+  },
+  {
+   "key": "shape",
+   "name": "Shape",
+   "to": "shape",
+   "site_path": "/shape",
+   "altitude_slug": "shape"
+  },
+  {
+   "key": "launch",
+   "name": "Launch",
+   "to": "roll_out",
+   "site_path": "/launch",
+   "altitude_slug": "launch",
+   "site_redirect": {
+    "from": "/launch",
+    "to": "/roll-out",
+    "code": 301,
+    "status": "in production on rocket.pm since 2026-11-15"
+   }
+  },
+  {
+   "key": "grow",
+   "name": "Grow",
+   "to": "grow",
+   "site_path": "/grow",
+   "altitude_slug": "growth"
+  }
+ ],
+ "starting_tools_v1": [
+  {
+   "tool": "The Landing Plan",
+   "v1_number": "08",
+   "to": [
+    {
+     "tool": "The Launch Plan",
+     "key": "launch"
+    }
+   ]
+  },
+  {
+   "tool": "The Value Ladder",
+   "v1_number": "10",
+   "to": [
+    {
+     "tool": "The First-Value Path",
+     "key": "land",
+     "part": "the bottom of the Value Ladder"
+    },
+    {
+     "tool": "The Value Ladder",
+     "key": "expand",
+     "part": "the climb"
+    }
+   ]
+  },
+  {
+   "tool": "The Operating Contract",
+   "v1_number": "12",
+   "to": [],
+   "status": "retired with 'operate'"
+  }
+ ],
+ "convictions_v1": {
+  "order": [
+   "Revenue is designed, not hoped for.",
+   "The status quo is the competitor you forget.",
+   "Activation sets the ceiling.",
+   "Evidence beats opinion.",
+   "Distribution is product."
+  ],
+  "rewordings": [
+   {
+    "from": "Distribution is product.",
+    "to": "Distribution is part of the product."
+   }
+  ],
+  "retired": [
+   {
+    "text": "Execution of the design beats the cleverness of the idea.",
+    "was": "refrain",
+    "status": "Retired from the skill and the site."
+   }
+  ]
+ }
+}

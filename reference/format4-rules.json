@@ -1,0 +1,348 @@
+{
+ "format": "rocket-format4-rules",
+ "format_version": 4,
+ "note": "The rules of exchange format 4 that the schema (rocket-format4.schema.json) cannot say. Each rule can be followed by hand by a model that runs no code: nothing here needs a digest, a long sort or a shared computation, but for migration.derivation, a convenience kept to tools with code. The reference code is canon.py migrate4 and canon.py merge4, replayed by canon.py check on exchange/fixtures/format4/. Format 3 (rocket-project.schema.json, exchange-migration.json) stays in place, read for migration only.",
+ "file": {
+  "name": {
+   "rule": "A .rocket file is a zip named YYYY-MM-DD-<project_id>.rocket: the export date (UTC) and the project_id, a ULID. Never the project's title or any typed text, which may be confidential; this is why a migrated project never keeps its format 3 uid as project_id.",
+   "example": "2026-11-15-01JD3X7K9QW2M5N8P4R6T0V2YZ.rocket"
+  },
+  "contents": {
+   "rule": "The zip holds manifest.json, entries.jsonl, one files/<id> per deliverable that has a body, and optionally project.sqlite. Nothing else: no folder other than files/, no other name.",
+   "example": "manifest.json, entries.jsonl, files/01JD3X7K9QW2M5N8P4R6T0V2YZ"
+  },
+  "manifest": {
+   "rule": "manifest.json says the format (rocket, format_version 4), the project_id, the export date, the tool and its version, and lists every other file of the zip. size and sha256 of a file are optional: a model without code leaves them out. migrated_from {format_version, origin, revision} is optional: carried by the output of migrate4 and by the first export of a tool that follows a migration, never by the exports after it.",
+   "example": "{\"format\": \"rocket\", \"format_version\": 4, \"project_id\": \"01JD3X7K9QW2M5N8P4R6T0V2YZ\", \"exported_at\": \"2026-11-15T09:30:00Z\", \"exported_by\": {\"tool\": \"rocket-skill\", \"version\": \"5.0.0\"}, \"files\": [{\"path\": \"entries.jsonl\"}]}"
+  },
+  "entries": {
+   "rule": "entries.jsonl is the only source of truth: one entry per line, a JSON object, UTF-8 in NFC, lines ended by LF. Every entry of the project is in it, withdrawn ones included. The order of the lines is free and a reader never relies on it; a tool with code writes them by created_at then id.",
+   "example": "{\"id\": \"01JD3X7K9QW2M5N8P4R6T0V2YZ\", \"type\": \"hypothesis\", \"project_id\": \"01JD3X7K9QW2M5N8P4R6T0V2YZ\", \"created_at\": \"2026-11-15T09:30:00Z\", \"created_by\": {\"id\": \"s-7f3k\", \"name\": \"Fictional PMM\"}, \"origin\": \"skill\", \"rev\": \"k3v9x2pa\", \"content\": {\"statement\": \"Mid-size teams feel the pain first.\"}}"
+  },
+  "files": {
+   "rule": "files/<id> is the body of the deliverable entry of that id, with no extension; the entry says its format in content.media_type and points to it in content.body. A body is part of its entry: changing it is a new rev of the entry. A files/<id> that no deliverable entry names is ignored and reported. A deliverable whose body is missing is kept, marked 'body missing' and shown, never withdrawn; its missing body never makes a difference by itself in a comparison.",
+   "example": "files/01JD3X7K9QW2M5N8P4R6T0V2YZ without an entry: 'file ignored, no deliverable of this id'."
+  },
+  "sqlite": {
+   "rule": "project.sqlite is optional and derived from entries.jsonl, for whoever has a terminal. Launchpad discards it at import without opening or storing it, and no reader trusts it over entries.jsonl.",
+   "example": "A skill without a terminal writes no project.sqlite; the file is complete without it."
+  },
+  "in_clear": {
+   "rule": "A .rocket is in clear: the export decrypts, the export screen says the file holds the project's readable data, the import encrypts again with the key of the receiving workspace. A password-protected .rocket may come later without changing the format.",
+   "example": "Export screen: 'This file contains the project's data in clear. Share it like the project itself.'"
+  },
+  "untrusted": {
+   "rule": "A received .rocket is untrusted data. It is read in memory and never extracted on disk. The whole file is refused for a name outside the names of contents, a name present twice (case aside), a symbolic link, an encrypted entry, or a compression other than stored or deflate. Every line is validated against the schema; nothing from the file is run, opened or followed.",
+   "example": "A zip that holds entries.jsonl and ENTRIES.JSONL, or ../entries.jsonl, is refused as a whole."
+  },
+  "unpacked": {
+   "rule": "An unpacked import (a folder, or several files dropped together) takes the files as a browser downloads them; the zip stays strict and admits none of this. manifest.json, entries.jsonl and <id> may carry one added extension, .md or .txt, and no other. The files/ prefix may be missing: a file whose name, that extension removed, is exactly a ULID is read as files/<id>. Two files that give the same name once the extension is removed, case aside, refuse the import. A name renamed by the browser is not admitted: the import is refused with a message giving the expected name. Limits and validation are those of the zip.",
+   "example": "manifest.json.txt, entries.jsonl.txt and 01JD3X7K9QW2M5N8P4R6T0V2YZ.md are read as manifest.json, entries.jsonl and files/01JD3X7K9QW2M5N8P4R6T0V2YZ. 'entries (1).jsonl', 'manifest-2.json', 'entries.jsonl.txt.md', or both entries.jsonl and entries.jsonl.txt: refused."
+  },
+  "limits": {
+   "rule": "Default limits at import: the zip at most 50 MB, at most 100 MB decompressed in total, counted while decompressing and never taken from the sizes the zip declares; at most 10 000 entries, one line of entries.jsonl at most 1 MB, one files/<id> at most 10 MB, at most 10 002 files. Above a limit the file is refused as a whole with a message naming the limit: a line over 1 MB or more than 10 000 entries refuse the whole file, at reading as at merge, never a line set aside. No zip64: since the size is bounded by these limits, a zip64 is never needed, and a zip with a zip64 end of central directory, a zip64 extended field or version 4.5 needed to extract is refused as a whole with a message. A tool may set lower limits and says so.",
+   "example": "'Refused: the content decompresses to more than 100 MB.' 'Refused: line 3 of entries.jsonl is over 1 MB.' 'Refused: zip64.'"
+  },
+  "out_of_format": {
+   "rule": "No vectors and no embeddings in a .rocket: they are derived data and would leak the content. A search index, if one exists one day, is computed again on arrival and kept apart.",
+   "example": "A zip that carries vectors.bin is refused (not a name of contents)."
+  }
+ },
+ "entry": {
+  "id": {
+   "rule": "id is a ULID fixed once by the tool that creates the entry and never changed. It is not a digest of the content. A model without code may write any ULID of valid form (26 characters, 0-9 and A-Z without I, L, O, U, capitals, the first 0 to 7): its time part is never read, order comes from created_at.",
+   "example": "01JD3X7K9QW2M5N8P4R6T0V2YZ"
+  },
+  "rev": {
+   "rule": "rev names the version of an entry. Each write draws a new rev (a ULID by preference, or 8 to 40 letters, digits, '-' or '_'), sets parent_rev to the rev it started from, and appends that old rev to history. At creation parent_rev is null and history is empty. A rev is never reused, parent_rev is never the entry's own rev, and history never holds the current rev.",
+   "example": "Created: rev a1b2c3d4, parent_rev null, history []. Edited: rev k3v9x2pa, parent_rev a1b2c3d4, history [a1b2c3d4]."
+  },
+  "history": {
+   "rule": "history holds the earlier revs known here, oldest first, at most 64; when it is longer the oldest go first. A rev dropped from history can only turn a later reading into a question, never into a silent choice.",
+   "example": "history [a1b2c3d4, k3v9x2pa] for an entry edited twice."
+  },
+  "created": {
+   "rule": "created_at (UTC) and created_by {id, name} are fixed at creation. created_by.id is a Launchpad account, or a local identifier the skill draws once and keeps in PMM.md, matched with an account when the person confirms it. origin is the tool that created the entry: skill or launchpad, or unknown for an inherited entry whose tool nothing says (migration.envelope). No rule reads origin: not the merge (entry.same_content leaves it out), not the matching (merge.matching, merge.signal read identifiers and legacy_origin), not the labels (created_at then id). unknown entered format 4 before format 4 was in service anywhere, so format_version stays 4.",
+   "example": "\"created_by\": {\"id\": \"s-7f3k\", \"name\": \"Fictional PMM\"}, \"origin\": \"skill\""
+  },
+  "updated": {
+   "rule": "updated_at and updated_by are for display only: no rule ever reads them to decide. Never 'the most recent date wins'.",
+   "example": "Two versions dated 10:00 and 11:00, modified on both sides: a question, whatever the dates."
+  },
+  "append_only": {
+   "rule": "A decision or a checkpoint is never modified once written. A correction is a new entry of the same type whose supersedes names the one it replaces; the replaced one stays. A gate reopened and decided again works the same way: the new decision supersedes the one that held. A supersedes never exempts a decision from passage.two_decisions_on_a_gate: it only names the decision it replaces, among those its author had seen. Only withdrawn may be set later on a decision or a checkpoint.",
+   "example": "Decision ...4k2p says 'pursue' by mistake: write a new decision with supersedes \"...4k2p\" and the right outcome."
+  },
+  "withdrawn": {
+   "rule": "Withdrawing an entry sets withdrawn {date, reason} in a new rev; the entry is never deleted and keeps travelling in every export, so it never comes back as absent. withdrawn.same_as names the entry kept when this one is withdrawn as the same entry (passage.same_entry). withdrawn null or absent: the entry holds; setting it back to null is a change like any other.",
+   "example": "\"withdrawn\": {\"date\": \"2026-11-15\", \"reason\": \"Replaced by the readings by phase.\"}"
+  },
+  "legacy_ids": {
+   "rule": "legacy_ids keeps every earlier identifier of the entry for ever: the format 3 identifiers (DEC-S12, CP-L4, D-invest-S2, D07-3, item:case.who_pays) and any id replaced at import. A tool adds to it and never removes from it. Free text that cites an old identifier is never rewritten: legacy_ids resolves it.",
+   "example": "\"legacy_ids\": [\"D-invest-1\", \"D07-1\"]"
+  },
+  "legacy_origin": {
+   "rule": "legacy_origin is set by the migration on every inherited entry and never removed: the format, tool, copy and revision of the file migrated. It is what makes an entry inherited; legacy_ids alone does not, since an id replaced at import also goes there.",
+   "example": "\"legacy_origin\": {\"format_version\": 2, \"tool\": \"rocket-skill\", \"origin\": null, \"revision\": 1}"
+  },
+  "sha256": {
+   "rule": "sha256 is optional, written only by a tool that has code: the digest of the entry's content. It is never a key, never needed to merge, never compared. A writer that changes the content and cannot compute it again removes it; a reader that finds it wrong ignores it and says so, it never refuses the entry for that.",
+   "example": "An entry written in the Claude app has no sha256 and is complete."
+  },
+  "unknown_fields": {
+   "rule": "In content, a field the schema does not know is kept and passed on as it is at the next export: never interpreted, at most shown as 'fields from a newer version', never a reason to set the entry aside, and it counts in the comparison of content; the 1 MB limit of a line bounds it. The envelope is strict, because it governs the merge and an older tool would silently ignore a new merge field: an entry with an unknown envelope field is set aside and shown, never lost. A new envelope field comes with a new format_version, which an older tool refuses cleanly. Known fields and the list of types are checked strictly everywhere.",
+   "example": "content {\"statement\": \"A\", \"weight\": 3}: weight kept and compared. An entry with \"x_review\": \"pending\" beside content: rejected, shown."
+  },
+  "encryption": {
+   "rule": "rev, parent_rev, history and legacy_ids are never structure in clear in a database that encrypts: they go with the encrypted content, or as a digest made with a key.",
+   "example": "Launchpad keeps id, type, created_at and origin in clear, the project_id as a keyed digest, and the rest in the encrypted block."
+  },
+  "deliverable_body": {
+   "rule": "A deliverable's body is read with its entry: for every comparison its content includes the bytes of files/<id>. Two entries with the same fields and different bodies are different. A missing body is compared as unknown: it never makes a difference by itself (file.files).",
+   "example": "Same rev, same fields, the body differs by one line: case 5, a question."
+  },
+  "same_content": {
+   "rule": "Two versions have the same content when every field is the same, compared field by field, except id, project_id, rev, parent_rev, history, created_at, created_by, updated_at, updated_by, origin, legacy_ids, legacy_origin and sha256: so type, content (its unknown fields included), withdrawn and supersedes count. A field absent on one side and null on the other is the same; key order and spacing do not count; text is compared character for character in NFC.",
+   "example": "{\"statement\": \"A\", \"source\": null} and {\"statement\": \"A\"}: the same content."
+  }
+ },
+ "merge": {
+  "note": "The only merge rule, entry by entry, for the same id. Reference: canon.py merge4 <mine.jsonl> <received.jsonl>, which prints one outcome per id: same, take, keep, ask, new, absent or rejected, with the reason. A model applies the same cases in the same order and reaches the same outcome.",
+  "cases": [
+   {
+    "case": 1,
+    "outcome": "same",
+    "rule": "Same content on both sides (entry.same_content): nothing to do; two edits that reach the same content meet without a question. When the revs differ, add the received rev and its history to my history, so that the next edit on either side is known.",
+    "example": "Mine rev a1b2c3d4 'Price per seat', received rev z9y8x7w6 'Price per seat': same."
+   },
+   {
+    "case": 2,
+    "outcome": "take",
+    "rule": "The received entry starts from my version: its parent_rev is my rev, or my rev is in its history. The other side moved on; I take its version, and my history becomes its history.",
+    "example": "Mine rev a1b2c3d4; received rev k3v9x2pa, parent_rev a1b2c3d4: take. Received rev m5n6p7q8, parent_rev k3v9x2pa, history [a1b2c3d4, k3v9x2pa] (edited twice): take too."
+   },
+   {
+    "case": 3,
+    "outcome": "keep",
+    "rule": "My entry starts from the received version: the received rev is my parent_rev, or is in my history. I moved on; I keep mine.",
+    "example": "Mine rev k3v9x2pa, history [a1b2c3d4]; received rev a1b2c3d4: keep."
+   },
+   {
+    "case": 4,
+    "outcome": "ask",
+    "rule": "Otherwise (modified on both sides, or a parent_rev I do not know): a question to the person, never a silent choice. Once answered, the version kept is written as a new rev whose history holds both revs, so that the other side takes it at its next reading.",
+    "example": "Mine rev k3v9x2pa parent a1b2c3d4, received rev z9y8x7w6 parent a1b2c3d4, contents differ: ask."
+   },
+   {
+    "case": 5,
+    "outcome": "ask",
+    "rule": "Same rev with different content (a rev not renewed on a write): a question, never a choice. Checked before case 4, whose 'otherwise' would give the same outcome with a vaguer reason.",
+    "example": "Both sides rev a1b2c3d4, the statements differ: ask."
+   }
+  ],
+  "append_only": {
+   "rule": "For a decision or a checkpoint, content that differs under the same id is always a question (a decision is never modified), whatever the revs say. A different withdrawn alone follows cases 1 to 5.",
+   "example": "Same id, outcome 'pursue' here and 'park' there: ask, even if parent_rev says the other side moved on."
+  },
+  "type_changed": {
+   "rule": "The same id with two different types is a question: an id never changes type.",
+   "example": "id ...7yz2 is a hypothesis here and a question there: ask."
+  },
+  "matching": {
+   "rule": "A received entry is matched to one of mine in this order. 1. By id. 2. Only then, two entries that share an identifier (the id or one of the legacy_ids of each) are the same entry, if the candidate is unique in each direction; several candidates make a question. An identifier written dup:<id> (an id replaced because it was taken twice) never serves to match. 3. Only then, and only for two inherited entries (both with legacy_origin): two entries that are the same entry by the format 3 rule (conventions.shared_identifiers in exchange-migration.json: identity fields and texts character for character, provenance aside; for a checkpoint its date and text; for another type its whole content) are the same entry, again if the candidate is unique in each direction, otherwise a question. When two entries are matched by step 2 or 3, the id that comes first in code point order is kept and the other goes to legacy_ids, the same result on both sides; an id replaced at import is never the one kept. Exception (canon 2.2.0): a tool that cannot rename an entry it has stored (Launchpad, whose rows are keyed and append-only) keeps its stored id, and the received id goes to legacy_ids. Both lists travel, so the two copies may hold the entry under two ids for good: step 2 matches it again at every exchange, and nothing else depends on which id is kept. The content then follows the cases. Entries born in format 4 match only by steps 1 and 2. A reference to another entry (ref_id, supersedes, same_as, files/<id>) is compared through the matching: two ids matched as the same entry are the same value, and a reference to the id set aside is read as the id kept.",
+   "example": "DEC-7 inherited on both sides with two drawn ids: matched by step 2. DEC-L1 here and DEC-S1 there, the same decision entered in both copies before format 4: matched by step 3, one entry. DEC-L3 and DEC-S3, two different decisions: two entries."
+  },
+  "new": {
+   "outcome": "new",
+   "rule": "An id received that I do not have is added as it is.",
+   "example": "A question created on the other side: new."
+  },
+  "absent": {
+   "outcome": "absent",
+   "rule": "An entry I have that the received file does not carry is never deleted in silence: it stays here and is shown. Withdrawn entries travel, so an absent entry is one the other side never had, or lost.",
+   "example": "My new hypothesis, not yet exported: absent, shown, kept."
+  },
+  "rejected": {
+   "outcome": "rejected",
+   "rule": "A received line that is not JSON, or that fails the schema once its id and rev forms are repaired (passage.invalid_id), or that carries an envelope field the schema does not know, or that holds an integer beyond ±(2^53 − 1) anywhere (JSON.parse in JavaScript already changes its value) or a lone surrogate (\\uD800 to \\uDFFF) in any text or key, is set aside and shown; the rest of the file enters, and my version of that id, if any, is kept. A line of another project is rejected too (workspaces.same_project says which project_id are this project).",
+   "example": "A line of type 'note' (not a type of the schema): rejected, line 7 shown to the person."
+  },
+  "never_by_date": "No case reads a date. 'The most recent date wins' is never a rule.",
+  "signal": {
+   "rule": "Two inherited entries that nothing matched but that may be the same entry, changed on one side after the migration (a decision or checkpoint with the same identity fields, another type with the same prefix and number under two origins, H-L4 and H-S4), stay two entries and are shown as maybe the same. They are united only on the person's decision, never automatically (passage.same_entry).",
+   "example": "H-L4 'Teams of 20 to 200' here, H-S4 'Teams of 20 to 300' there: new and absent, both shown 'maybe the same entry'."
+  }
+ },
+ "passage": {
+  "invalid_id": {
+   "rule": "At import, an entry whose id is not a valid ULID, or whose id is already taken by another line of the same file, receives a new id and nothing is lost. A replaced id of invalid form goes to legacy_ids as it was; an id replaced because it was taken twice goes to legacy_ids as dup:<id>, so that it never serves to match. Two lines identical in every field are one line. Of two different lines with the same id, the first in the file keeps it. A rev of invalid form is replaced by a new rev in the same way.",
+   "example": "Line 4 reuses the id of line 1 with another text: new id, legacy_ids [\"dup:01JD3X7K9QW2M5N8P4R6T0V2YZ\"], outcome new."
+  },
+  "absent": {
+   "rule": "An entry absent from a received file is shown, never deleted (merge.absent).",
+   "example": "'2 entries of this project are not in the file received: ...'"
+  },
+  "withdrawal_travels": {
+   "rule": "A withdrawn entry travels in every export with its withdrawn field; otherwise it would come back as absent at every import.",
+   "example": "Hypothesis ...k2p4 withdrawn on 2026-11-10 is still in entries.jsonl a year later."
+  },
+  "out_of_schema": {
+   "rule": "An entry that fails the schema is set aside and shown (merge.rejected); the rest of the file enters.",
+   "example": "3 entries out of 240 rejected: the 237 others are read."
+  },
+  "two_decisions_on_a_gate": {
+   "rule": "A gate decision (content.kind gate) holds when it is neither withdrawn nor superseded. Its slot is gate, gate_seq (1 when absent), sub_object and phase. For each received decision new to me that holds, in this order (canon 2.2.2): 1. the absent rivals first, whether it carries supersedes or not: when I hold on the same slot a decision that the received file does not carry, both were added on both sides, and a received decision cannot have meant to replace a decision it never saw: one question to the person, ask on the received one and on each absent rival, never a choice. That question is the only one on the slot: no to_confirm line is written for that decision, even when the slot was already decided (passage.decision_on_a_decided_gate gives way). It gathers every decision concerned on the slot: those added on both sides and those that already hold there; the person settles all of them in one answer, and the decisions not kept are marked not retained. Settling by keeping one (canon 2.2.3): every decision that would hold on the slot apart from the one kept is marked not retained, again until the one kept holds alone, including a decision that holds again only because the decision that superseded it has just been withdrawn (a supersedes from a withdrawn decision no longer counts); canon.py regler4 is the reference, exchange/fixtures/format4/settle.json its cases. The absent rivals are read once, before any question is put on the slot, and every received decision new to me that holds on the slot joins the same question: a second received decision on that slot never becomes a to_confirm because the first one already put the rival in question; 2. only when no rival is absent: a received decision that carries supersedes is a correction (new, no question); 3. otherwise, without supersedes, on a slot I already hold with decisions the other side has seen: new, to be confirmed by the person, the earlier one holding until the answer. Several decisions hold on one slot only while a question is open there (a conflict or a decision to confirm). A new decision recorded on a slot where a question is open answers that question first: the tool asks it and the person chooses what holds, never a supersedes to one of them, never a silent replacement of all. Once the question is settled, one decision holds, and a later supersedes names it. supersedes stays a single value.",
+   "example": "I decided offer 'plan B' (...a1c3), the other side decided offer 'plan A' (...b2d4), neither file has the other's: ask on both. Two decisions hold on review 3 in the base; I added scale without supersedes, the other side added maintain with supersedes of one of the base's two: ask on both, the supersedes does not exempt a decision that never saw scale (merge/gate-rival-unseen-supersedes). A single decision seen by both sides, corrected by the other side with supersedes: new, no question (merge/gate-correction-seen). R1 superseded by R2, B unseen arrives on the slot, the person keeps B: R2 and R1 are both marked not retained, B holds alone (settle.json keep-unseen-rival). Two received decisions and one absent rival on one slot: one ask covering the three (merge/gate-two-received-one-absent)."
+  },
+  "decision_on_a_decided_gate": {
+   "rule": "A received decision new to me, which holds on a slot where my holding decision is also in the received file and is not superseded by it, enters (outcome new) and is to be confirmed by the person who holds the project: in the skill the decider the project names for that gate, in Launchpad the person who records the gate. The earlier decision holds until the answer, and what would follow from the new one waits. When passage.two_decisions_on_a_gate asks a question on the same slot (a rival absent from the received file), it takes precedence: no to_confirm line, the one question covers the decision. One line and one question per slot (canon 2.2.3): when several received decisions new to me hold on such a slot, they share one to_confirm line, whose ref_id names the first of them by created_at then id and whose entry text cites the others; the question covers every received decision of the slot and the decision that holds there, and its choices are to keep the earlier decision or one of the received ones, settled as passage.two_decisions_on_a_gate settles (regler4). A received decision whose supersedes names the decision that holds is a correction (new, outside the question) only when it is the only received decision on the slot; when another received decision claims the same slot, the correction joins the one question like the others, since the other side itself holds two decisions there. The schema does not change.",
+   "example": "Both have go (...c5e7); the file brings no-go (...d6f8) without supersedes: new, to confirm, go holds. The file brings no-go (...a1) and go again with supersedes of go (...c1) on go_no_go: one to_confirm line naming a1 and citing c1, one question with three choices (merge/gate-two-received-to-confirm)."
+  },
+  "working_files": {
+   "rule": "The skill keeps its Markdown working files (PROJECT.md, plan, gates) and writes or reads the .rocket only at export and import. Launchpad keeps its entries table, of which the .rocket is a projection.",
+   "example": "The skill updates PROJECT.md from the entries read, then exports a new .rocket."
+  },
+  "same_entry": {
+   "rule": "Two entries shown as maybe the same (merge.signal) are united only on the person's decision. One is kept, by default the one whose id comes first in code point order (the person may choose the other), and the other is withdrawn with withdrawn {date, reason 'same entry as <type>:<end of the kept id>', same_as: <kept id>}. For a decision or a checkpoint that is all; for another type, the kept entry also takes a new version with the content chosen. supersedes is not used, since it names one entry only. A question is asked when A.same_as is B and B.same_as is A, or when every entry of a same_as chain is withdrawn.",
+   "example": "Keep hypothesis ...0ha4, withdraw ...0hb4 with {\"date\": \"2026-11-15\", \"reason\": \"same entry as hypothesis:0ha4\", \"same_as\": \"01JF5000000000000000000HA4\"}."
+  }
+ },
+ "labels": {
+  "display": {
+   "rule": "The readable label ('Decision 12') is computed at display: the rank of the entry among the entries of its type in the project, ordered by created_at then id. It is never stored, never a key, and may change when entries arrive.",
+   "example": "Three decisions created on 2026-11-01, 2026-11-03, 2026-11-05: Decision 1, Decision 2, Decision 3."
+  },
+  "citing": {
+   "rule": "A text never cites a label, which may change: it cites the entry by the end of its id, the last 4 characters in lower case, after the type and a colon. When two entries of the same type end alike, it cites 6 characters, then 8.",
+   "example": "id 01JD3X7K9QW2M5N8P4R6T0V2YZ is cited decision:v2yz; a text from format 3 that cites DEC-S12 stays as written and resolves through legacy_ids."
+  }
+ },
+ "workspaces": {
+  "same_project": {
+   "rule": "A received file is the same project as one of mine by project_id; failing that, by an identifier shared between the project_id and legacy_project_ids of each, if the candidate is unique in each direction; otherwise a question. When two projects are recognised through legacy_project_ids, the project_id that comes first in code point order is kept and the other goes to legacy_project_ids; a tool that cannot rename a stored project keeps its stored project_id (canon 2.2.0, as merge.matching for an entry). A line of entries.jsonl whose project_id is the one set aside, or any of the legacy_project_ids of the project matched, is read as carrying the project_id kept, never rejected as another project. A project matched is merged entry by entry; a project not matched enters as it is (U2: it keeps its project_id from one workspace to another).",
+   "example": "The skill and Launchpad each migrated the same format 3 project to a drawn project_id; both manifests carry the old uid in legacy_project_ids: one project, the first project_id kept, every line entering it."
+  },
+  "duplicate": {
+   "rule": "'Duplicate' is an explicit action: the copy gets a new project_id, every entry gets the new project_id, and the manifest keeps copied_from {project_id, date}. Entry ids may stay: they are keyed by project.",
+   "example": "\"copied_from\": {\"project_id\": \"01JD3X7K9QW2M5N8P4R6T0V2YZ\", \"date\": \"2026-11-15\"}"
+  },
+  "collaborative": {
+   "rule": "U3, later and on the author's decision: one database, no export. The same entries and the same validator; an edit gives the rev it read, and if the entry changed meanwhile it is case 4. Nothing is built before that decision.",
+   "example": "update(id, rev_read = k3v9x2pa, content): refused as a question if the current rev is no longer k3v9x2pa."
+  }
+ },
+ "migration": {
+  "note": "Reference: canon.py migrate4 [--draw] <input> <output folder>. A file of format 1 or 2 first goes through the existing chain to format 3 (exchange-migration.json); format 3 is then turned into entries. A format 4 input comes out unchanged, but for a files/<id> without an entry, dropped and reported. A format_version not 1, 2, 3 or 4 is refused with a message and nothing is written. To let two copies meet without a question, each side migrates the last file they had in common, of format 1, 2 or 3 (not its current state), in derived mode (migrate4 without --draw), then writes its local changes as new revs whose parent_rev is the migrated rev; a project never exchanged migrates its current state.",
+  "entries": {
+   "rule": "Every element of format 3 becomes one entry: project, company, bible, each sub_object, origin_idea (idea), each gate, decision, checkpoint, item, hypothesis, question, owner, plan line (plan_line), deliverable, audit, to_confirm line and withdrawn[] line (no_longer_holds). changes[], counts, revision, based_on and origins[] do not become entries: per-entry revs replace them. The report says what was not carried.",
+   "example": "A format 3 file with 7 decisions, 4 checkpoints and 11 plan lines gives 7 decision, 4 checkpoint and 11 plan_line entries."
+  },
+  "legacy_ids": {
+   "rule": "The format 3 identifier goes to legacy_ids, first, then the others the element carried (also, legacy_id). An element with no identifier in format 3 gets a legacy key: project, company, bible, sub_object:<key>, idea, gate:<type>[:<seq>], item:<key>[:<sub_object>][:<gate_seq other than 1>][:<phase>], owner:<item>, deliverable:<file>[#<anchor>], audit:<date>, to_confirm:<entry>, withdrawn:<date>:<what>. A legacy key longer than 190 characters keeps its first 190 characters (Unicode code points, not UTF-16 units), with nothing added, cut on the raw text: no normalization and no trimming, before or after the cut; a cut that ends on a space keeps that space, and a cut that splits a grapheme (a combining mark, a joined emoji) is kept as is; then a legacy key already used in the file takes #2, #3 in file order, so a legacy key never passes the 200 characters of legacy_ids. The full text stays in the entry's content: nothing is lost, and no tool hashes it.",
+   "example": "DEC-L1 with also [DEC-S2]: legacy_ids [\"DEC-L1\", \"DEC-S2\"]. A format 2 line D07-1: legacy_ids [\"D-invest-1\", \"D07-1\"]. A to_confirm line whose entry is 300 characters long: to_confirm: and the first 179 characters of the entry; a second line whose entry starts with the same 179 characters: the same 190 characters followed by #2."
+  },
+  "id": {
+   "rule": "For a project never exchanged, a tool without code may give each inherited entry a ULID drawn at random, once, at its first export in format 4, and keeps its earlier identifiers in legacy_ids; no rule depends on how the id was made, since two copies migrated apart meet through merge.matching. canon.py migrate4 derives the id instead, as a convenience for tools with code, so that the same file migrates to the same ids: from 'rocket-format4-id', the project_id, the type and the first legacy id, by migration.derivation. canon.py migrate4 --draw draws them, as a tool without code does. For a project already exchanged, drawn ids leave two copies with no common rev, so every local change becomes case 4, a question: such a project is migrated in derived mode against its last common file (migration.base_first), by a tool with code or by Launchpad, never by drawing.",
+   "example": "The skill in the Claude app migrates H-1 to 01JF5Q2W8M3N4P5R6S7T8V9X0Y, a ULID it drew; Launchpad migrates the same file and gets other ids: the entries match by legacy_ids."
+  },
+  "rev": {
+   "rule": "For a project never exchanged, the first rev may be drawn at random too, with parent_rev null and history empty. For a project already exchanged, the first rev is always derived from the id, never drawn: the same ids with drawn revs would fall back to case 4. migrate4 derives it from the id alone (never from the content, which a rev in a database would then reveal): from 'rocket-format4-rev' and the id, by migration.derivation.",
+   "example": "Two copies of the same entry with different revs and the same content: case 1, same."
+  },
+  "old_file_limits": {
+   "rule": "Canon 2.2.1. Every old file read by a migration (format 1, 2 or 3; with migration.base_first, the base and the file) is refused whole, with a message, when it holds anywhere an integer beyond ±(2^53 − 1), which JSON.parse in JavaScript already changes, or a lone surrogate (\\uD800 to \\uDFFF, which JSON can write in a string and UTF-8 cannot encode), in any text or key: a deliverable's markdown, a hypothesis, a note. Nothing of it is migrated. A line of format 4 received with either is set aside (merge.rejected).",
+   "example": "A format 2 file whose hypothesis reads \"Generic hypothesis \\udc00\": refused, « un demi-caractère seul (\\uD800 à \\uDFFF) n'est pas de l'UTF-8 valide ; le fichier ancien est refusé »."
+  },
+  "base_first": {
+   "rule": "Canon 2.2.0. An old file (format 1, 2 or 3) for a project that has a last common old file (the base: the last file exchanged, conventions.revisions) is migrated against that base, never alone: a file received, and a tool's own state when it migrates after an exchange. That state need not be a file: the skill's Markdown, read element by element, is one. At its first export in format 4, by a tool with code, the elements of that state follow the same points 2 to 5 as those of an old file: absent from the base, a decision or a checkpoint takes a journal id with its rank, any other element the id derived from its legacy key, and its rev comes from its version; changed, an entry takes a rebase rev with parent_rev the base's rev. The same addition made on both sides is then same. After that first export, format 4 ids and revs are drawn as usual. Done alone, every entry changed on one side would carry the same derived rev as the other side with another content (case 5, a question each), and two decisions added since the base on two sides would carry the same inherited number DEC-n, so the same derived id with two contents. 1. The base is migrated first, in derived mode (migration.id, migration.rev), then the file, in derived mode. 2. Each entry of the file is looked for in the base: a decision or a checkpoint by its canonical identity (below), the first one not yet taken, in the order of the file; any other entry by its derived id, so by its first legacy id, with the same type. 3. Found and the same version (the canonical version below is the same): the entry of the base itself, its id, rev, created_at, created_by, origin and legacy_ids. Found and changed: the version of the file under the base's id, created_at, created_by, origin and legacy_ids, with rev derived from 'rocket-format4-rebase-rev', LF, id, LF, its canonical version, parent_rev the base's rev and history [the base's rev]; merged, a change made only on one side is then case 2 or 3, a change made on both sides case 4. 4. Not found: a decision or a checkpoint never takes an id derived from its inherited number: its id is derived from 'rocket-format4-journal-id', LF, project_id, LF, type, LF, its canonical identity; when entries of the same type and the same canonical identity are already counted (those of the whole base, then those absent from the base before it, ordered by type, date, then the format 3 order of their first legacy id: origin, number; the schema requires the date of a decision and of a checkpoint, and an old file whose entry lacks it is refused at migration, so an entry without a date never reaches this order), its rank is that count plus one and the input ends with LF and #<rank> (#2, #3); rank 1 adds nothing. Its inherited number (DEC-n, CP-n, without origin) may name another entry on another copy: it is written dup:DEC-n in legacy_ids and never serves to match (merge.matching). Only an identifier of the form ^(DEC|CP)-[0-9]+$ is marked: an identifier with an origin, of one letter or more (DEC-S12, DEC-Sqx3), names one entry of one copy and never receives dup:. The ranks are computed before any dup: is written, so the format 3 order reads the inherited identifier as the file gives it, without the prefix: the inherited ones first (no origin letter), then by origin in code point order, then by number as an integer. The same decision added on two copies gets one id, two different decisions two ids, and two_decisions_on_a_gate applies. Any other entry not found keeps its derived id. In both cases its rev is derived from 'rocket-format4-rebase-rev', LF, id, LF, its canonical version, parent_rev null, history empty: the same entry added on both sides is case 1, two different ones case 4. 5. References (ref_id, supersedes, withdrawn.same_as, files/<id>) follow the ids given in 2 and 4. Canonical form: JSON with object keys sorted in code point order, no space, UTF-8 not escaped (ensure_ascii off), the members of an object whose value is null removed (a null inside a list stays), every text in NFC, keys included, and every number written as RFC 8785 writes it, that is ECMAScript's Number::toString: the shortest digits that read back the same value, 1.0 written 1, 0.5 written 0.5, 1e21 written 1e+21, 1e-7 written 1e-7 (an unknown field of a content may carry any number). An integer beyond ±(2^53 − 1) is refused: JSON.parse in JavaScript already changes its value (merge.rejected). Canonical identity of a decision: its content without recorded_in, entered_in, entered_by, also, retained, settled_by and settled_on (the provenance and the not-retained mention of conventions.shared_identifiers), with gate_seq absent, null or 0 written 1; of a checkpoint: {date, text}. The envelope (origin, created_by, created_at, legacy_ids, legacy_origin, withdrawn) is never part of it: two tools that wrote the same decision get the same identity. Canonical version of an entry: {content, withdrawn, supersedes} and, for a deliverable with a body, file: the body as UTF-8 text, in canonical form. base_first reads old files only, so every body is Markdown text, valid UTF-8 (migration.old_file_limits). canon.py migrate4 --base is the reference; a tool without code never migrates against a base (migration.id).",
+   "example": "Since the base, the skill added DEC-8 (path, build, 2026-06-10) and Launchpad, which had also entered a triage first, added DEC-9 with the same content: one id from {\"by\":\"Decider\",\"date\":\"2026-06-10\",\"gate\":\"path\",\"gate_seq\":1,\"kind\":\"gate\",\"outcome\":\"build\"}, legacy_ids [dup:DEC-8] and [dup:DEC-9], same. Had Launchpad's said buy, two ids and one question on gate path. A copy that repeats go_no_go go of 2026-05-01 word for word: the first is the base's entry, the repeat gets #2. by is part of the identity on purpose: the skill writes the decider the project names, Launchpad the person who records the gate, so the same decision recorded in both tools may get two ids and one two_decisions_on_a_gate question. Nothing is lost, and it is not a bug: the person answers once."
+  },
+  "derivation": {
+   "rule": "How canon.py migrate4 derives a project_id, an id and a first rev, written so that another tool with code gets the same bytes. 1. The input is a text of lines joined by LF (\\n, the one byte 0x0A), with no LF at the end and none at the start: 'rocket-format4-project', LF, uid for the project_id; 'rocket-format4-id', LF, project_id, LF, type, LF, the first legacy id for the id of an entry; 'rocket-format4-rev', LF, id for its first rev; and, for a migration against a base (migration.base_first): 'rocket-format4-journal-id', LF, project_id, LF, type, LF, the canonical identity of a decision or checkpoint absent from the base, then LF and #<rank> when the rank is 2 or more; 'rocket-format4-rebase-rev', LF, id, LF, the canonical version of an entry that differs from the base or is absent from it. 2. Each field is taken exactly as the file holds it once its JSON is decoded: no space removed, no change of case, no Unicode normalisation (neither NFC nor NFD), no escaping, except inside a canonical identity or a canonical version, which is in NFC (migration.base_first, canonical form). uid is project.uid of the format 3 file; for a format 1 or 2 file, the one the chain to format 3 gives. project_id is the derived project_id, 26 capitals. type is the format 4 type as the schema writes it, in lower case (plan_line, no_longer_holds). The first legacy id is legacy_ids[0] of the entry: the format 3 identifier of the element (DEC-L1, never one of its also; D-invest-1 for a format 2 line D07-1, the identifier the chain gives), or failing one its legacy key (migration.legacy_ids), #2 or #3 included; a date inside a legacy key is written as the file writes it (YYYY-MM-DD), a number (gate seq, gate_seq) in decimal without a leading zero. 3. The text is encoded in UTF-8 and hashed with SHA-256. 4. The first 10 bytes of the digest, 80 bits, are read as one unsigned big-endian integer and written in Crockford base32 (alphabet 0123456789ABCDEFGHJKMNPQRSTVWXYZ) as 16 characters, 5 bits each, the most significant first; ten 0 go in front, for the 48 bits of time set to 0 and the 2 bits above them. The result is a ULID of 26 characters that always starts with ten 0; the other 22 bytes of the digest are not used. canon.py check recomputes each vector below and finds it in the migration of exchange/fixtures/format4/sources/v3-origin-letters.json, or, for journal_id, journal_id_rank and rebase_rev, in the migrations of exchange/fixtures/format4/base-first.json; rebase_rev_numbers is rebuilt from its version_json by the canonical form, numbers included.",
+   "example": "uid 'revue-tarifaire-été-k3v9' (é is the two bytes c3 a9): project_id 00000000005VXKB48XRSGJQ5FM.",
+   "vectors": [
+    {
+     "digest": "project_id",
+     "input": "rocket-format4-project\nrevue-tarifaire-été-k3v9",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d70726f6a6563740a72657675652d7461726966616972652dc3a974c3a92d6b337639",
+     "sha256": "2efb35911dc6612b95f4a9344f2cb1933e6db2d95cd0c5ff07a880d6f61d64fb",
+     "first_80_bits": "2efb35911dc6612b95f4",
+     "ulid": "00000000005VXKB48XRSGJQ5FM"
+    },
+    {
+     "digest": "id",
+     "input": "rocket-format4-id\n00000000005VXKB48XRSGJQ5FM\ndecision\nDEC-Sqx1",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d69640a303030303030303030303556584b423438585253474a5135464d0a6465636973696f6e0a4445432d53717831",
+     "sha256": "c8c81a6034952efe238af87ee1e1b411a4b720965baeb1b3ef8b48f022f3d6ac",
+     "first_80_bits": "c8c81a6034952efe238a",
+     "ulid": "0000000000S341MR1MJMQFW8WA"
+    },
+    {
+     "digest": "rev",
+     "input": "rocket-format4-rev\n0000000000S341MR1MJMQFW8WA",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d7265760a30303030303030303030533334314d52314d4a4d514657385741",
+     "sha256": "1906f2b0390a1a65a408498be68991f841d3c3dbfe8f1fed01242e0231faa1df",
+     "first_80_bits": "1906f2b0390a1a65a408",
+     "ulid": "0000000000343F5C1S18D6B908"
+    },
+    {
+     "digest": "journal_id",
+     "input": "rocket-format4-journal-id\n0000000000WM7Z1GZ4W5346ZAW\ndecision\n{\"by\":\"Decider\",\"date\":\"2026-06-10\",\"gate\":\"path\",\"gate_seq\":1,\"kind\":\"gate\",\"outcome\":\"build\"}",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d6a6f75726e616c2d69640a30303030303030303030574d375a31475a3457353334365a41570a6465636973696f6e0a7b226279223a2244656369646572222c2264617465223a22323032362d30362d3130222c2267617465223a2270617468222c22676174655f736571223a312c226b696e64223a2267617465222c226f7574636f6d65223a226275696c64227d",
+     "sha256": "82d5b265342f3f3b408ff4aa399db3a82dc8bc086b24c554cd4d2bffcc4a8704",
+     "first_80_bits": "82d5b265342f3f3b408f",
+     "ulid": "0000000000GBAV4S9M5WZKPG4F"
+    },
+    {
+     "digest": "rebase_rev",
+     "input": "rocket-format4-rebase-rev\n00000000008QAV9T0ADHQE6CC0\n{\"content\":{\"nature\":\"hypothesis\",\"statement\":\"Generic hypothesis, narrowed after the interviews\"}}",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d7265626173652d7265760a30303030303030303030385141563954304144485145364343300a7b22636f6e74656e74223a7b226e6174757265223a226879706f746865736973222c2273746174656d656e74223a2247656e65726963206879706f7468657369732c206e6172726f7765642061667465722074686520696e7465727669657773227d7d",
+     "sha256": "3f6997ac8adce4c52a32802141bf5e60f7cad20fe82f740e59b3f296ccc2801f",
+     "first_80_bits": "3f6997ac8adce4c52a32",
+     "ulid": "00000000007XMSFB4AVKJCAAHJ"
+    },
+    {
+     "digest": "journal_id_rank",
+     "input": "rocket-format4-journal-id\n0000000000WM7Z1GZ4W5346ZAW\ndecision\n{\"by\":\"Decider\",\"date\":\"2026-05-01\",\"gate\":\"go_no_go\",\"gate_seq\":1,\"kind\":\"gate\",\"outcome\":\"go\"}\n#2",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d6a6f75726e616c2d69640a30303030303030303030574d375a31475a3457353334365a41570a6465636973696f6e0a7b226279223a2244656369646572222c2264617465223a22323032362d30352d3031222c2267617465223a22676f5f6e6f5f676f222c22676174655f736571223a312c226b696e64223a2267617465222c226f7574636f6d65223a22676f227d0a2332",
+     "sha256": "03dbe42fb031107dcd1844f44ce153da94e9036403e605b76f0149f6ec76d05c",
+     "first_80_bits": "03dbe42fb031107dcd18",
+     "ulid": "00000000000FDY8BXG6487VK8R"
+    },
+    {
+     "digest": "rebase_rev_numbers",
+     "version_json": "{\"content\":{\"nature\":\"hypothesis\",\"statement\":\"Generic hypothesis\",\"weight_unknown\":[0.5,1e21,1e-7,1.0]}}",
+     "input": "rocket-format4-rebase-rev\n00000000008QAV9T0ADHQE6CC0\n{\"content\":{\"nature\":\"hypothesis\",\"statement\":\"Generic hypothesis\",\"weight_unknown\":[0.5,1e+21,1e-7,1]}}",
+     "input_utf8_hex": "726f636b65742d666f726d6174342d7265626173652d7265760a30303030303030303030385141563954304144485145364343300a7b22636f6e74656e74223a7b226e6174757265223a226879706f746865736973222c2273746174656d656e74223a2247656e65726963206879706f746865736973222c227765696768745f756e6b6e6f776e223a5b302e352c31652b32312c31652d372c315d7d7d",
+     "sha256": "456e914ffd9d715af3c8ca592855fa6c081eadc3a5cb2c02cf685a17683d39c3",
+     "first_80_bits": "456e914ffd9d715af3c8",
+     "ulid": "00000000008NQ92KZXKNRNNWY8"
+    }
+   ]
+  },
+  "envelope": {
+   "rule": "A migrated project always receives a new project_id, a ULID: drawn by a tool without code, or derived by migrate4 as a convenience (from 'rocket-format4-project' and the uid, by migration.derivation), on which nothing depends. Its format 3 project.uid goes to the manifest's legacy_project_ids: that uid may carry the project's title, which never goes into the file name. created_at: the date of the element when it has one (decision, checkpoint, audit, idea, no_longer_holds), at midnight UTC, plus one millisecond per rank among the elements of that type and date ordered as format 3 files them (date, origin, number); otherwise the exported_at of the file read, plus one millisecond per rank in its list. The first rank is 0: the first element gets the date at midnight, or the exported_at, exactly. migrate4 always writes three digits of milliseconds (2026-11-01T00:00:00.000Z); the schema also accepts seconds alone, and no rule compares created_at as text: it orders entries and labels, never a merge or an id. created_by: {id 'legacy', name: the person the element names (decision by, item entered_by, idea brought_by), else the tool of its origin (rocket-skill, launchpad, or unknown)}. origin: the letter of its format 3 identifier when it has one (S gives skill, L gives launchpad, a copy suffix included: DEC-Sqx3 gives skill); else recorded_in or entered_in when the element says it; else unknown. Never guessed from the tool that wrote the file: legacy_origin.tool says who wrote the file, not the entry. A legacy key (item:..., withdrawn:<date>:<what>) is not an identifier and gives no letter. legacy_origin: {format_version, tool, origin, revision} of the file read, on every entry.",
+   "example": "uid 'pricing-review-2026-11-02-k3v9' becomes project_id 01JF6Q2W8M3N4P5R6S7T8V9X0Y, legacy_project_ids ['pricing-review-2026-11-02-k3v9']. DEC-Sqx1 gives origin skill, CP-L1 launchpad, H-3 unknown, even in a file written by Launchpad."
+  },
+  "withdrawn": {
+   "rule": "An item or a hypothesis withdrawn keeps its withdrawn {date, reason} in the envelope. A decision with retained false (not retained when a conflict was settled) becomes withdrawn {date: settled_on, else its date; reason 'Not retained when the conflict was settled.'}; settled_by and settled_on stay in its content.",
+   "example": "DEC-2 retained false, settled_on 2026-03-10: withdrawn {\"date\": \"2026-03-10\", \"reason\": \"Not retained when the conflict was settled.\"}."
+  },
+  "references": {
+   "rule": "Structured references are rewritten to the new ids: owners[].item, to_confirm[].ref and withdrawn[].ref become content.ref_id. A reference is resolved through the legacy ids of the file (DEC-S12, plan:D-land-2, item:<key>, a bare item key); one that names no entry or several stays as written in ref_legacy and the report says so, and ref_id is then absent: the migration writes no null the file did not carry. item:<key> names an item by its key alone, whatever its sub_object, phase or gate_seq: it resolves only when one item of the file has that key; its full legacy key, item:<key>[:<sub_object>][:<gate_seq other than 1>][:<phase>] (migration.legacy_ids), names the one item that carries it. Two items of the same key under two sub_objects make item:<key> name several entries: it stays in ref_legacy. Free text and deliverable bodies are never rewritten.",
+   "example": "owners[] {item: \"D-invest-1\"} becomes an owner entry with ref_id the id of the plan_line whose legacy_ids holds D-invest-1."
+  },
+  "deliverables": {
+   "rule": "A deliverable's markdown becomes files/<id>, byte for byte in UTF-8, with content.body files/<id> and content.media_type text/markdown; a deliverable without markdown has body null.",
+   "example": "launch-plan.md becomes files/0000000000... and content.body \"files/0000000000...\"."
+  },
+  "file": {
+   "rule": "The output is an unpacked .rocket: manifest.json (indented JSON), entries.jsonl (one entry per line, keys in the schema's order, lines by created_at then id) and files/. The manifest takes the exported_at of the file read, exported_by tool canon, and migrated_from {format_version, origin, revision} (file.manifest). No sha256 is written: the reference stays what a model could write.",
+   "example": "canon.py migrate4 exchange/fixtures/v2-competences.in.json out/ writes out/manifest.json, out/entries.jsonl, out/files/<id>."
+  },
+  "idempotent": {
+   "rule": "Migrating a format 4 output gives it back unchanged, and migrating twice the same format 1, 2 or 3 file gives the same output.",
+   "example": "canon.py migrate4 out/ out2/: out2 equals out."
+  }
+ }
+}

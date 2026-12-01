@@ -1,0 +1,1378 @@
+{
+ "format": "rocket-exchange-keys",
+ "format_version": 3,
+ "note": "Keys of the items the rocket skill exports to Launchpad and takes back: the triage card, the one-hour draft, the gate files, the readiness table and the bible's control block. One prefix per stage of the journey: triage, problem, case, path, offer, readiness, entry, review; plus bible.control. 'gate' is the gate the item belongs to (business_case, path, offer, go_no_go, review) or null. 'reading' is the closed list expected for the key, values separated by ' | '; null means free text. 'renamed_from' is the key's name in format 1, kept at least until rocket 4.0 final; 'legacy_readings' lists values a recorded item may carry, read and never proposed; 'read_only' marks a key that is only read (to reread an old file), never proposed; keys retired before format 2 (bible.section.*, understand.authorises, understand.stop_criteria) are listed in exchange-migration.json. Discipline deliverables travel as Markdown and have no keys. A row added by an object or path profile, or an item created in Launchpad, uses a key starting with 'custom.' and carries its label. Format 3 adds no rename: every format 2 key is kept.",
+ "keys": [
+  {
+   "key": "triage.problem",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Who has the problem, when, how often",
+   "label_fr": "Qui a le problème, quand, à quelle fréquence",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.problem_confirmed",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Problem as restated, confirmed by whoever brought it",
+   "label_fr": "Problème reformulé, confirmé par la personne qui l'a apporté",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.evidence_brought",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Evidence brought",
+   "label_fr": "Preuves apportées",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.today_instead",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "What customers do today instead",
+   "label_fr": "Ce que font les clients aujourd'hui à la place",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.if_nothing",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "If nothing is done for a year",
+   "label_fr": "Si rien n'est fait pendant un an",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.benefit",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Benefit expected",
+   "label_fr": "Bénéfice attendu",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.urgency",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Urgency and why",
+   "label_fr": "Urgence et pourquoi",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.confidence",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Confidence of whoever brought it",
+   "label_fr": "Confiance de la personne qui l'apporte",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.evidence_check",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Evidence check",
+   "label_fr": "Vérification des preuves",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.path_guess",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "First guess at the path (build, buy, partner)",
+   "label_fr": "Premier avis sur la voie (build, buy, partner)",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.existing_solution",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Would something that already exists solve it",
+   "label_fr": "Une solution existante suffirait-elle",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.study_learn",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "What the study must learn first",
+   "label_fr": "Ce que l'étude doit apprendre d'abord",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.study_envelope",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Envelope and decision date of the study",
+   "label_fr": "Enveloppe et date de décision de l'étude",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.frequency",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Frequency",
+   "label_fr": "Fréquence",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.intensity",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Intensity",
+   "label_fr": "Intensité",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.strategic_fit",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Strategic fit",
+   "label_fr": "Adéquation stratégique",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.reach",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Reach",
+   "label_fr": "Portée",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.evidence",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Evidence",
+   "label_fr": "Preuve",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.feasibility",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Rough feasibility (from the team)",
+   "label_fr": "Faisabilité approximative (donnée par l'équipe)",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "triage.line.constraints",
+   "stage": 0,
+   "gate": null,
+   "template": "ideas",
+   "label_en": "Constraints and dependencies",
+   "label_fr": "Contraintes et dépendances",
+   "reading": "strong | medium | weak | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.change_measure",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "The change for the customer, and our measure",
+   "label_fr": "Le changement pour le client, et notre mesure",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.who_has_it",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "Who has the problem, and what they do instead",
+   "label_fr": "Qui a le problème, et ce qu'ils font à la place",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.why_us",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "Why us",
+   "label_fr": "Pourquoi nous",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.announcement",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "The announcement",
+   "label_fr": "L'annonce",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.must_be_true",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "What would have to be true",
+   "label_fr": "Ce qui devrait être vrai",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.chain_to_profit",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "The chain to profit",
+   "label_fr": "La chaîne jusqu'au profit",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.first_moves",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "First moves",
+   "label_fr": "Premiers gestes",
+   "reading": "known | guess | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.unanswered",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "What the draft could not answer, ranked",
+   "label_fr": "Ce que le brouillon n'a pas su dire, classé",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "problem.draft.where_wrong",
+   "stage": 1,
+   "gate": null,
+   "template": "draft",
+   "label_en": "Where is it wrong: answers, dated",
+   "label_fr": "Où est-ce faux : réponses datées",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "problem.checkpoint",
+   "stage": 1,
+   "gate": null,
+   "template": "project",
+   "label_en": "The problem is established",
+   "label_fr": "Le problème est établi",
+   "reading": "established | established in part | not established",
+   "renamed_from": "stage1.checkpoint"
+  },
+  {
+   "key": "case.condition.market",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "The market is there",
+   "label_fr": "Le marché est là",
+   "reading": "met | partly met | not met | unknown",
+   "renamed_from": "understand.condition.market"
+  },
+  {
+   "key": "case.condition.worth_it",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "It is worth it",
+   "label_fr": "Cela vaut le coup",
+   "reading": "met | partly met | not met | unknown | mandatory",
+   "renamed_from": "understand.condition.worth_it"
+  },
+  {
+   "key": "case.condition.fit",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "It fits the target customers",
+   "label_fr": "Cela convient aux clients cibles",
+   "reading": "met | partly met | not met | unknown",
+   "renamed_from": "understand.condition.fit"
+  },
+  {
+   "key": "case.condition.constraints",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Constraints are compatible",
+   "label_fr": "Les contraintes sont compatibles",
+   "reading": "met | partly met | not met | unknown",
+   "renamed_from": "understand.condition.constraints"
+  },
+  {
+   "key": "case.condition.risks",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "The risks are known and acceptable",
+   "label_fr": "Les risques sont connus et acceptables",
+   "reading": "met | partly met | not met | unknown",
+   "renamed_from": "understand.condition.risks"
+  },
+  {
+   "key": "case.announcement_test",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "The announcement test: what the customer would read",
+   "label_fr": "Le test de l'annonce : ce que le client lirait",
+   "reading": null,
+   "renamed_from": "understand.announcement_test"
+  },
+  {
+   "key": "case.function_questions",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Questions the functions will ask, with their answers",
+   "label_fr": "Questions que poseront les fonctions, avec leurs réponses",
+   "reading": null,
+   "renamed_from": "understand.function_questions"
+  },
+  {
+   "key": "case.market.eligible_base",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Eligible base, by segment",
+   "label_fr": "Base éligible, par segment",
+   "reading": null,
+   "renamed_from": "understand.market.eligible_base"
+  },
+  {
+   "key": "case.market.need",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "The need and its intensity",
+   "label_fr": "Le besoin et son intensité",
+   "reading": null,
+   "renamed_from": "understand.market.need"
+  },
+  {
+   "key": "case.market.proof_of_value",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Proof of value or willingness to pay",
+   "label_fr": "Preuve de valeur ou de consentement à payer",
+   "reading": null,
+   "renamed_from": "understand.market.proof_of_value"
+  },
+  {
+   "key": "case.market.why_now",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Why now",
+   "label_fr": "Pourquoi maintenant",
+   "reading": null,
+   "renamed_from": "understand.market.why_now"
+  },
+  {
+   "key": "case.worth.potential",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Revenue potential, order of magnitude (low, central, high)",
+   "label_fr": "Potentiel de revenu, ordre de grandeur (bas, central, haut)",
+   "reading": null,
+   "renamed_from": "understand.worth.potential"
+  },
+  {
+   "key": "case.worth.counterfactual_nothing",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Counterfactual: doing nothing",
+   "label_fr": "Contrefactuel : ne rien faire",
+   "reading": null,
+   "renamed_from": "understand.worth.counterfactual_nothing"
+  },
+  {
+   "key": "case.worth.counterfactual_other_use",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Counterfactual: the best other use of the same means",
+   "label_fr": "Contrefactuel : le meilleur autre usage des mêmes moyens",
+   "reading": null,
+   "renamed_from": "understand.worth.counterfactual_other_use"
+  },
+  {
+   "key": "case.worth.cost",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Cost given by the team, and opportunity cost",
+   "label_fr": "Coût donné par l'équipe, et coût d'opportunité",
+   "reading": null,
+   "renamed_from": "understand.worth.cost"
+  },
+  {
+   "key": "case.worth.ceiling",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Break-even ceiling",
+   "label_fr": "Plafond de rentabilité",
+   "reading": null,
+   "renamed_from": "understand.worth.ceiling"
+  },
+  {
+   "key": "case.worth.willingness_to_invest",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Decider's willingness to invest",
+   "label_fr": "Ce que le décideur investirait",
+   "reading": null,
+   "renamed_from": "understand.worth.willingness_to_invest"
+  },
+  {
+   "key": "case.worth.test",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Worth-it test",
+   "label_fr": "Test « worth it »",
+   "reading": "clears | does not clear | not conclusive",
+   "renamed_from": "understand.worth.test"
+  },
+  {
+   "key": "case.worth.assumptions",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "The assumptions that drive the result",
+   "label_fr": "Les hypothèses qui portent le résultat",
+   "reading": null,
+   "renamed_from": "understand.worth.assumptions"
+  },
+  {
+   "key": "case.worth.strategic_value",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Strategic value, not monetised",
+   "label_fr": "Valeur stratégique, non monétisée",
+   "reading": null,
+   "renamed_from": "understand.worth.strategic_value"
+  },
+  {
+   "key": "case.fit.segments",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Segments served, and refused",
+   "label_fr": "Segments servis, et refusés",
+   "reading": null,
+   "renamed_from": "understand.fit.segments"
+  },
+  {
+   "key": "case.fit.seats",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Seats at the buying table",
+   "label_fr": "Sièges à la table d'achat",
+   "reading": null,
+   "renamed_from": "understand.fit.seats"
+  },
+  {
+   "key": "case.fit.alternatives",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Alternatives used today, ranked",
+   "label_fr": "Alternatives utilisées aujourd'hui, classées",
+   "reading": null,
+   "renamed_from": "understand.fit.alternatives"
+  },
+  {
+   "key": "case.fit.whose_customer",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Whose customer it is (with a partner)",
+   "label_fr": "À qui est le client (avec un partenaire)",
+   "reading": null,
+   "renamed_from": "understand.fit.whose_customer"
+  },
+  {
+   "key": "case.who_pays",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Who pays",
+   "label_fr": "Qui paie",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "case.constraint.regulation",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Regulation, legal and data",
+   "label_fr": "Réglementation, juridique et données",
+   "reading": "compatible | at a cost | blocking | unknown",
+   "renamed_from": "understand.constraint.regulation"
+  },
+  {
+   "key": "case.constraint.partner_commitments",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Partner or channel commitments",
+   "label_fr": "Engagements partenaires ou canaux",
+   "reading": "compatible | at a cost | blocking | unknown",
+   "renamed_from": "understand.constraint.partner_commitments"
+  },
+  {
+   "key": "case.constraint.capacity",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Technical or operational capacity",
+   "label_fr": "Capacité technique ou opérationnelle",
+   "reading": "compatible | at a cost | blocking | unknown",
+   "renamed_from": "understand.constraint.capacity"
+  },
+  {
+   "key": "case.constraint.brand",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Brand and existing promises",
+   "label_fr": "Marque et promesses existantes",
+   "reading": "compatible | at a cost | blocking | unknown",
+   "renamed_from": "understand.constraint.brand"
+  },
+  {
+   "key": "case.risk.dependency",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Dependency on a third party",
+   "label_fr": "Dépendance à un tiers",
+   "reading": "acceptable | with a mitigation | blocking | unknown",
+   "renamed_from": "understand.risk.dependency"
+  },
+  {
+   "key": "case.risk.channel_conflict",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Channel conflict and cannibalisation",
+   "label_fr": "Conflit de canal et cannibalisation",
+   "reading": "acceptable | with a mitigation | blocking | unknown",
+   "renamed_from": "understand.risk.channel_conflict"
+  },
+  {
+   "key": "case.risk.reversibility",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Reversibility and cost of stopping later",
+   "label_fr": "Réversibilité et coût d'un arrêt ultérieur",
+   "reading": "acceptable | with a mitigation | blocking | unknown",
+   "renamed_from": "understand.risk.reversibility"
+  },
+  {
+   "key": "case.risk.competitive_reaction",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Likely competitive reaction",
+   "label_fr": "Réaction concurrentielle probable",
+   "reading": "acceptable | with a mitigation | blocking | unknown",
+   "renamed_from": "understand.risk.competitive_reaction"
+  },
+  {
+   "key": "case.risk.adoption",
+   "stage": 2,
+   "gate": "business_case",
+   "template": "gate-business-case",
+   "label_en": "Adoption and technical risk",
+   "label_fr": "Risque d'adoption et risque technique",
+   "reading": "acceptable | with a mitigation | blocking | unknown",
+   "renamed_from": "understand.risk.adoption"
+  },
+  {
+   "key": "path.smallest_intervention",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "The smallest intervention that would unlock the value",
+   "label_fr": "La plus petite intervention qui débloquerait la valeur",
+   "reading": null,
+   "renamed_from": "shape.path.smallest_intervention"
+  },
+  {
+   "key": "path.ruled_out",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Options ruled out before comparing",
+   "label_fr": "Options écartées avant la comparaison",
+   "reading": null,
+   "renamed_from": "shape.path.ruled_out"
+  },
+  {
+   "key": "path.criterion.why_customers_choose_us",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Is the capability why customers choose us",
+   "label_fr": "La capacité est-elle la raison pour laquelle on nous choisit",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.why_customers_choose_us"
+  },
+  {
+   "key": "path.criterion.time_to_market",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Time to market against the window",
+   "label_fr": "Délai de mise sur le marché face à la fenêtre",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.time_to_market"
+  },
+  {
+   "key": "path.criterion.what_it_takes",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "What it takes, a rough order of magnitude",
+   "label_fr": "Ce que cela demande, ordre de grandeur",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.what_it_takes"
+  },
+  {
+   "key": "path.criterion.business",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "What it does to the business (top line or bottom line, return, payback, cost of the route)",
+   "label_fr": "Ce que cela fait au business (top line ou bottom line, retour, payback, coût de la route)",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.business"
+  },
+  {
+   "key": "path.criterion.control",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Who controls the customer, the data and the roadmap",
+   "label_fr": "Qui contrôle le client, les données et la roadmap",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.control"
+  },
+  {
+   "key": "path.criterion.risk",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Main risk",
+   "label_fr": "Risque principal",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.risk"
+  },
+  {
+   "key": "path.criterion.reversibility",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "How reversible",
+   "label_fr": "Réversibilité",
+   "reading": null,
+   "renamed_from": "shape.path.criterion.reversibility"
+  },
+  {
+   "key": "path.verdict",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Verdict by option",
+   "label_fr": "Verdict par option",
+   "reading": null,
+   "renamed_from": "shape.path.verdict"
+  },
+  {
+   "key": "path.underwritten",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Underwritten for the recommended path",
+   "label_fr": "Ce qui est engagé pour la voie recommandée",
+   "reading": null,
+   "renamed_from": "shape.path.underwritten"
+  },
+  {
+   "key": "path.terms",
+   "stage": 3,
+   "gate": "path",
+   "template": "gate-offer-decision",
+   "label_en": "Other candidates, terms the case depends on, what must stay true",
+   "label_fr": "Autres candidats, termes dont le cas dépend, ce qui doit rester vrai",
+   "reading": null,
+   "renamed_from": "shape.path.terms"
+  },
+  {
+   "key": "offer.for_whom",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "For whom (segments, and refused)",
+   "label_fr": "Pour qui (segments, et refusés)",
+   "reading": null,
+   "renamed_from": "shape.offer.for_whom"
+  },
+  {
+   "key": "offer.against_what",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Against what (the real alternative)",
+   "label_fr": "Contre quoi (l'alternative réelle)",
+   "reading": null,
+   "renamed_from": "shape.offer.against_what"
+  },
+  {
+   "key": "offer.promise",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Promise, and what only we bring",
+   "label_fr": "Promesse, et ce que nous seuls apportons",
+   "reading": null,
+   "renamed_from": "shape.offer.promise"
+  },
+  {
+   "key": "offer.place_in_offer",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Place in the offer and revenue",
+   "label_fr": "Place dans l'offre et le revenu",
+   "reading": null,
+   "renamed_from": "shape.offer.place_in_offer"
+  },
+  {
+   "key": "offer.price",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Price or price range",
+   "label_fr": "Prix ou fourchette de prix",
+   "reading": null,
+   "renamed_from": "shape.offer.price"
+  },
+  {
+   "key": "offer.route",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Route to the customer, and its cost or surface",
+   "label_fr": "Route vers le client, et son coût ou sa surface",
+   "reading": null,
+   "renamed_from": "shape.offer.route"
+  },
+  {
+   "key": "offer.need_confirmed",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Confirmed by whoever brought the need that the offer covers it, or the gap accepted",
+   "label_fr": "Confirmé par la personne qui a apporté le besoin que l'offre le couvre, ou écart accepté",
+   "reading": null,
+   "renamed_from": "shape.offer.need_confirmed"
+  },
+  {
+   "key": "offer.function_questions",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Questions the functions will ask, with their answers",
+   "label_fr": "Questions que poseront les fonctions, avec leurs réponses",
+   "reading": null,
+   "renamed_from": "shape.offer.function_questions"
+  },
+  {
+   "key": "offer.after_purchase",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "After a purchase: one product or two, and the brand",
+   "label_fr": "Après un achat : un produit ou deux, et la marque",
+   "reading": null,
+   "renamed_from": "shape.offer.after_purchase"
+  },
+  {
+   "key": "offer.joint_offer",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "With a partner: one promise worded the same, and who bills",
+   "label_fr": "Avec un partenaire : une promesse formulée pareil, et qui facture",
+   "reading": null,
+   "renamed_from": "shape.offer.joint_offer"
+  },
+  {
+   "key": "offer.existing_customers",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Existing customers: what they keep, until when, renewal, discounts",
+   "label_fr": "Clients existants : ce qu'ils gardent, jusqu'à quand, renouvellement, remises",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "offer.commercial_requirements",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Commercial requirements placed on the product",
+   "label_fr": "Exigences commerciales posées au produit",
+   "reading": null,
+   "renamed_from": "shape.offer.commercial_requirements"
+  },
+  {
+   "key": "offer.options",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Offer options compared",
+   "label_fr": "Options d'offre comparées",
+   "reading": null,
+   "renamed_from": "shape.offer.options"
+  },
+  {
+   "key": "offer.financial_movement",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "The financial movement",
+   "label_fr": "Le mouvement financier",
+   "reading": null,
+   "renamed_from": "shape.offer.financial_movement"
+  },
+  {
+   "key": "offer.strategic_tension",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Strategic tension",
+   "label_fr": "Tension stratégique",
+   "reading": null,
+   "renamed_from": "shape.offer.strategic_tension"
+  },
+  {
+   "key": "offer.tier",
+   "stage": 4,
+   "gate": "offer",
+   "template": "gate-offer-decision",
+   "label_en": "Tier frozen and launch brief",
+   "label_fr": "Tier gelé et launch brief",
+   "reading": null,
+   "renamed_from": "shape.offer.tier"
+  },
+  {
+   "key": "readiness.criterion.billing",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "The offer can be billed",
+   "label_fr": "L'offre peut être facturée",
+   "reading": "met | not met | unknown",
+   "renamed_from": "launch.criterion.billing"
+  },
+  {
+   "key": "readiness.criterion.field",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "Sales, support, CS and partners can carry it",
+   "label_fr": "Sales, support, CS et partenaires peuvent la porter",
+   "reading": "met | not met | unknown",
+   "renamed_from": "launch.criterion.field"
+  },
+  {
+   "key": "readiness.criterion.legal_data",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "Legal and data validated",
+   "label_fr": "Juridique et données validés",
+   "reading": "met | not met | unknown",
+   "renamed_from": "launch.criterion.legal_data"
+  },
+  {
+   "key": "readiness.criterion.threshold",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "Adoption threshold written and instrumented",
+   "label_fr": "Seuil d'adoption écrit et instrumenté",
+   "reading": "met | not met | unknown",
+   "renamed_from": "launch.criterion.threshold"
+  },
+  {
+   "key": "readiness.criterion.bible",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "Bible sections due before D0 validated",
+   "label_fr": "Sections de la bible dues avant D0 validées",
+   "reading": "met | not met | unknown",
+   "renamed_from": "launch.criterion.bible"
+  },
+  {
+   "key": "readiness.criterion.tier_frozen",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "gate-go-no-go",
+   "label_en": "The tier is frozen",
+   "label_fr": "Le tier est gelé",
+   "reading": "met | not met | unknown",
+   "renamed_from": null
+  },
+  {
+   "key": "readiness.function.product",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Product and engineering",
+   "label_fr": "Produit et ingénierie",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.product"
+  },
+  {
+   "key": "readiness.function.sales",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Sales",
+   "label_fr": "Sales",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.sales"
+  },
+  {
+   "key": "readiness.function.support",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Support",
+   "label_fr": "Support",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.support"
+  },
+  {
+   "key": "readiness.function.customer_success",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Customer Success",
+   "label_fr": "Customer Success",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.customer_success"
+  },
+  {
+   "key": "readiness.function.partners",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Partners",
+   "label_fr": "Partenaires",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.partners"
+  },
+  {
+   "key": "readiness.function.co_delivering_partner",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "A partner that co-delivers",
+   "label_fr": "Un partenaire qui co-délivre",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.co_delivering_partner"
+  },
+  {
+   "key": "readiness.function.billing",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Billing",
+   "label_fr": "Facturation",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.billing"
+  },
+  {
+   "key": "readiness.function.legal",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Legal",
+   "label_fr": "Juridique",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.legal"
+  },
+  {
+   "key": "readiness.function.administrative",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Administrative",
+   "label_fr": "Administratif",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.administrative"
+  },
+  {
+   "key": "readiness.function.data",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Data",
+   "label_fr": "Data",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.data"
+  },
+  {
+   "key": "readiness.function.product_marketing",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Product Marketing",
+   "label_fr": "Product Marketing",
+   "reading": "green | amber | red | not asked",
+   "renamed_from": "launch.readiness.product_marketing"
+  },
+  {
+   "key": "readiness.landing_definition",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-plan",
+   "label_en": "Landing definition",
+   "label_fr": "Définition de l'atterrissage",
+   "reading": null,
+   "renamed_from": "launch.landing_definition"
+  },
+  {
+   "key": "entry.first_reading",
+   "stage": 6,
+   "gate": null,
+   "template": "gate-go-no-go",
+   "label_en": "After the go: the first reading",
+   "label_fr": "Après le go : la première lecture",
+   "reading": "expand | hold | roll back",
+   "renamed_from": "launch.first_reading"
+  },
+  {
+   "key": "review.thresholds_set",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Thresholds set before D0",
+   "label_fr": "Seuils fixés avant D0",
+   "reading": null,
+   "renamed_from": "grow.thresholds_set"
+  },
+  {
+   "key": "review.level.adoption",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Adoption (first use)",
+   "label_fr": "Adoption (premier usage)",
+   "reading": null,
+   "renamed_from": "grow.level.adoption"
+  },
+  {
+   "key": "review.level.activation",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Activation",
+   "label_fr": "Activation",
+   "reading": null,
+   "renamed_from": "grow.level.activation"
+  },
+  {
+   "key": "review.level.recurring_use",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Recurring use",
+   "label_fr": "Usage récurrent",
+   "reading": null,
+   "renamed_from": "grow.level.recurring_use"
+  },
+  {
+   "key": "review.level.deepening",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Deepening",
+   "label_fr": "Approfondissement",
+   "reading": null,
+   "renamed_from": "grow.level.deepening"
+  },
+  {
+   "key": "review.level.satisfaction",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Satisfaction",
+   "label_fr": "Satisfaction",
+   "reading": null,
+   "renamed_from": "grow.level.satisfaction"
+  },
+  {
+   "key": "review.level.adjacent_conversion",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Conversion to an adjacent offer",
+   "label_fr": "Conversion vers une offre adjacente",
+   "reading": null,
+   "renamed_from": "grow.level.adjacent_conversion"
+  },
+  {
+   "key": "review.level.attributed_revenue",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Attributed revenue",
+   "label_fr": "Revenu attribué",
+   "reading": null,
+   "renamed_from": "grow.level.attributed_revenue"
+  },
+  {
+   "key": "review.level.support_tickets",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Support tickets on known gaps",
+   "label_fr": "Tickets support sur les manques connus",
+   "reading": null,
+   "renamed_from": "grow.level.support_tickets"
+  },
+  {
+   "key": "review.level.path_conditions",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "What the path gate said must stay true",
+   "label_fr": "Ce que le gate de voie a dit devoir rester vrai",
+   "reading": null,
+   "renamed_from": "grow.level.path_conditions"
+  },
+  {
+   "key": "review.field.message_gaps",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Message gaps",
+   "label_fr": "Écarts de message",
+   "reading": null,
+   "renamed_from": "grow.field.message_gaps"
+  },
+  {
+   "key": "review.field.feedback",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Field feedback",
+   "label_fr": "Retours terrain",
+   "reading": null,
+   "renamed_from": "grow.field.feedback"
+  },
+  {
+   "key": "review.field.unanswered",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Questions the bible did not answer",
+   "label_fr": "Questions auxquelles la bible n'a pas répondu",
+   "reading": null,
+   "renamed_from": "grow.field.unanswered"
+  },
+  {
+   "key": "review.case_reread",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "The case reread",
+   "label_fr": "Le cas relu",
+   "reading": "confirmed | revised | refuted | not conclusive yet",
+   "renamed_from": "grow.case_reread"
+  },
+  {
+   "key": "review.diagnosis",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Diagnosis of any miss",
+   "label_fr": "Diagnostic d'un écart",
+   "reading": "product | message | offer | route | readiness",
+   "renamed_from": "grow.diagnosis"
+  },
+  {
+   "key": "review.gap",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Where the gap is",
+   "label_fr": "Où est l'écart",
+   "reading": "product value | product experience | offer | route | readiness | opportunity does not hold | evidence not mature",
+   "renamed_from": null
+  },
+  {
+   "key": "review.keep_offer",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Do we keep the offer?",
+   "label_fr": "Garde-t-on l'offre ?",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "review.next_increment",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Do we fund the next increment?",
+   "label_fr": "Finance-t-on l'incrément suivant ?",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "review.stop_kind",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "What a legacy stop stopped",
+   "label_fr": "Ce qu'un ancien stop arrêtait",
+   "reading": "development | offer",
+   "read_only": true,
+   "renamed_from": null
+  },
+  {
+   "key": "review.next_reviews",
+   "stage": 7,
+   "gate": "review",
+   "template": "gate-growth-review",
+   "label_en": "Next reviews",
+   "label_fr": "Prochaines revues",
+   "reading": null,
+   "renamed_from": "grow.next_reviews"
+  },
+  {
+   "key": "bible.control.decision",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "The decision this launch carries out, and the customer problem",
+   "label_fr": "La décision que ce lancement exécute, et le problème client",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "bible.control.target",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "Target segment, segments excluded, territories",
+   "label_fr": "Segment cible, segments exclus, territoires",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "bible.control.must_produce",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "What the launch must produce",
+   "label_fr": "Ce que le lancement doit produire",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "bible.control.go_criteria",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "Go / no-go criteria and status",
+   "label_fr": "Critères de go / no-go et statut",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "bible.control.landing",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "Landing definition and adoption threshold",
+   "label_fr": "Définition de l'atterrissage et seuil d'adoption",
+   "reading": null,
+   "renamed_from": null
+  },
+  {
+   "key": "bible.control.next_review",
+   "stage": 5,
+   "gate": "go_no_go",
+   "template": "launch-bible",
+   "label_en": "Next review date and its owner",
+   "label_fr": "Prochaine revue et son propriétaire",
+   "reading": null,
+   "renamed_from": null
+  }
+ ]
+}
