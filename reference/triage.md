@@ -1,6 +1,6 @@
 # triage: an idea before it becomes a project
 
-Stage 0 of the journey ([journey.md](journey.md)). `rocket triage [idea]` takes an idea from anywhere (a leader, Sales, Support, Product, a customer) and decides in one sitting whether it deserves a project. Every idea comes in through the same door and is held to the same standard of evidence; who brought it changes how fast it is looked at, not what it must show. It writes one line and one short card in `pmm/ideas.md` from [templates/ideas.md](../templates/ideas.md). It does not open a project: a "study" verdict hands over to `rocket init`.
+The opening of Explore (step 1, stage 0 of [journey.md](journey.md)). `rocket explore [idea]` (earlier `rocket triage`) takes an idea from anywhere (a leader, Sales, Support, Product, a customer) and decides in one sitting whether it deserves a project. Every idea comes in through the same door and is held to the same standard of evidence; who brought it changes how fast it is looked at, not what it must show. It writes one line and one short card in `pmm/ideas.md` from [templates/ideas.md](../templates/ideas.md). It does not open a project: a "study" verdict hands over to `rocket init`.
 
 ## The stage
 

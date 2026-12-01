@@ -1,9 +1,9 @@
 # Launch plan: [feature or offer]
 <!-- rocket:template launch-plan -->
 
-Starting tool of 07 Orchestrate the Launch (`rocket launch`): the Launch Plan. The framing documents of a launch: brief, tier, phasing, landing definition, readiness, work-back, go / no-go criteria. On a project, the offer gate starts sections 1 and 2; the go / no-go gate reads the rest. Release = engineering, launch = announcement, land = adoption: only the landing pays. Full mechanics: `reference/launch-bible.md`.
+Starting tool of 07 Orchestrate the Launch (`rocket launch`): the Launch Plan. The framing documents of a launch: brief, tier, phasing, landing definition, readiness, work-back, go / no-go criteria. On a project, the offer decision starts sections 1 and 2; the go / no-go decision reads the rest. Release = engineering, launch = announcement, land = adoption: only the landing pays. Full mechanics: `reference/launch-bible.md`.
 
-## 1. Launch brief (one page, started at the offer gate, signed by PM and PMM)
+## 1. Launch brief (one page, started at the offer decision, signed by PM and PMM)
 
 | Field | Content |
 |---|---|
@@ -36,7 +36,7 @@ Target ____ ; value sentence ____ ; channel ____ ; price ____ ; single KPI ____ 
 | 2 | Visible improvement; one targeted segment or channel; no price impact | ____ | Enablement and targeted campaign, light Feature Bible |
 | 3 | One-off addition or fix; no new message | ____ | Changelog and in-app note |
 
-Default: Tier 2. No P&L case, no Tier 1. Tier proposed at init: ___ · Tier frozen (offer gate or this brief): ___ on ___
+Default: Tier 2. No P&L case, no Tier 1. Tier proposed at init: ___ · Tier frozen (offer decision or this brief): ___ on ___
 
 ## 3. Phasing
 
@@ -124,7 +124,7 @@ Usual assets, by audience (keep those the tier needs):
 
 ## 8. Go / no-go criteria, written before, and day 0
 
-The criteria the go / no-go will be read against: billing tested, field ready, legal and data validated, threshold instrumented, Feature Bible sections due before D0 validated. On a project, the decision itself is recorded in `gate-go-no-go.md`. The PM signs the solution (ready to ship); the PMM signs going to market (ready for market); Marketing sets the announcement date inside the window.
+The criteria the go / no-go will be read against: billing tested, field ready, legal and data validated, threshold instrumented, Feature Bible sections due before D0 validated. On a project, the decision itself is recorded in `decision-go-no-go.md`. The PM signs the solution (ready to ship); the PMM signs going to market (ready for market); Marketing sets the announcement date inside the window.
 
 Criteria: ____
 
@@ -147,12 +147,12 @@ War room channel and the people in it who can decide: ____ · Rollback trigger a
 
 | Review | Date | Owner | Threshold it reads |
 |---|---|---|---|
-| First reading after D0 (stage 6) | | | Access, billing, incidents, first use; each amber the go accepted |
+| Rollout check after D0 | | | Access, billing, incidents, first use; each amber the go accepted |
 | D+30 | | | |
 | D+60 | | | |
 | D+90 | | | |
 
-The review itself is the review gate (`gate-growth-review.md`).
+The review itself is the review decision (`decision-review.md`).
 
 ## Blind spots and open questions
 

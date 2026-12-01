@@ -1,6 +1,6 @@
 # Growth review: [object], [D+30, D+60, D+90 or month]
 <!-- rocket:template gate-growth-review -->
-<!-- Review gate, stage 7 (`rocket review`). Adoption read against the threshold set before, then scale, iterate, pivot, maintain or sunset. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/review.md`. Do not copy this comment into the deliverable. -->
+<!-- Launch & learn: the review (step 6, stage 7, `rocket learn`), written to the project as `decision-review.md`. In the file, say decision and rollout check, never gate or first reading. Adoption read against the threshold set before, then scale, iterate, pivot, maintain or sunset. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/review.md`. Do not copy this comment into the deliverable. -->
 
 Project: · Decider: · Released / launched / landed (dates): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened]
 
@@ -9,7 +9,7 @@ Project: · Decider: · Released / launched / landed (dates): · Status: [draft,
 The recommendation, labelled opinion, in two sentences, with the evidence behind it. This section reads on its own; the detail below does not repeat it.
 
 Scale, iterate, pivot, maintain or sunset, with what each would need. The stage's question: what revenue or retention movement did this produce?
-- What the first readings found, and each amber the go accepted, lifted or not (go / no-go file, section 5):
+- What the rollout checks found, and each amber the go accepted, lifted or not (go / no-go file, section 5):
 - For decision:
 - Missing inputs (who supplies each, by when), when the status is "awaiting inputs":
 - For information:
@@ -35,7 +35,7 @@ The object profile, or a revenue model other than a subscription (`reference/bus
 | Conversion to an adjacent offer | | | | | | |
 | Attributed revenue | | | | | | |
 | Support tickets on known gaps (upper bound until deduplicated) | | | | | | |
-| After a purchase or with a partner: what the path gate said must stay true | | | | | | |
+| After a purchase or with a partner: what the path decision said must stay true | | | | | | |
 
 Is each threshold measurable with this n? ____
 
@@ -51,7 +51,7 @@ Top line or bottom line, rough return and payback (with no retention figure from
 
 The assumptions that drove the business case and the return the investment line was underwritten for, against what happened. A revised value keeps the original visible.
 
-| Assumption or expected return | Value at the gate | Actual | Read (confirmed, revised, refuted, not conclusive yet) | Compared with what (a group not exposed, the period before, nothing: then a correlation) |
+| Assumption or expected return | Value at the decision | Actual | Read (confirmed, revised, refuted, not conclusive yet) | Compared with what (a group not exposed, the period before, nothing: then a correlation) |
 |---|---|---|---|---|
 | | | | | |
 
@@ -75,11 +75,11 @@ The kind of problem (product, message, offer, route or readiness), with evidence
 
 One line per decision; a review reopened and decided again adds a line. Decision (scale, iterate, pivot, maintain, sunset): ____ · By: ____ · Date: ____ · Differs from the recommendation: [no, or the risk it accepts] · Reopens stage: ____
 
-Or, while a threshold cannot be read yet, the review stays open (no decision recorded, status "in progress", the approved plan carries on): measure ____ · threshold ____ (set before D0, or set at this review with the first reading as baseline: ____) · reread date ____
+Or, while a threshold cannot be read yet, the review stays open (no decision recorded, status "in progress", the approved plan carries on): measure ____ · threshold ____ (set before D0, or set at this review with the rollout check as baseline: ____) · reread date ____
 
 ## Revisions
 
-A gate reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a gate".
+A decision reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a decision".
 
 ## Changes
 

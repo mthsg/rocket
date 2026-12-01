@@ -32,7 +32,11 @@ Definitions in the sense of the rocket.pm method.
 - **Grandfathering**: keeping existing customers' terms during a price or offer change.
 - **Exchange file**: the `.rocket` file (`YYYY-MM-DD-<project_id>.rocket`, exchange format 4), written by `rocket export`; it carries a project to Launchpad and back, one entry per element, each with its identifier and its version. See `exchange.md`.
 - **Evidence scale**: real testimonial, real verbatim, reworded, missing verbatim; and fact (sourced), hypothesis, opinion. For the audit, the evidence for the decision is scored 0 (nothing) to 4 (two sources of different kinds and a named owner).
-- **Gate**: the decision that ends a stage of the journey on a project, prepared by a gate file and taken by the named decider. Five of them, named by what they decide: business case, path, offer, go / no-go, review.
+- **Step**: what the user sees of the journey: six of them, Explore, Make the case, Choose the path, Design the offer, Prepare to launch, Launch & learn, each with one question and one decision. They hold the eight stages (0 to 7), which keep the mechanics.
+- **Decision** (of a step): what ends a step, prepared by a decision file (`decision-<name>.md`) and taken by the named decider: the business case, path, offer, go / no-go and review decisions. Internally, in the reference files and the exchange format, a gate; never called a gate to the user.
+- **Gate**: the internal name of a step's decision ([gates.md](gates.md)). Not shown.
+- **Rollout check**: during Launch & learn, the reading of each phase of the rollout: expand, hold or roll back, under the rollback rule. Internally the first reading.
+- **Not applicable**: the offer step only, when nothing changes in what is sold, recorded with its reason, who says so and the date; never a silent skip.
 - **Growth mix**: the share of growth from new logos against expansion of the base; the most telling market maturity signal.
 - **ICP**: ideal customer profile, with refused segments.
 - **Active indecision**: the paralysis of a buyer who wants the change, out of fear of getting it wrong.

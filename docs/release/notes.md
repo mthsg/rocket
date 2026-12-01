@@ -1,17 +1,13 @@
-## 4.0.0-beta.96
+## 4.0.0-beta.97
 
-Feature Bible versions follow expand and scale too and go live on D0; payback read both ways at the case and the review; identifiers, code names and export outcomes tightened.
+Six steps, two ways in: Get expert help, or Run an initiative through Explore, Make the case, Choose the path, Design the offer, Prepare to launch and Launch & learn.
 
 **What's new**
-- The Feature Bible gets a new version when a decision changes what is sold or to whom, an expand or a scale included; a maintain adds a dated line to its decisions log; an approved version becomes live on D0. Statuses never go in section titles.
-- Payback: both readings (every customer kept, labelled favourable, and one year's return) at the business case and the review too, whenever there is no retention data.
-- A business case gate is "awaiting inputs" while a cost is missing, unless the cost comparison moves to the path decision and the gate says so.
-- A restricted purchase or partnership gets a project code name of its own by default, distinct from the party's.
-- A draft asked for inside a project comes back whole in the reply and is saved only when you ask; a claim with no source stays out of the copy, in the check list.
-- The business case summary names what it is weighed against: doing nothing and the best other use of the same means.
-- A sunset updates every section of the Feature Bible it touches, not only its title; the go asks for the date of the first reading.
-- Short identifiers are drawn locally, never typed; an export writes the project files last, so a stopped run leaves them as they were; the offer gate and a frozen tier are exported with their text.
-- Tested before release with four behaviour scenarios in real sessions (help without a project, help inside a project, a decision, export and import).
+- **Two ways in.** Get expert help on one question, an analysis or a deliverable, with no project and no tracking unless you ask; or Run an initiative, a project followed through six steps. Inside a project, a request for help stays help.
+- **Six steps.** Explore, Make the case, Choose the path, Design the offer, Prepare to launch, Launch & learn, each run by its command: `explore`, `case`, `path`, `offer`, `prepare`, `learn`. Each step ends on a decision taken by a named person. Launch & learn is `rocket learn`; `rocket launch` stays the discipline that plans a launch.
+- **Depth follows the size of the bet.** A small change gets four lines of business case (expected gain, known cost, alternative, stop condition), one line of path that still considers reusing what exists and building nothing, and a light launch preparation. No step is skipped; only the offer may be not applicable, when nothing changes in what is sold, recorded with its reason and who said so.
+- **Plainer words.** Replies and project files speak of steps, decisions and rollout checks. New decision files are named `decision-<name>.md`; files written before keep their names and are read as they are.
+- **Nothing breaks.** The earlier commands (`triage`, `problem`, `readiness`, `entry`, `review`) still work, and the skill says once per project which step they now belong to. A project already started resumes at the right step, including after an iterate or a pivot. The `.rocket` exchange format does not change.
 
 **Install on Claude.ai:** download `rocket.zip` below, then upload it as a skill (see the README).
 **Install in Claude Code:** `git -C ~/.claude/skills/rocket pull`, or clone the repository.

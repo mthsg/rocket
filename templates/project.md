@@ -14,15 +14,15 @@ Exchange: format 4 · project_id [none yet, or the ULID] · last export [none, o
 | Object (new product, feature, evolution, offer change, segment entry, repositioning, whole product) and one sentence | | |
 | Candidate path, when not simply to build (to buy, to partner), and the profiles read | | |
 | Confidentiality (open; inside the company only; or restricted: who may know, the code name and, here only, the real name) | | |
-| One decision or several? Sub-objects, one line each with its key (A, B, …; never reused), what and for whom, each decided on its own at the business case gate | One decision, or: | |
+| One decision or several? Sub-objects, one line each with its key (A, B, …; never reused), what and for whom, each decided on its own at the business case decision | One decision, or: | |
 | Context profile: ownership (own product, third-party product hosted or distributed, white label; mixed allowed, one line per part) | | |
 | Context profile: regulated activity (none, or which: money held or moved, credit, insurance, health, personal data, minors' data, licence) | | |
 | Context profile: revenue (subscription, usage, commission or revenue share, one-off, in-app purchases, advertising, included with no direct revenue) | | |
 | Context profile: customer (B2B, B2C, B2B2C, two-sided) | | |
 | Context profile: route (self-serve, assisted sales, partners or prescribers, app stores, marketplace) | | |
-| Stages covered, from one to another (0 intake to 7 review) | From: · To: | |
+| Steps covered, from one to another (1 Explore to 6 Launch & learn; the stages inside are recorded too, 0 intake to 7 review) | From: · To: | |
 | Decision expected at the end | | |
-| Tier: proposed at init when the project covers stage 5, else at the offer gate (1, 2, 3, with the reason); frozen at the offer gate | Proposed: · Frozen: | |
+| Tier: proposed at init when the project covers stage 5, else at the offer decision (1, 2, 3, with the reason); frozen at the offer decision | Proposed: · Frozen: | |
 | What exists already (documents, connected sources, earlier deliverables) | | |
 
 ## Timing
@@ -30,16 +30,16 @@ Exchange: format 4 · project_id [none yet, or the ULID] · last export [none, o
 | Milestone | Date or relative day | Status |
 |---|---|---|
 | Release day (D0) or beta opening (a purchase or a partnership: the announcement) | | |
-| Gate dates (business case, path, offer, go / no-go, review; "same date" allowed) | | |
+| Decision dates (business case, path, offer, go / no-go, review; "same date" allowed) | | |
 | Date the decision is needed | | |
 
-Days in the plan are counted from D0 (D-42, D0, D+30). With no release date, they are counted from the next gate date.
+Days in the plan are counted from D0 (D-42, D0, D+30). With no release date, they are counted from the next decision date.
 
 ## Decision roles
 
 | Decision | Who decides | Who recommends | Who must agree (blocking or consulted; their answers are recorded in the launch plan, section 5) | Status |
 |---|---|---|---|---|
-| Each gate of this project | | PMM | | |
+| Each decision of this project | | PMM | | |
 | The solution (ready to ship) | PM: | | | |
 | Going to market (ready for market) | PMM: | | | |
 | Price and entitlements | Revenue owner: | PMM feeds it | | |
@@ -54,27 +54,27 @@ One line per decision or deliverable that needs an owner. One named person; a te
 | Item | Owner | Role (decides, recommends, supplies) | Since |
 |---|---|---|---|
 
-## Gates
+## Decisions
 
-One word each: the detail lives in the gate file. Stage of the journey the project is at (0 intake, 1 problem and market, 2 business case, 3 path, 4 offer, 5 readiness, 6 market entry, 7 review): ____ (the stage being worked: the one whose checkpoint or gate comes next)
+One word each: the detail lives in the decision file. Step the project is at (1 Explore, 2 Make the case, 3 Choose the path, 4 Design the offer, 5 Prepare to launch, 6 Launch & learn) and its stage (0 intake, 1 problem and market, 2 business case, 3 path, 4 offer, 5 readiness, 6 market entry, 7 review): ____ (the step being worked: the one whose decision comes next)
 
-Stage 1 draft, the one-hour draft (`draft.md`): its current version and date, and who was asked "where is it wrong?" ("not covered" when the project starts after stage 1): ____
+Explore, the one-hour draft (`draft.md`): its current version and date, and who was asked "where is it wrong?" ("not covered" when the project starts after stage 1): ____
 
-Stage 1 checkpoint, the problem (established, established in part, not established), with the first use case, what is missing and its status ("not covered" when the project starts after stage 1): ____
+Explore, the problem (established, established in part, not established), with the first use case, what is missing and its status ("not covered" when the project starts after stage 1): ____
 
-| Gate (only those of the stages covered) | Status (not started, draft, in progress, awaiting inputs, ready for decision, decided, reopened) | Deliverable | Recommendation (one word; "open" for a review left open) | Decision, by whom, date (its identifier) |
+| Decision (only those of the steps covered) | Status (not started, draft, in progress, awaiting inputs, ready for decision, decided, reopened) | Deliverable | Recommendation (one word; "open" for a review left open) | Decision, by whom, date (its identifier) |
 |---|---|---|---|---|
-| 2. Business case | | gate-business-case.md | | |
-| 3. Path (in question: yes or no; when no, the path and why nothing lighter would do, decided with the offer) | | gate-offer-decision.md | | |
-| 4. Offer, tier frozen | | gate-offer-decision.md | | |
-| 5. Go / no-go | | gate-go-no-go.md | | |
-| 7. Review | | gate-growth-review.md | | |
+| 2. Make the case | | decision-business-case.md | | |
+| 3. Choose the path (in question: yes or no; when no, the path and why nothing lighter would do, decided with the offer) | | decision-offer.md | | |
+| 4. Design the offer, tier frozen (or not applicable: the reason, by whom, date) | | decision-offer.md | | |
+| 5. Prepare to launch: go / no-go | | decision-go-no-go.md | | |
+| 6. Launch & learn: the review | | decision-review.md | | |
 
-Decided before this project, when it starts after stage 2, one line per decision (gate, what, by whom, date; no file). One with no author or no date is a working hypothesis, not a decision: ____
+Decided before this project, when it starts after Make the case, one line per decision (which decision, what, by whom, date; no file). One with no author or no date is a working hypothesis, not a decision: ____
 
-Decision register: every decision a person took on this project, sorted by date; a line is never edited or removed (an outcome left unset is completed once the decider confirms it; an identifier changes only in a merge), a gate reopened and decided again adds a line. A review left open (measure, threshold, reread date) is not a decision and has no line here.
+Decision register: every decision a person took on this project, sorted by date; a line is never edited or removed (an outcome left unset is completed once the decider confirms it; an identifier changes only in a merge), a decision reopened and taken again adds a line. A review left open (measure, threshold, reread date) is not a decision and has no line here.
 
-| ID (decision:<4 characters>, never changed; an older DEC-… kept as written) | Also (another identifier of the same entry) | Gate or kind (triage, a gate, first reading, tier frozen, Feature Bible change) | Sub-object | Phase | Outcome (for an iterate or a pivot, the stage it reopens) | By | Date | Recorded (here, in Launchpad) |
+| ID (decision:<4 characters>, never changed; an older DEC-… kept as written) | Also (another identifier of the same entry) | Decision (Explore result, a step's decision, rollout check, tier frozen, Feature Bible change) | Sub-object | Rollout phase | Outcome (for an iterate or a pivot, the step it reopens) | By | Date | Recorded (here, in Launchpad) |
 |---|---|---|---|---|---|---|---|---|
 
 ## Working hypotheses
@@ -90,7 +90,7 @@ The project's single dated log, one line each, `checkpoint:<4 characters> · dat
 
 ## Questions for you
 
-Ranked by impact on the decision. Each question lives here only, with its identifier (`question:<4 characters>`, the same as in `plan.md`; an older Q-… kept as written); gate files and deliverables cite the ID instead of repeating the question.
+Ranked by impact on the decision. Each question lives here only, with its identifier (`question:<4 characters>`, the same as in `plan.md`; an older Q-… kept as written); decision files and deliverables cite the ID instead of repeating the question.
 
 | ID | Question | Why it matters | Default used meanwhile | Command or person that will close it | Answer, by whom, date (the line stays once answered) |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ Every inferred entry not yet confirmed, wherever it sits. Refreshed by each comm
 
 One line per deliverable the stages covered use; a file holding several templates gets one line per template, with its section anchor. A delta refresh names its base. Material found that the stages covered do not read goes on one line at the end, "Other material found", with its paths.
 
-| Template | Path (and anchor) | Base, for a delta refresh | Status (draft, in progress, awaiting inputs, ready for decision, decided, validated, to refresh, handled by <file, date>, archived, pending review by the decider; a gate file takes its gate's status) | Last updated | Evidence date it rests on |
+| Template | Path (and anchor) | Base, for a delta refresh | Status (draft, in progress, awaiting inputs, ready for decision, decided, validated, to refresh, handled by <file, date>, archived, pending review by the decider; a decision file takes its decision's status) | Last updated | Evidence date it rests on |
 |---|---|---|---|---|---|
 
 ## Company context

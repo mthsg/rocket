@@ -1,6 +1,6 @@
 # problem: stage 1, problem and market
 
-`rocket problem` runs the first stage of a project. It ends on a checkpoint, with no gate and no decider. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+`rocket explore` on a project past the intake (earlier `rocket problem`) runs the rest of Explore (step 1, stage 1). It ends on the reading of the problem (established, established in part, not established), recorded as progress within Explore, with no decision file and no decider; to the user, say "Explore" and "progress", never "checkpoint" or "stage 1". Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 

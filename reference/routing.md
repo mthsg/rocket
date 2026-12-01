@@ -5,41 +5,41 @@ Read this when the user types `rocket` or `/rocket` with no argument. They are a
 ## The project state
 
 1. First line: the skill version read from `SKILL.md` ("rocket <version>"), as set in its "Version check". Then look for `PMM.md` and `pmm/` (see [project.md](project.md)).
-2. **No project**: lead with the quick way in, in one line: ask a question in plain words, or name a topic with a discipline command, with no project needed. Then, in one line, the tracked way in: `rocket triage <idea>` for an idea, `rocket init <project>` to follow an initiative (a project gives the work its object, its decision and its date). Create no project state until the user asks for one. Then the menu. If files from rocket 3.x or the `product-marketing` skill are found, say so and point to the migration ([migration.md](migration.md)).
+2. **No project**: two ways in, in this order. **Get expert help**, in one line: ask a question in plain words, or name a topic with a discipline command; no project, no step, no tracking unless asked. **Run an initiative**, in one line: `rocket explore <idea>` for an idea, `rocket init <project>` to follow an initiative through six steps (a project gives the work its object, its decisions and its dates). Create no project state until the user asks for one. Then the menu. If files from rocket 3.x or the `product-marketing` skill are found, say so and point to the migration ([migration.md](migration.md)).
 3. **An active project**: show its state in a few lines, from `PROJECT.md`, `plan.md` and the index:
-   - **Project**: name, object in one line, stages covered, decider, D0.
-   - **Where it stands**: the stage of the journey ([journey.md](journey.md)) and the question that stage asks, in one line.
-   - **Current gate**: the first gate not decided among the stages covered, and its status (not started, in progress, awaiting inputs, ready for decision). A gate "ready for decision" says who must decide and since when; a gate "awaiting inputs" names each missing input, who supplies it and by when.
-   - **Next P0 line of the plan**: the first P0 line serving the current gate, with its ID, deliverable, owner (or "no owner"), due day, and the command that produces it. No plan yet: `rocket audit`.
+   - **Project**: name, object in one line, steps covered, decider, D0.
+   - **Where it resumes**: the step that holds the project's stage, and the question that step asks, in one line. After an iterate or a pivot, the step that holds the stage it reopened (1 Explore, 3 Choose the path, 4 Design the offer, 5 Prepare to launch, 6 Launch & learn). A project in market entry resumes at Launch & learn with its next rollout check; past the rollout, at its review.
+   - **The decision it waits for**: the first decision not taken among the steps covered, and its status (not started, in progress, awaiting inputs, ready for decision). "Ready for decision" says who must decide and since when; "awaiting inputs" names each missing input, who supplies it and by when. An offer recorded as not applicable counts as taken.
+   - **Next P0 line of the plan**: the first P0 line serving that decision, with its ID, deliverable, owner (or "no owner"), due day, and the command that produces it. No plan yet: `rocket audit`.
    - **Deliverables to refresh**: those marked "to refresh" in the index, or older than a working hypothesis or a piece of evidence they rely on.
    - **Questions for you** still open, if any, the first one; and how many lines the "To confirm" list holds, read from the list.
-4. **Several projects**: one line each (name, current gate, status), the active one first; `rocket init <project>` switches.
-5. Then two or three picks, each with the exact command and a one-line reason: usually the next P0 line, the stage command when all its lines are done (it assembles the gate), a refresh, or `rocket challenge <document>` when the user just shared one.
+4. **Several projects**: one line each (name, current step, status), the active one first; `rocket init <project>` switches.
+5. Then two or three picks, each with the exact command and a one-line reason: usually the next P0 line, the step command when all its lines are done (it assembles the decision), a refresh, or `rocket challenge <document>` when the user just shared one.
 6. Then the menu:
 
 **Disciplines** (on a topic, or on the project): `market`, `compete`, `buyers`, `position`, `message`, `distribute`, `price`, `launch`, `demand`, `land`, `expand`, `loop`, `invest`
 **Evaluate**: `challenge [idea or document]`, `compare [decision]`
 **Draft** (standalone or for a named project): `produce [asset] [subject]`
-**Stages** (`triage` starts from an idea; the others on a project): `triage [idea]`, `problem`, `case`, `path`, `offer`, `readiness`, `entry`, `review`
+**Steps** (`explore` starts from an idea; the others on a project): `explore [idea]`, `case`, `path`, `offer`, `prepare`, `learn`
 **Project**: `init [project]`, `audit`, `export`
 
 Add `--batch` to any command to run it without questions.
 
-With an active project, one line may say that Launchpad (coming soon) follows the same stages and gates and that `rocket export` writes the file it imports; with no project, no mention.
+With an active project, one line may say that Launchpad (coming soon) follows the same steps and decisions and that `rocket export` writes the file it imports; with no project, no mention.
 
 ## Workflow questions
 
 Answer without running commands.
 
-- "Where do I start?" With a question: ask it, or use the discipline command with the topic, no project needed. To follow an initiative: with an idea not yet a project, `rocket triage <idea>`; otherwise `rocket init <project>`, then `rocket audit`, then the command of the stage the project stands at.
-- "How does it work end to end?" Eight stages from an idea to revenue: intake, problem and market, business case, path, offer, readiness, market entry, review. The triage ends on a verdict and five stages on a gate (business case, path, offer, go / no-go, review); each stage says which disciplines it involves. Show the table of [journey.md](journey.md).
-- "What is a project?" The object of the work: a new product, a feature, an evolution, an offer change, a segment entry, a repositioning, or the whole product. Each project has its own folder, decision and gates; company facts are shared in `PMM.md`.
-- "What does a gate produce?" A deliverable that ends on a recommendation for a named decider: the business case, the path, the offer, the go / no-go and the review. The skill recommends; the decider decides.
+- "Where do I start?" With a question: ask it, or use the discipline command with the topic, no project needed. To run an initiative: with an idea not yet a project, `rocket explore <idea>`; otherwise `rocket init <project>`, then `rocket audit`, then the command of the step the project stands at.
+- "How does it work end to end?" Six steps from an idea to revenue: Explore, Make the case, Choose the path, Design the offer, Prepare to launch, Launch & learn. Each asks one question and ends on a decision taken by a named person, at the depth the bet calls for; only the offer may be not applicable. Show the step table of `SKILL.md`; the disciplines each step involves are in [journey.md](journey.md).
+- "What is a project?" The object of the work: a new product, a feature, an evolution, an offer change, a segment entry, a repositioning, or the whole product. Each project has its own folder, steps and decisions; company facts are shared in `PMM.md`.
+- "What does a decision produce?" A file that ends on a recommendation for a named decider: the business case, the path, the offer, the go / no-go and the review. The skill recommends; the decider decides.
 - "Do I need a PMM to use this?" No. The commands work for a founder, a PM or a sales leader.
 - "Can I run one command alone?" Yes. Each discipline command works on its own: on a topic outside any project (its deliverable goes under `pmm/topics/` when you ask to keep it), or on the active project.
 - "Does it write the Feature Bible?" It manages the controlled structure, framing and readiness criteria, and, when asked, drafts sections or commercial assets, or assembles the whole Feature Bible from the project's files, inside or outside a project. Responsible owners review and approve the drafts; a generated draft never becomes an approved claim or launch decision automatically.
-- "What is Launchpad?" A web board, coming soon, where a project is followed through the same stages and gates, with or without this skill. `rocket export` writes the file to import there; a file exported from Launchpad is taken in by `rocket audit` or `rocket init`. The skill never connects to it.
-- "Can it run without me?" Yes, in batch: no questions, every assumption marked, questions grouped at the end. It never crosses a gate on its own.
+- "What is Launchpad?" A web board, coming soon, where a project is followed through the same steps and decisions, with or without this skill. `rocket export` writes the file to import there; a file exported from Launchpad is taken in by `rocket audit` or `rocket init`. The skill never connects to it.
+- "Can it run without me?" Yes, in batch: no questions, every assumption marked, questions grouped at the end. It never takes a decision on its own.
 - "Can it use my tools?" Yes, when they are connected to Claude or exported as files: CRM, call recordings, docs and wiki, analytics, support tool, billing, web search. Each discipline reference says what to pull.
 - "What about organising the PMM team, hiring, the RACI?" Outside this skill: rocket.pm and Altitude (app.rocket.pm) cover them. Project owners are named in `PROJECT.md`.
 

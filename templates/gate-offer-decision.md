@@ -1,8 +1,8 @@
 # Offer decision: [object]
 <!-- rocket:template gate-offer-decision -->
-<!-- Path gate, stage 3 (`rocket path`), and offer gate, stage 4 (`rocket offer`), in one file. The path: nothing new, build, buy, partner or a mix, with what is committed to it (sections 1 and 2). The offer: which offer, for whom, at what price or in which plan, through which route; then the tier frozen and the launch brief started (sections 3 to 8). When the path is in question (buying or partnering is the candidate path), assemble sections 1 and 2 first and leave the others "not started". When it is not, section 2 holds one line and the path is decided with the offer. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/path.md` and `reference/offer.md`. Do not copy this comment into the deliverable. -->
+<!-- Choose the path (step 3, stage 3, `rocket path`) and Design the offer (step 4, stage 4, `rocket offer`): the path decision and the offer decision, in one file, written to the project as `decision-offer.md`. For a small change to an existing product the path may be one line, which still considers reusing what exists and building nothing. When nothing changes in what is sold, the offer is not applicable: section 3 holds the reason, who says so and the date, and sections 4 to 7 are left out. In the file, say decision, never gate. The path: nothing new, build, buy, partner or a mix, with what is committed to it (sections 1 and 2). The offer: which offer, for whom, at what price or in which plan, through which route; then the tier frozen and the launch brief started (sections 3 to 8). When the path is in question (buying or partnering is the candidate path), assemble sections 1 and 2 first and leave the others "not started". When it is not, section 2 holds one line and the path is decided with the offer. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/path.md` and `reference/offer.md`. Do not copy this comment into the deliverable. -->
 
-Project: · Decider: · Revenue owner (signs price and entitlements): · Decision asked for by: · Gate asked: [path, offer, both] · Path in question: [yes, no] · Status, path: [draft, awaiting inputs, ready for decision, decided, reopened] · Status, offer: [not started, draft, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, the business case decision, the path decision]
+Project: · Decider: · Revenue owner (signs price and entitlements): · Decision asked for by: · Decision asked: [path, offer, both] · Path in question: [yes, no] · Status, path: [draft, awaiting inputs, ready for decision, decided, reopened] · Status, offer: [not started, draft, awaiting inputs, ready for decision, decided, not applicable, reopened] · Conditional on: [none, the business case decision, the path decision]
 
 ## 1. For the decider
 
@@ -21,7 +21,7 @@ The recommendation, labelled opinion, in two sentences, with the evidence behind
 - What remains to do:
 - Decider and date asked:
 
-## 2. The path (stage 3)
+## 2. The path
 
 When the path is not in question: one line, the path and why nothing lighter would do.
 
@@ -46,7 +46,7 @@ Underwritten for the recommended path (`investment-line.md`): the return it must
 
 For a buy or a partner: the other candidates looked at, the terms the case depends on, and what must stay true afterwards:
 
-## 3. The offer recommended (stage 4)
+## 3. The offer recommended (or not applicable: the reason, by whom, date)
 
 | Element | Recommendation | Evidence and score (0 to 4) | Deliverable |
 |---|---|---|---|
@@ -89,7 +89,7 @@ How the recommendation answers the tension recorded in `PMM.md`, and what it cos
 
 ## Decision record
 
-| Gate | Decision | By | Date | Differs from the recommendation (no, or the risk it accepts) |
+| Decision (path or offer) | Outcome | By | Date | Differs from the recommendation (no, or the risk it accepts) |
 |---|---|---|---|---|
 | Path | | | | |
 | Offer | | | | |
@@ -98,7 +98,7 @@ Price and entitlements signed by: ____
 
 ## Revisions
 
-A gate reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a gate".
+A decision reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a decision".
 
 ## Changes
 

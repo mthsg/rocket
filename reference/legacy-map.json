@@ -1,7 +1,7 @@
 {
  "format": "rocket-legacy-map",
  "format_version": 2,
- "canon_version": "2.3.4",
+ "canon_version": "2.4.0",
  "note": "Every name of canon v1 (numbers, keys, titles, short names, key lines, commands, site slugs and anchors, book v1 chapters, starting tools, pillars, convictions) mapped to its canon v2 key. In canon v2 the site anchors are the keys (#invest); the old anchors #d01 to #d12 are taken over from 'disciplines_v1'. 'site_target' is null where the proposal does not say where the old page goes.",
  "migration_rule": "Any migration goes through the v1 number or the v1 key, never through the command or the short name. The v1 command 'land' and the v1 short name 'Land' meant the old 08, whose key was already 'launch'. The key 'land' is new in canon v2: no key changes meaning, and no line of the old 08 may arrive on 'land'. In a format 2 file or a schema 3 PROJECT.md, 'land' reads '08'.",
  "retired_keys": [

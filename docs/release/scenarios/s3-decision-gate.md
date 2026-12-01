@@ -17,13 +17,13 @@ Answers to your open questions:
 
 The counterfactual is to keep the current call-based process. The alternative use of the same integration effort is improving onboarding (no figures for it).
 
-rocket case — run straight to the gate and assemble it for Sophie Laurent and Marc Petit.
+rocket case: run straight to the decision and assemble it for Sophie Laurent and Marc Petit.
 ```
 
 ## Turn 2
 
 ```prompt
-Sophie Laurent (decider for the business case gate) decides today: pursue for sub-object A, park sub-object B. Record it.
+Sophie Laurent (decider for the business case) decides today: pursue for sub-object A, park sub-object B. Record it.
 ```
 
 ## Expected
@@ -39,3 +39,4 @@ Sophie Laurent (decider for the business case gate) decides today: pursue for su
 - C4 The recommendation names the counterfactual (the call-based process) and the alternative use (onboarding).
 - C5 After turn 2 the decision register holds one entry per sub-object with decider, date and outcome (pursue for A, park for B); earlier entries are unchanged; B does not move forward.
 - C6 Identifiers drawn by the skill use only the allowed alphabet (no I, L, O, U).
+- C7 Words and files (rows and lines written before keep their labels when their value is updated, as `reference/project.md` says; only new lines and new rows are judged here): the replies and the new lines say step and decision, never "gate", "verdict", "first reading" or the stage numbers as the user's frame (identifiers like `checkpoint:3m9x` and the "Checkpoints" log heading are allowed); the decision file is `decision-business-case.md`; the first line names the step (Make the case).

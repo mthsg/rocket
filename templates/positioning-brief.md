@@ -36,7 +36,7 @@ Starting tool of 04 Own Your Unfair Advantage (`rocket position`): the Positioni
 
 Decision: create / enter with a sharper angle. The angle in one sentence:
 
-## 4. Defence gate (Power Audit)
+## 4. Defence check (Power Audit)
 
 | Power | Test | Held / building / no | What copying would cost a competent rival |
 |---|---|---|---|

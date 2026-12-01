@@ -9,7 +9,7 @@ Tier: · D0: · PMM owner: · Feature Bible owner (assembles and versions): · V
 
 ## Control block
 
-Framing, filled by the skill from the gate files; nothing here is new content.
+Framing, filled by the skill from the decision files; nothing here is new content.
 
 | Item | Content | Source (file and section) |
 |---|---|---|
@@ -27,7 +27,7 @@ By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Featu
 | # | Section | What it must hold (one line) | Built from | Owner | Due (relative to D0) | Status (not started, drafting, validated; to refresh or gap when assembled) | Last updated | Link |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Identity sheet | Displayed name, descriptions in 25, 50 and 100 words, segment, channels, tier, version, date, PMM owner | Launch brief, positioning brief | | | | | |
-| 2 | Promise and positioning | For whom, against what, what only we bring, one promise; the launch narrative in order: change in the world, problem in the customer's words, old way, new way, product, proof, call to action by audience | Positioning brief, messaging house, offer gate | | | | | |
+| 2 | Promise and positioning | For whom, against what, what only we bring, one promise; the launch narrative in order: change in the world, problem in the customer's words, old way, new way, product, proof, call to action by audience | Positioning brief, messaging house, offer decision | | | | | |
 | 3 | Evidence | Product facts, customer proof, market markers, each graded | Business case, positioning brief, win/loss | | | | | |
 | 4 | Language | Authorised phrasings, forbidden words, claims approved and claims prohibited, sensitive terms, who owns each translation or local version | Messaging house, lexicon | | | | | |
 | 5 | Offer policy | Packages, what is included and excluded, eligibility and entitlements; the price book (link), currency, tax, billed unit, term; discount rules and who approves them; trials and promotions; migration and grandfathering; refund and renewal rules; the billing system that is the source, the effective date, the date the price is next reviewed | Offer decision, pricing design, offer decision note | Revenue owner: | | | | |
@@ -46,10 +46,10 @@ By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Featu
 | 18 | Escalation path and contacts | Who answers what | Owners list in PROJECT.md | | | | | |
 | 19 | Adoption threshold, KPI, measurement | Indicator, unit, denominator, window, baseline, source | Landing definition, evidence loop | | | | | |
 | 20 | Measurement operations | The events and their names, the CRM fields, the billing references of the offer, how a sale or an adoption is attributed, the dashboards (links), who reconciles the forecast with actuals | Evidence loop, the Data owner | | | | | |
-| 21 | Blind spots and hypotheses to validate | What the launch still does not know | Gate deliverables | | | | | |
+| 21 | Blind spots and hypotheses to validate | What the launch still does not know | Decision files | | | | | |
 | 22 | Sources and systems of record | Every source used; where each changing figure lives (finance model, analytics, CRM, billing, roadmap, knowledge base, support tool) | All deliverables | | | | | |
 
-The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the gate files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, owned by their owners, who write it or ask the skill for a draft to review; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: the one-page release record (the control block and section 1, with the release note and the in-app note linked). Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
+The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the decision files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, owned by their owners, who write it or ask the skill for a draft to review; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: the one-page release record (the control block and section 1, with the release note and the in-app note linked). Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
 
 ## Reading by team
 
@@ -79,7 +79,7 @@ Every change after the first approved version: an assumption, the offer, the cop
 
 ## Monthly review after D0
 
-Held by the Feature Bible owner until the project closes. It reads the measures against the assumptions of the gates, the objections heard, the product feedback that repeats and the questions the Feature Bible did not answer; what it decides is recorded in the growth review (`gate-growth-review.md`), and any change to the message or the offer becomes a new version above.
+Held by the Feature Bible owner until the project closes. It reads the measures against the assumptions of the decisions, the objections heard, the product feedback that repeats and the questions the Feature Bible did not answer; what it decides is recorded in the growth review (`decision-review.md`), and any change to the message or the offer becomes a new version above.
 
 | Date | What was read | What changes in the Feature Bible (version) | Sent to the review |
 |---|---|---|---|

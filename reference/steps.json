@@ -1,0 +1,66 @@
+{
+ "format": "rocket-steps",
+ "format_version": 1,
+ "canon_version": "2.4.0",
+ "note": "Decided 2026-12-01 (Mathieu): six visible steps over the eight internal stages, which do not change. Stage numbers 0 to 7, gate keys and the exchange format 4 stay as they are; this file only says how they are shown. The word 'gate' leaves the interface; the five gates stay in the mechanics. Phases leave the interface (phases.json stays for the book). Assist and Decision keep their names.",
+ "principle": {
+  "en": "Six steps to guide the work. The right decisions at the right moment. No ceremony when you just need help.",
+  "fr": "Six étapes pour guider le travail. Les bonnes décisions au bon moment. Aucune cérémonie quand on a juste besoin d'aide."
+ },
+ "entries": [
+  {"key": "help", "name": {"en": "Get expert help", "fr": "Obtenir de l'aide"}, "says": {"en": "A question, an analysis or a deliverable. No project, no step, no tracking unless asked.", "fr": "Une question, une analyse ou un livrable. Pas de projet, pas d'étape, pas de suivi sauf demande."}},
+  {"key": "initiative", "name": {"en": "Run an initiative", "fr": "Mener une initiative"}, "says": {"en": "A project followed through six steps: context kept, decisions recorded, deliverables reused, the Feature Bible built as it goes.", "fr": "Un projet suivi sur six étapes : contexte conservé, décisions tracées, livrables réutilisés, Feature Bible préparée au fil de l'eau."}}
+ ],
+ "help_inside_a_project": {
+  "en": "Inside a project, a request for help stays help: it never sends the user through the step's decision, never moves the project, and is saved to the project only on request.",
+  "fr": "Dans un projet, une demande d'aide reste une aide : elle ne passe jamais par la décision de l'étape, ne fait pas avancer le projet et n'est enregistrée dans le projet que sur demande."
+ },
+ "steps": [
+  {"number": 1, "key": "explore", "stages": [0, 1],
+   "name": {"en": "Explore", "fr": "Explorer"},
+   "question": {"en": "Is there a worthwhile opportunity?", "fr": "Y a-t-il une opportunité qui mérite d'être étudiée ?"},
+   "result": {"en": "Go on, reshape, merge with another idea, park or drop. A first qualification takes minutes; the deeper reading of the problem and the market follows only if the idea deserves it.", "fr": "Poursuivre, reformuler, regrouper avec une autre idée, mettre de côté ou abandonner. Une première qualification prend quelques minutes ; la lecture approfondie du problème et du marché ne suit que si l'idée le mérite."},
+   "approval": "light", "may_be_not_applicable": false},
+  {"number": 2, "key": "case", "stages": [2], "gate": "business_case",
+   "name": {"en": "Make the case", "fr": "Faire le business case"},
+   "question": {"en": "Is it worth the investment?", "fr": "Est-ce un investissement qui vaut la peine ?"},
+   "result": {"en": "Invest, reshape, defer or stop. The depth varies with the size of the bet: four lines for a small change (expected gain, known cost, alternative, stop condition), several scenarios for a strategic one. Being in the budget is not a reason to skip it.", "fr": "Investir, revoir, différer ou arrêter. La profondeur varie avec la taille du pari : quatre lignes pour une petite évolution (gain attendu, coût connu, alternative, condition d'arrêt), plusieurs scénarios pour un investissement stratégique. Être dans le budget ne dispense pas de l'étape."},
+   "approval": "required", "may_be_not_applicable": false},
+  {"number": 3, "key": "path", "stages": [3], "gate": "path",
+   "name": {"en": "Choose the path", "fr": "Choisir la voie"},
+   "question": {"en": "What's the best way to deliver it?", "fr": "Quelle est la meilleure façon de le livrer ?"},
+   "result": {"en": "Nothing new, build, buy, partner or a mix. For a small change to an existing product, one line is enough, but reusing what exists and building nothing are always considered.", "fr": "Rien de neuf, construire, acheter, s'associer ou un mélange. Pour une petite évolution d'un produit existant, une ligne suffit, mais réutiliser l'existant et ne rien construire sont toujours envisagés."},
+   "approval": "required", "may_be_not_applicable": false},
+  {"number": 4, "key": "offer", "stages": [4], "gate": "offer",
+   "name": {"en": "Design the offer", "fr": "Concevoir l'offre"},
+   "question": {"en": "How will we create and capture value?", "fr": "Comment créer et capter la valeur ?"},
+   "result": {"en": "The offer decided: positioning, price or plan, distribution. Not applicable when nothing changes in what is sold, with the reason and who says so.", "fr": "L'offre décidée : positionnement, prix ou plan, distribution. Sans objet quand rien ne change dans ce qui est vendu, avec la raison et la personne qui le dit."},
+   "approval": "required", "may_be_not_applicable": true},
+  {"number": 5, "key": "prepare", "stages": [5], "gate": "go_no_go",
+   "name": {"en": "Prepare to launch", "fr": "Préparer le lancement"},
+   "question": {"en": "Are we ready to go to market?", "fr": "Sommes-nous prêts à aller sur le marché ?"},
+   "result": {"en": "Go or no-go. Light for a small change (release note, support told), complete for a new offer (billing, sales, support).", "fr": "Go ou no-go. Léger pour une petite évolution (note de version, support prévenu), complet pour une nouvelle offre (facturation, ventes, support)."},
+   "approval": "required", "may_be_not_applicable": false},
+  {"number": 6, "key": "launch_learn", "stages": [6, 7], "gate": "review",
+   "name": {"en": "Launch & learn", "fr": "Lancer et apprendre"},
+   "question": {"en": "Did it work, and what should we do next?", "fr": "Est-ce que ça a marché, et que fait-on ensuite ?"},
+   "result": {"en": "During the rollout: expand, hold or roll back, under the rollback rule. Then the review: scale, iterate, pivot, maintain or sunset.", "fr": "Pendant le déploiement : étendre, tenir ou revenir en arrière, selon la règle de retour arrière. Puis la revue : scale, iterate, pivot, maintain ou sunset."},
+   "approval": "rollout rule, then required", "may_be_not_applicable": false}
+ ],
+ "not_applicable": {
+  "en": "Only the offer step may be not applicable. It is recorded, never skipped silently: in format 4, a decision kind gate, gate offer, outcome null, outcome_text starting 'Not applicable: ' followed by the reason, by and date filled.",
+  "fr": "Seule l'étape offre peut être sans objet. C'est enregistré, jamais sauté en silence : en format 4, une décision kind gate, gate offer, outcome null, outcome_text commençant par « Not applicable: » suivi de la raison, by et date remplis."
+ },
+ "interface_terms": [
+  {"internal": "stage", "shown": {"en": "step", "fr": "étape"}, "note": "Internal stages 0 to 7 are shown through the step that holds them."},
+  {"internal": "gate", "shown": {"en": "decision", "fr": "décision"}, "note": "The word gate is not shown. Files written in a project follow: decision-<gate>.md; gate-<...>.md files already written are still read."},
+  {"internal": "verdict (stage 0)", "shown": {"en": "the Explore result", "fr": "le résultat d'Explorer"}},
+  {"internal": "checkpoint (stage 1)", "shown": {"en": "progress within Explore", "fr": "avancement dans Explorer"}, "note": "Not a concept to learn."},
+  {"internal": "first reading (stage 6)", "shown": {"en": "rollout check", "fr": "point de déploiement"}},
+  {"internal": "phase", "shown": null, "note": "Not shown in the skill, the site or Launchpad. phases.json stays for the book."}
+ ],
+ "resume": {
+  "en": "A project resumes at the step holding its internal stage. An iterate or a pivot reopens the step holding the stage it names (reopens 1 is Explore, 3 Choose the path, 4 Design the offer, 5 Prepare to launch, 6 Launch & learn).",
+  "fr": "Un projet reprend à l'étape qui contient son étape interne. Un iterate ou un pivot rouvre l'étape qui contient l'étape interne qu'il nomme (reopens 1 : Explorer, 3 : Choisir la voie, 4 : Concevoir l'offre, 5 : Préparer le lancement, 6 : Lancer et apprendre)."
+ }
+}

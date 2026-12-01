@@ -1,6 +1,6 @@
 # readiness: stage 5, readiness and the go / no-go gate
 
-`rocket readiness` runs stage 5 and assembles [gate-go-no-go.md](../templates/gate-go-no-go.md). The decision: go or no-go to market, with a review date if no-go. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+`rocket prepare` (earlier `rocket readiness`) runs Prepare to launch (step 5, stage 5) and assembles `decision-go-no-go.md`, from [gate-go-no-go.md](../templates/gate-go-no-go.md) (a project that holds `gate-go-no-go.md` keeps it). Light for a small change (a release note, support told, who owns the rollback), complete for a new offer (billing, sales, support). The decision: go or no-go to market, with a review date if no-go. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 

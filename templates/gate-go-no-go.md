@@ -1,6 +1,6 @@
 # Go / no-go to market: [object]
 <!-- rocket:template gate-go-no-go -->
-<!-- Go / no-go gate, stage 5 (`rocket readiness`). The skill frames the launch and structures the Feature Bible; the teams own and approve the Feature Bible's content (the skill drafts a section on request). Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
+<!-- Prepare to launch: the go / no-go decision (step 5, stage 5, `rocket prepare`), written to the project as `decision-go-no-go.md`. Light for a small change (release note, support told), complete for a new offer (billing, sales, support). In the file, say decision and rollout check, never gate or first reading. The skill frames the launch and structures the Feature Bible; the teams own and approve the Feature Bible's content (the skill drafts a section on request). Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
 
 Project: · PMM owner (pronounces the go; for the announcement of a purchase, whoever leads it): · Decider: · D0: · Tier (frozen on ____): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the offer decision]
 
@@ -49,7 +49,7 @@ The path profile can replace or add criteria (`reference/objects.md`): the annou
 
 Sections validated, late, with no owner (from `launch-bible.md`):
 
-## 5. After the go: the first reading
+## 5. After the go: rollout checks
 
 Planned on ____ (the date of section 9 of the launch plan, set by the PMM owner; one line per phase when there are several), read by the PMM owner: access to the offer, billing on real orders, incidents, first use, first objections, questions the Feature Bible did not answer. Outcome: expand to the next phase, hold, or roll back under the runbook's rule. Recorded as a checkpoint in `PROJECT.md`.
 
@@ -61,7 +61,7 @@ Decision: GO / NO-GO · Pronounced by (PMM owner; the decider when they say it t
 
 ## Revisions
 
-On the day of the decision, each criterion reread as it then stands, in one dated line (the table above stays as written). A gate reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a gate".
+On the day of the decision, each criterion reread as it then stands, in one dated line (the table above stays as written). A decision reopened by later work on the same decision (a compare, a challenge, new evidence) gets a dated revision here: what was found, which condition or recommendation it moves, the revised recommendation (opinion, labelled). Batch: a dated line "pending review by the decider" with the gap, and nothing else changes. Rules: `reference/gates.md`, "Reopening a decision".
 
 ## Changes
 

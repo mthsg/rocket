@@ -37,5 +37,5 @@ Last updated: [date] by [who] · Exchange identity: [s-<8 characters> (name), dr
 [Partner commitments, regulatory dates, prices already announced, dates that cannot move.]
 
 ## Projects
-| Project | Path | Object | Current gate and status | Last updated | Active |
+| Project | Path | Object | Current step and status | Last updated | Active |
 |---|---|---|---|---|---|

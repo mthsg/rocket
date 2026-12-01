@@ -9,7 +9,7 @@
 
 ## Log
 
-| ID (idea:<4 characters>, never changed; an older IDEA-… kept as written) | Date | Idea (as a problem) | Brought by | Verdict (study, merge, park, drop) and deciding line | Decision, by whom, date | Project or card |
+| ID (idea:<4 characters>, never changed; an older IDEA-… kept as written) | Date | Idea (as a problem) | Brought by | Explore result (study, merge, park, drop) and deciding line | Decision, by whom, date | Project or card |
 |---|---|---|---|---|---|---|
 
 ## Cards
@@ -42,6 +42,6 @@
 
 Open questions (who can answer each): 
 
-Verdict (opinion): ____ · Deciding line: ____ · Next step: ____
+Explore result (opinion): ____ · Deciding line: ____ · Next step: ____
 
 For a study: what it must learn first, and the cheapest evidence: ____ · Envelope and decision date, given by (who, when): ____
