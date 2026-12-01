@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-beta.95
+## 4.0.0-beta.96
 
 The first public version of rocket 4.0. What changed from 3.x:
 
@@ -16,12 +16,11 @@ The first public version of rocket 4.0. What changed from 3.x:
 - **The Feature Bible** (formerly launch bible): the single handover artefact of a launch. Projects that hold a launch bible are read as they are; identifiers in files and the exchange format do not change.
 - **Two ways in.** Typing `rocket` with no project offers a question or a discipline first, then the way to follow an initiative; nothing is created until asked. The level (Assist or Decision) is separate from the way in.
 - **The Feature Bible can be assembled** from the project's files on request: each section with its source, owner and status, gaps named, nothing approved without a name and a date. A Tier 3 keeps a one-page release record.
-- **Tested in real Claude Code sessions** on three fictional cases, end to end: the Feature Bible gets a new version the day a decision changes what is sold, keeps its previous version, and is approved or live only when every section is validated; payback shown in both readings when retention is unknown; no sample size or rate proposed without a source; a restricted export keeps its confidentiality line true.
+- **Tested in real Claude Code sessions** on three fictional cases, end to end: the Feature Bible gets a new version the day a decision changes what is sold, keeps its previous version, and is approved or live only when every section is validated; payback shown in both readings when retention is unknown; no sample size or rate proposed without a source; a restricted export keeps its confidentiality line true. Expanding or scaling a launch also makes a new version, a maintain adds a dated line, and a version goes live on D0; payback in both readings at the case and the review too. A draft inside a project is returned whole and saved only on request, with no unsourced claim in the copy.
 - **The method lives in a canon** shared with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
 
 ## Next
 
-- [ ] How identifiers read on screen and in files.
 - [ ] Context profiles in every "Cover everything" list, and passes by profile in `price` and `distribute`.
 - [ ] Units on every threshold, checked before a deliverable is closed; one French and English lexicon of template headings.
 - [ ] Tests on a mobile B2C case and a platform case, and a real project with Launchpad.

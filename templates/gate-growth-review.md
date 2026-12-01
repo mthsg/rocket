@@ -47,7 +47,7 @@ Is each threshold measurable with this n? ____
 
 ## 5. The business and the case reread
 
-Top line or bottom line, rough return and payback, cost of the route, as far as the figures given allow: ____
+Top line or bottom line, rough return and payback (with no retention figure from the team: both readings, every customer kept, labelled favourable, and one year's return), cost of the route, as far as the figures given allow: ____
 
 The assumptions that drove the business case and the return the investment line was underwritten for, against what happened. A revised value keeps the original visible.
 

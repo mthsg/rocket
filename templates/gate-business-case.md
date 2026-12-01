@@ -8,6 +8,8 @@ Project: · Decider: · Decision asked for by: · Status: [draft, in progress, a
 
 The object in one sentence, and the decision asked.
 
+Weighed against: doing nothing (what happens without the object) and the best other use of the same means, as the team names them, in one line each.
+
 | Sub-object (one row when there is one decision) | Recommendation (pursue, reshape, park, stop), opinion | The reason, in one line | What would change it |
 |---|---|---|---|
 | A | | | |
