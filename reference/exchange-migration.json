@@ -1,7 +1,7 @@
 {
  "format": "rocket-exchange-migration",
  "format_version": 3,
- "canon_version": "2.3.3",
+ "canon_version": "2.3.4",
  "note": "Single source for reading an older rocket-project.json as format 3. The chain runs step by step: a format 1 file goes through v1_to_v2, then v2_to_v3. Each step is written once, here; the skill and Launchpad apply it, they never rewrite it. A tool that meets a format_version it does not know refuses the file with a message.",
  "chain": [
   1,

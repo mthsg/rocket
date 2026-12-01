@@ -16,7 +16,7 @@ On a project, ask the question of the stage the project stands at ([journey.md](
 
 ## The starting tool: the Launch Plan
 
-Four passes: tier, arm the inside, assign roles, engineer the landing. The skill produces the framing documents (launch brief, tier, readiness, go / no-go criteria, work-back) and the structure of the bible (sections, owners, due days relative to D0). It does not write the bible's content: FAQ, pitches, objection answers, demo scripts, sequences and pages are written by their owners from the framing, and `challenge` can review their drafts.
+Four passes: tier, arm the inside, assign roles, engineer the landing. In formal launch and readiness workflows, the skill produces framing documents (launch brief, tier, readiness, go / no-go criteria, work-back) and the controlled Feature Bible structure (sections, owners, due days relative to D0). The owners are accountable for content and approval. When explicitly asked, the skill may also write complete **draft** FAQs, pitches, objection answers, demos, sequences and page copy grounded in approved facts. These drafts never become approved or live merely because they were generated; `challenge` can review them.
 
 ### 1. Tier, effort proportional to impact
 
@@ -53,7 +53,7 @@ A beta not designed as an experiment produces goodwill and no evidence. Write it
 - **Who is not in it**: where the numbers allow, a comparable group that does not get the object, so the review can read a difference and not only a level.
 - **Exit criteria written before the first participant joins**, thresholds set by the team or from past betas. A criterion written after the results describes them.
 
-What the beta produces feeds the bible and the offer: message adjustments, the price note, the FAQ, graded proof and references, product fixes.
+What the beta produces feeds the Feature Bible and the offer: message adjustments, the price note, the FAQ, graded proof and references, product fixes.
 
 ## The seven launch decisions (a Monday-morning tool)
 
@@ -65,13 +65,13 @@ Set the review dates in the launch brief, with their owner and the threshold eac
 
 ## Enablement: what to frame
 
-The skill frames enablement; the enablement owner and the teams produce it. For each audience (sellers, support, CS, partners, in-product), the framing says what they must be able to do on D0, which format carries it, who produces it, from which bible section, by which day. Enablement must make a seller effective from the first customer conversation, not just informed, and reinforce over time (without reminders, most is forgotten within weeks). Formats to choose from, for their owners to write: the internal launch note (what it is, why it matters, how it works, who has access, where, where to ask questions; who we target and what they gain, not the feature list); the enablement one-pager, not a launch story (where to find the feature, price, what it changes, short pitch, table audience x what they gain x sentence to say, demo in a few clicks, what not to promise, availability); tiered enablement (what everyone must know, then how it works and is configured). Measure enablement in two steps: leading indicators (seller confidence before and after), then win rate and influenced pipeline. Pilot a sales asset with two or three sellers before rolling it out.
+The skill frames enablement; the enablement owner and teams review and approve its assets, and may ask the skill to draft complete versions. For each audience (sellers, support, CS, partners, in-product), the framing says what they must be able to do on D0, which format carries it, who produces it, from which Feature Bible section, by which day. Enablement must make a seller effective from the first customer conversation, not just informed, and reinforce over time (without reminders, most is forgotten within weeks). Formats to choose from, for their owners to write: the internal launch note (what it is, why it matters, how it works, who has access, where, where to ask questions; who we target and what they gain, not the feature list); the enablement one-pager, not a launch story (where to find the feature, price, what it changes, short pitch, table audience x what they gain x sentence to say, demo in a few clicks, what not to promise, availability); tiered enablement (what everyone must know, then how it works and is configured). Measure enablement in two steps: leading indicators (seller confidence before and after), then win rate and influenced pipeline. Pilot a sales asset with two or three sellers before rolling it out.
 
 Other practices: decouple production release, customer launch and market launch (soft then hard launch); sequence the audience (first the customers who missed the feature, then those who left for that reason, then prescribers); launch a path to value, not a feature list; never launch a demo. For the installed base, a customer discovering a capability is a new user of that capability.
 
 ## Full mechanics
 
-For a Tier 1, load [launch-bible.md](launch-bible.md). A Tier 2 needs only the templates, even when the launch is a catch-up (the catch-up form of the audit is in [audit.md](audit.md)): the bible template says which sections a light bible keeps, and the launch plan carries the work-back and the go / no-go criteria. On a project, the go / no-go itself is the gate of stage 5 ([readiness.md](readiness.md)).
+For a Tier 1, load [launch-bible.md](launch-bible.md). A Tier 2 needs only the templates, even when the launch is a catch-up (the catch-up form of the audit is in [audit.md](audit.md)): the Feature Bible template says which sections a light Feature Bible keeps, and the launch plan carries the work-back and the go / no-go criteria. On a project, the go / no-go itself is the gate of stage 5 ([readiness.md](readiness.md)).
 
 ## Cover everything
 
@@ -96,7 +96,7 @@ Readiness spans every function, not only Marketing and Sales. Walk this list at 
 | Localisation | Languages, countries, local legal mentions | Each market checked |
 | The landing | Falsifiable definition, threshold, owner, review dates at 30, 60, 90 days | Written in the launch brief |
 
-After day 0, watch: adoption against the threshold, activation and repeat use, tickets on the feature, sellers' use of the assets and their confidence, win rate and cycle where the feature is pitched, churn or contraction among those who tried it, questions the bible did not answer.
+After day 0, watch: adoption against the threshold, activation and repeat use, tickets on the feature, sellers' use of the assets and their confidence, win rate and cycle where the feature is pitched, churn or contraction among those who tried it, questions the Feature Bible did not answer.
 
 ## Data to pull (connectors and files)
 
@@ -105,7 +105,7 @@ If the matching connector or file is available, pull it before asking:
 - **Billing**: the plan present, a test invoice, first real invoices with the new line.
 - **Analytics**: events firing, the adoption dashboard, baseline before release.
 - **Support tool**: tags created, ticket volume and topics after day 0.
-- **Docs and wiki**: specs, release notes, positioning and messaging, any existing bible to refresh rather than rewrite.
+- **Docs and wiki**: specs, release notes, positioning and messaging, any existing Feature Bible to refresh rather than rewrite.
 - **Call recordings**: how sellers pitch it after day 0, the first objections.
 - **Web search**: rivals' launches in the same window, coverage after the announcement.
 
@@ -113,7 +113,7 @@ If the matching connector or file is available, pull it before asking:
 
 ## Deliverable
 
-Fill [templates/launch-plan.md](../templates/launch-plan.md): launch brief and seven decisions, tier, phasing and beta plan, landing definition, inside-first readiness, assets by tier with their owners, work-back, go / no-go criteria and day-0 runbook, review dates. For a Tier 1 or 2, add the bible structure, [templates/launch-bible.md](../templates/launch-bible.md): sections, owners, due days, status. Asset lines go into `plan.md` with their owner.
+Fill [templates/launch-plan.md](../templates/launch-plan.md): launch brief and seven decisions, tier, phasing and beta plan, landing definition, inside-first readiness, assets by tier with their owners, work-back, go / no-go criteria and day-0 runbook, review dates. For a Tier 1 or 2, add the Feature Bible structure, [templates/launch-bible.md](../templates/launch-bible.md): sections, owners, due days, status. Asset lines go into `plan.md` with their owner.
 
 ## Checks
 

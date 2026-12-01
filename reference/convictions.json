@@ -1,7 +1,7 @@
 {
  "format": "rocket-convictions",
  "format_version": 2,
- "canon_version": "2.3.3",
+ "canon_version": "2.3.4",
  "status": "Point of view of rocket.pm (site, skill). The convictions do not structure the book. Order and wording follow the site in production.",
  "thesis": "Building products is an investment activity.",
  "question": "What would have to be true for this to be worth building?",

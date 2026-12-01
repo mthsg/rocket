@@ -8,7 +8,7 @@ Deals are lost to "price" or "timing" with no buyer interview behind the label, 
 
 ## Context needed
 
-From PMM.md: real alternative and rivals, segments, recent losses and evidence. If missing (in Assist, assume and name; in Decision, ask): what do buyers do instead of buying you, which rivals actually appear in deals, and what do the last ten losses say (CRM reason, notes, interviews).
+From PMM.md: real alternative and rivals, segments, recent losses and evidence. If missing (in Assist, assume and name; in Decision, ask after the provisional assessment): what do buyers do instead of buying you, which rivals actually appear in deals, and what do the last ten losses say (CRM reason, notes, interviews).
 
 ## Reflex question
 
@@ -118,7 +118,7 @@ A loss pattern is settled by two sources of different kinds: the CRM label never
 [templates/battlecard.md](../templates/battlecard.md) has two parts, filled at different moments.
 
 - **Part 1, the field read** (stage 1): the ranked field, a teardown per main rival with its four closing answers, the gap they cannot close, and the doing-nothing diagnosis (preference or fear, and what the current way costs the buyer, sourced). This is what `compete` produces for the business case gate: it tells the decider who the opportunity is fought against, not how to sell against them.
-- **Part 2, the battlecards** (sales enablement): one card per alternative that matters most by deal frequency and cost, plus a card for doing nothing, with discovery questions, objection answers, proof to use and what never to say. On a project, the skill writes only their frame, at readiness, when `launch` asks for it: for each card the alternative, where it breaks (from Part 1), the proof on hand with its status, the discovery questions and the objections to answer, what never to say, the owner and the due day; the answers, the pitch and the champion's sentence are written by the Sales enablement owner, and `challenge` reviews them. Outside a project, on a topic or with `produce`, the whole card is drafted. Before readiness, leave Part 2 empty and say so in one line: writing sales plays before the offer is shaped arms the field with a story the offer may change.
+- **Part 2, the battlecards** (sales enablement): one card per alternative that matters most by deal frequency and cost, plus a card for doing nothing, with discovery questions, objection answers, proof to use and what never to say. For a formal project readiness plan, record the battlecards required, their alternatives, evidence and owners. On request, `produce` drafts the complete battlecard even for a project, marking unverified comparisons or claims and leaving approval to Sales enablement and the relevant owner. In standalone work, draft the whole card without forcing a project. Neither draft nor readiness planning authorises field publication. In the field read made for the business case, leave Part 2 empty unless a card is asked for: sales plays written before the offer is shaped may change with it, so a card drafted early says so.
 
 For a recurring programme, [templates/win-loss.md](../templates/win-loss.md).
 

@@ -32,8 +32,8 @@ Target ____ ; value sentence ____ ; channel ____ ; price ____ ; single KPI ____ 
 
 | Tier | Criteria (at least two) | Preparation | What it earns |
 |---|---|---|---|
-| 1 | New value or module; offer, price or entitlement impact; network or partner distribution; argument against free | ____ (set with the team) | Full orchestration, leadership support, press, full bible |
-| 2 | Visible improvement; one targeted segment or channel; no price impact | ____ | Enablement and targeted campaign, light bible |
+| 1 | New value or module; offer, price or entitlement impact; network or partner distribution; argument against free | ____ (set with the team) | Full orchestration, leadership support, press, full Feature Bible |
+| 2 | Visible improvement; one targeted segment or channel; no price impact | ____ | Enablement and targeted campaign, light Feature Bible |
 | 3 | One-off addition or fix; no new message | ____ | Changelog and in-app note |
 
 Default: Tier 2. No P&L case, no Tier 1. Tier proposed at init: ___ · Tier frozen (offer gate or this brief): ___ on ___
@@ -86,7 +86,7 @@ Green: ready, with its evidence. Amber: not ready, with a named owner and a fix 
 | Legal | Materials, terms, personal data, security, accessibility, mentions validated? | | | | |
 | Administrative | Can the customer order, pay, be billed and cancel on their own? | | | | |
 | Data | Events instrumented and verified firing, dashboard ready? | | | | |
-| Product Marketing | Bible delivered, announcement ready, sequenced after internal enablement, date clear of other company announcements? | | | | |
+| Product Marketing | Feature Bible delivered, announcement ready, sequenced after internal enablement, date clear of other company announcements? | | | | |
 
 Blurry seams between these functions ("was that Marketing or Product?"):
 
@@ -94,14 +94,14 @@ If the date cannot move (trade show, regulator, commitment): ship on the date an
 
 ## 6. Assets by tier: owner and due day
 
-The skill frames these assets; their owners write them from this plan and the bible structure. Each one is also a line of `plan.md`.
+The skill frames these assets; their owners write them from this plan and the Feature Bible structure. Each one is also a line of `plan.md`.
 
 | Asset | Needed for this tier | Owner | Due (relative to D0) | Built from |
 |---|---|---|---|---|
 
 Usual assets, by audience (keep those the tier needs):
 
-- **Internal**: launch bible (full or light); internal launch note (what it is, whom we target and what we gain, how it works, who has access, where, where to ask questions, what not to say); internal FAQ; all-hands moment.
+- **Internal**: Feature Bible (full or light); internal launch note (what it is, whom we target and what we gain, how it works, who has access, where, where to ask questions, what not to say); internal FAQ; all-hands moment.
 - **Sales**: enablement one-pager (where to find it, price, what it changes, short pitch, audience x what they gain x sentence to say, demo in a few clicks, what not to promise, availability); 30-second and 2-minute pitches; demo script; objection bank; qualification questions; value calculator; pricing guide.
 - **Support and CS**: help articles, macros, known issues, escalation path; adoption play and expansion talk track.
 - **Existing customers**: announcement email, in-app content (announcement, tour, tooltips, empty states, activation checklist), release notes, onboarding and activation sequences.
@@ -124,7 +124,7 @@ Usual assets, by audience (keep those the tier needs):
 
 ## 8. Go / no-go criteria, written before, and day 0
 
-The criteria the go / no-go will be read against: billing tested, field ready, legal and data validated, threshold instrumented, bible sections due before D0 validated. On a project, the decision itself is recorded in `gate-go-no-go.md`. The PM signs the solution (ready to ship); the PMM signs going to market (ready for market); Marketing sets the announcement date inside the window.
+The criteria the go / no-go will be read against: billing tested, field ready, legal and data validated, threshold instrumented, Feature Bible sections due before D0 validated. On a project, the decision itself is recorded in `gate-go-no-go.md`. The PM signs the solution (ready to ship); the PMM signs going to market (ready for market); Marketing sets the announcement date inside the window.
 
 Criteria: ____
 

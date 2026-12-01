@@ -43,7 +43,7 @@ Is each threshold measurable with this n? ____
 
 - Message gaps:
 - Field feedback, with its proof level:
-- Questions the bible did not answer:
+- Questions the Feature Bible did not answer:
 
 ## 5. The business and the case reread
 

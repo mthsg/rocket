@@ -1,6 +1,6 @@
 # Go / no-go to market: [object]
 <!-- rocket:template gate-go-no-go -->
-<!-- Go / no-go gate, stage 5 (`rocket readiness`). The skill frames the launch and structures the bible; the teams write the bible's content. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
+<!-- Go / no-go gate, stage 5 (`rocket readiness`). The skill frames the launch and structures the Feature Bible; the teams own and approve the Feature Bible's content (the skill drafts a section on request). Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
 
 Project: · PMM owner (pronounces the go; for the announcement of a purchase, whoever leads it): · Decider: · D0: · Tier (frozen on ____): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the offer decision]
 
@@ -27,7 +27,7 @@ Go, or no-go with its written reason and a review date. A no-go blocks the annou
 | Work-back | launch-plan.md, section 7 | | |
 | Go / no-go criteria and day-0 runbook | launch-plan.md, section 8 | | |
 | Review dates | launch-plan.md, section 9 | | |
-| Bible structure | launch-bible.md | | |
+| Feature Bible structure | launch-bible.md | | |
 | Investment line, if the build is not yet underwritten | investment-line.md | | |
 | Runway brief, if the tier needs one | demand-engine.md | | |
 
@@ -41,17 +41,17 @@ The path profile can replace or add criteria (`reference/objects.md`): the annou
 | Sales, support, CS and partners can carry it | A seller's recorded pitch, published articles, partners briefed | | |
 | Legal and data validated | Written validation, dated | | |
 | Adoption threshold written and instrumented | Threshold, event, denominator, window, baseline, dashboard | | |
-| Bible sections due before D0 validated by their owners | Bible structure statuses | | |
+| Feature Bible sections due before D0 validated by their owners | Feature Bible structure statuses | | |
 | The tier is frozen by the person the decision roles name | The tier and who froze it, with the date | | |
 | [Criterion the context calls for] | | | |
 
-## 4. Bible structure status
+## 4. Feature Bible structure status
 
 Sections validated, late, with no owner (from `launch-bible.md`):
 
 ## 5. After the go: the first reading
 
-Planned on ____ (the date of section 9 of the launch plan, set by the PMM owner; one line per phase when there are several), read by the PMM owner: access to the offer, billing on real orders, incidents, first use, first objections, questions the bible did not answer. Outcome: expand to the next phase, hold, or roll back under the runbook's rule. Recorded as a checkpoint in `PROJECT.md`.
+Planned on ____ (the date of section 9 of the launch plan, set by the PMM owner; one line per phase when there are several), read by the PMM owner: access to the offer, billing on real orders, incidents, first use, first objections, questions the Feature Bible did not answer. Outcome: expand to the next phase, hold, or roll back under the runbook's rule. Recorded as a checkpoint in `PROJECT.md`.
 
 ## 6. Blind spots and questions
 

@@ -1,7 +1,7 @@
 {
  "format": "rocket-journey-matrix",
  "format_version": 2,
- "canon_version": "2.3.3",
+ "canon_version": "2.3.4",
  "note": "The journey of the rocket method for a program: eight stages, what each ends on, and for each of the twelve competences its role at that stage. Rows are identified by the key of the competence and are by command: 'position' has two (position, message). 'outcomes' lists the closed values of the decision; the offer gate's outcome is free text. 'governance' is what discipline 12 (operate) brought in canon v1: it now belongs to the stage and its gate. A null text has no validated wording yet in that language. An object or path profile can move a role (reference/objects.md).",
  "roles": [
   "leads",
@@ -844,8 +844,8 @@
      "command": "message",
      "role": "leads",
      "brings": {
-      "en": "The messaging house the bible will be built from",
-      "fr": "La messaging house dont la bible sera tirée"
+      "en": "The messaging house the Feature Bible will be built from",
+      "fr": "La messaging house dont la Feature Bible sera tirée"
      }
     },
     {
@@ -940,8 +940,8 @@
     "fr": "Une offre décidée et un tier"
    },
    "leaves_with": {
-    "en": "The framing documents, the bible structure, the thresholds, and the go / no-go gate",
-    "fr": "Les documents de cadrage, la structure de la bible, les seuils, et le gate go / no-go"
+    "en": "The framing documents, the Feature Bible structure, the thresholds, and the go / no-go gate",
+    "fr": "Les documents de cadrage, la structure de la Feature Bible, les seuils, et le gate go / no-go"
    },
    "ends_on": {
     "kind": "gate",
@@ -1028,8 +1028,8 @@
      "command": "position",
      "role": "contributes",
      "brings": {
-      "en": "The promise the bible carries",
-      "fr": "La promesse que porte la bible"
+      "en": "The promise the Feature Bible carries",
+      "fr": "La promesse que porte la Feature Bible"
      }
     },
     {
@@ -1037,8 +1037,8 @@
      "command": "message",
      "role": "contributes",
      "brings": {
-      "en": "The language the bible carries",
-      "fr": "Le langage que porte la bible"
+      "en": "The language the Feature Bible carries",
+      "fr": "Le langage que porte la Feature Bible"
      }
     },
     {
@@ -1064,8 +1064,8 @@
      "command": "launch",
      "role": "leads",
      "brings": {
-      "en": "Launch brief, phasing and beta, landing definition, readiness by function, work-back, go / no-go criteria, bible structure",
-      "fr": "Launch brief, phasage et bêta, définition de l'atterrissage, readiness par fonction, rétroplanning, critères de go / no-go, structure de la bible"
+      "en": "Launch brief, phasing and beta, landing definition, readiness by function, work-back, go / no-go criteria, Feature Bible structure",
+      "fr": "Launch brief, phasage et bêta, définition de l'atterrissage, readiness par fonction, rétroplanning, critères de go / no-go, structure de la Feature Bible"
      }
     },
     {
@@ -1221,8 +1221,8 @@
      "command": "message",
      "role": "contributes",
      "brings": {
-      "en": "Message gaps logged as bible versions",
-      "fr": "Écarts de message consignés comme versions de la bible"
+      "en": "Message gaps logged as Feature Bible versions",
+      "fr": "Écarts de message consignés comme versions de la Feature Bible"
      }
     },
     {

@@ -51,7 +51,7 @@ Matched after normalisation, so case, accents and the space before the colon do 
 | Investment line, Ligne d'investissement, Ligne investment board | enveloppe du trimestre, souscription, underwriting, co-investissement, co-investment, tranches | investment-line |
 | Discovery due diligence | risque strategique, confiance par pilier, matrice des experts, tests priorises, appetit de discovery | discovery-due-diligence |
 | Launch plan, Plan de lancement | launch brief, tier, phasage, phasing, definition du land, readiness, work-back, go / no-go | launch-plan |
-| Launch bible, Bible de lancement | (an old bible holds content: keep it as the bible's content and build the structure around it) | launch-bible |
+| Feature Bible, Launch bible, Bible de lancement | (an old bible holds content: keep it as the Feature Bible's content and build the structure around it; a file or section named "launch bible" is read as is and called the Feature Bible from now on, said once in the reply) | launch-bible |
 | Demand Engine, Moteur de demande | create, capture, runway | demand-engine |
 | Value Ladder, Echelle de valeur | activation, path, ascent, gauge, jauge | value-ladder |
 | Evidence Loop, Boucle de preuve | measure, settle, reallocate, north star, seuils | evidence-loop |

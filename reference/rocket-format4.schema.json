@@ -1123,7 +1123,7 @@
   },
   "content_bible": {
    "type": "object",
-   "description": "The launch bible's control block (format 3 bible).",
+   "description": "The Feature Bible's control block (format 3 bible).",
    "properties": {
     "version": {
      "type": [

@@ -9,7 +9,7 @@
 **Comes in with** a path. **Leaves with** the offer decision, the tier frozen, the launch brief started, and the offer gate (below).
 
 <!-- @generated roles -->
-- **Lead**: `position` (the object against its real alternative), `message` (the messaging house the bible will be built from), `distribute` (the route and its cost; the surface that carries discovery), `price` (place in the offer, value metric, level, evidence of willingness to pay).
+- **Lead**: `position` (the object against its real alternative), `message` (the messaging house the Feature Bible will be built from), `distribute` (the route and its cost; the surface that carries discovery), `price` (place in the offer, value metric, level, evidence of willingness to pay).
 - **Contribute**: `market` (refreshed where the working hypotheses moved), `compete` (refreshed where the working hypotheses moved), `buyers` (refreshed where the working hypotheses moved), `launch` (the tier, and the first sections of the launch brief), `demand` (does the tier need a runway), `land` (the first act of value, defined before any beta), `invest` (the financial movement the offer must produce, read against what the path committed).
 - **Not yet**: `expand`, `loop`.
 - **Governance**: who signs price and entitlements; the requester confirming the offer covers the need; written in the decision roles of `PROJECT.md`.
@@ -21,7 +21,7 @@
 
 ## The gate: the offer
 
-Stage 4 of the journey. Lines it usually needs: `position` (the object against its real alternative, or its place in the product's existing positioning), `distribute` (the route and its cost; for a feature, the surface that carries discovery), `price` (place in the offer and revenue: base, tier, add-on or hybrid; the value metric if a new one is needed), `compare` (the offer options on the same criteria, costed in ranges; the offer decision note of `price` when the choice is about packaging), and `message` (the messaging house, from which the bible will be built if the project goes on to readiness).
+Stage 4 of the journey. Lines it usually needs: `position` (the object against its real alternative, or its place in the product's existing positioning), `distribute` (the route and its cost; for a feature, the surface that carries discovery), `price` (place in the offer and revenue: base, tier, add-on or hybrid; the value metric if a new one is needed), `compare` (the offer options on the same criteria, costed in ranges; the offer decision note of `price` when the choice is about packaging), and `message` (the messaging house, from which the Feature Bible will be built if the project goes on to readiness).
 
 The gate deliverable states the offer: for whom, against what, with what promise, at what price or in which plan, through which route, with the options compared and the one recommended. It reads the recommendation against the strategic tension and asks the stage's question: which price, deal size, win rate, margin or payback does it move, by about how much? It reads that movement against the investment line of the path: an offer that cannot produce the return the path was underwritten for reopens the path.
 

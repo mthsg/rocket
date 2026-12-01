@@ -44,7 +44,7 @@ A payback only counts if the customer survives long enough to deliver it: read n
 
 ## The launch runway
 
-When a tier needs a runway, `demand` writes its brief, not the campaigns. For each audience (prospects, existing customers, partners and prescribers, press and analysts), the brief names the call to action, the wave that carries it (before D0 to warm the segment, D0 itself, then a second wave of proof once the first adopters provide it), the channel and whether it is owned, earned or paid, the owner and the due day. It starts from the launch narrative in the bible and points at the surface that carries discovery: a runway that ends on a page rather than on the first-value moment fills the top and leaves the landing empty. Read it on the landing definition of `launch`, not on reach.
+When a tier needs a runway, `demand` writes its brief, not the campaigns. For each audience (prospects, existing customers, partners and prescribers, press and analysts), the brief names the call to action, the wave that carries it (before D0 to warm the segment, D0 itself, then a second wave of proof once the first adopters provide it), the channel and whether it is owned, earned or paid, the owner and the due day. It starts from the launch narrative in the Feature Bible and points at the surface that carries discovery: a runway that ends on a page rather than on the first-value moment fills the top and leaves the landing empty. Read it on the landing definition of `launch`, not on reach.
 
 ## Categories and demand
 

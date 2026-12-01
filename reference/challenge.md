@@ -70,8 +70,8 @@ Type-specific checks, folded into the findings:
 - **Messaging, homepage, product page**: one promise in the customer's words, not a feature list; two to four value pillars each with proof; the anti-scope; the same words as Sales uses.
 - **Sales deck**: starts from the buyer's trigger and real alternative; cost of inaction in the buyer's numbers; a page the champion can carry alone; one recommendation rather than a menu.
 - **Pricing page**: the value metric passes its three tests; tiers form a path with a target tier; the first tier shown does not frame the buyer against you; free and discount rules consistent with what Sales says.
-- **Launch plan, brief or bible structure**: a tier with a reason; a falsifiable landing definition written before the announcement; readiness including billing; one owner per section; review dates.
-- **Asset draft from the bible (FAQ, pitch, objection answers, sequence)**: matches the promise, lexicon and anti-scope of the framing; no promise the bible does not hold; answers carry a status.
+- **Launch plan, brief or Feature Bible structure**: a tier with a reason; a falsifiable landing definition written before the announcement; readiness including billing; one owner per section; review dates.
+- **Asset draft from the Feature Bible (FAQ, pitch, objection answers, sequence)**: matches the promise, lexicon and anti-scope of the framing; no promise the Feature Bible does not hold; answers carry a status.
 - **Battlecard**: cards for the alternatives that appear most in deals, plus one for doing nothing; where the rival breaks, not a feature checklist; answers carry a status; never-say list.
 - **Persona or ICP**: a map of a negotiation, not a portrait; trigger, driver, objection and proof per seat; refused segments named; real verbatims.
 - **Business case or roadmap item**: the go or no-go conditions of the gate it serves; an order of magnitude with its formula and labelled assumptions; what would change the recommendation.

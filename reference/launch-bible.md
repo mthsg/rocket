@@ -1,12 +1,12 @@
-# Launch mechanics and the launch bible
+# Launch mechanics and the Feature Bible
 
-The full mechanics of a launch, from framing to review. A starting tool: adapt names of bodies, lead times and teams to the context. Loaded by `launch` for a Tier 1; a Tier 2, catch-up included, needs only the templates, and the audit's catch-up form is in `audit.md`. The skill produces the framing and the bible's structure; the teams write the bible's content.
+The full mechanics of a launch, from framing to review. A starting tool: adapt names of bodies, lead times and teams to the context. Loaded by `launch` for a Tier 1; a Tier 2, catch-up included, needs only the templates, and the audit's catch-up form is in `audit.md`. The skill produces the framing and the Feature Bible's structure; the teams own the Feature Bible's content and approve it, and may ask the skill for a draft of a section.
 
 ## Principles
 
 1. The PMM enters at discovery, not at release.
 2. Tiering is blocking: proposed at init, frozen at the offer gate, written in the launch brief. No tier, no production. One Tier 1 at a time per PMM.
-3. One feature, one bible. It is the single handover artefact: execution teams adapt from the bible, never from a conversation. What is not in the bible is not in the message.
+3. One feature, one Feature Bible. It is the single handover artefact: execution teams adapt from the Feature Bible, never from a conversation. What is not in the Feature Bible is not in the message.
 4. The PM signs the solution, the PMM signs going to market, Marketing sets the announcement date inside the window the go opens. An object profile can name others ([objects.md](objects.md)): the announcement of a purchase belongs to whoever leads it.
 5. The adoption threshold is written before the announcement. The PM brings a quantified adoption hypothesis, the PMM confronts it with the market, Data certifies the measurement, product leadership sets the threshold. No instrumentation, no threshold; no threshold, no Tier 1.
 6. The PMM owns the promise. Marketing owns the vehicle, partnerships the relationship, the revenue team price and entitlements. If an asset contains a promise, the PMM signs it; if it contains only a mechanism, a format, a price or a calendar, they do not.
@@ -20,7 +20,7 @@ On a project these are the gates of the journey ([journey.md](journey.md)), each
 |---|---|---|
 | Business case | Market and customer insight, the field of alternatives, an order of magnitude of the potential, constraints, a first tier proposal | Nothing, they recommend: pursue, reshape, park or stop |
 | The path, then the offer | The market side of the path (build, buy, partner) and its investment line; then positioning, route, place in the offer and revenue, options compared, tier frozen, launch brief, offer or price impact flagged to the revenue owner | Launch brief signed by PM and PMM; price signed by the revenue owner |
-| Go / no-go | Framing documents, bible structure with owners, signed readiness checklist (legal, support, partners, marketing, data, billing), adoption threshold set | Go / no-go to market |
+| Go / no-go | Framing documents, Feature Bible structure with owners, signed readiness checklist (legal, support, partners, marketing, data, billing), adoption threshold set | Go / no-go to market |
 | Review | Adoption read with Data, field feedback, message gaps | Recommendation: scale, iterate, pivot, maintain, sunset |
 
 An initiative arriving after the offer gate with no tier takes the tier proposed at `init`, held as proposed until the launch brief is signed, and frozen before the go: a frozen tier is a criterion of the go / no-go. A tier frozen after the go is written where the tier stands (the scope of `PROJECT.md`, the launch brief, the header of the plan) and in a dated line of the go / no-go's "Revisions"; the go itself is not reopened. Lack of a tier creates no urgency.
@@ -29,8 +29,8 @@ An initiative arriving after the offer gate with no tier takes the tier proposed
 
 | Tier | Definition | Criteria (at least two) | Preparation | Assets |
 |---|---|---|---|---|
-| 1 | Major launch | New value or new module; impact on offer, price or entitlements; distribution through a network or partner; an argument against a free alternative | 6 to 8 weeks | Full bible (control block and all sections that apply), in-app, partner sheet, objection bank, master FAQ, activation sequences, review, leadership summary if the offer changes |
-| 2 | Significant improvement | Visible improvement of an existing feature; a targeted segment or channel; no price impact | 2 to 4 weeks | Light bible (control block, identity, promise, language, FAQ, objections, anti-scope, internal note, threshold), in-app, internal announcement |
+| 1 | Major launch | New value or new module; impact on offer, price or entitlements; distribution through a network or partner; an argument against a free alternative | 6 to 8 weeks | Full Feature Bible (control block and all sections that apply), in-app, partner sheet, objection bank, master FAQ, activation sequences, review, leadership summary if the offer changes |
+| 2 | Significant improvement | Visible improvement of an existing feature; a targeted segment or channel; no price impact | 2 to 4 weeks | Light Feature Bible (control block, identity, promise, language, FAQ, objections, anti-scope, internal note, threshold), in-app, internal announcement |
 | 3 | Minor improvement | One-off addition or fix; no new message; no dedicated enablement | Under a week | Release notes, in-app if needed |
 
 The tier is proposed by the PMM at init, frozen at the offer gate (or in the launch brief if the project skips stage 4), validated by whoever the decision roles of `PROJECT.md` name. A PM and PMM disagreement on the tier goes to product leadership. Durations are orders of magnitude to fit to the team.
@@ -49,7 +49,7 @@ Feature, target segment, channels, tier, PMM owner. One-sentence promise and pub
 | Offer and message: positioning, messaging, reference sheet, anti-scope | 2 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Offer and message: market translation of offer decisions | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Readiness and assets: tiering, brief, timeline, cockpit, checklist | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 0 | 0 | 0 |
-| Readiness and assets: bible | 0 | 0 | 1 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Readiness and assets: Feature Bible | 0 | 0 | 1 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Readiness and assets: legal validation | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Readiness and assets: beta plan, exit criteria, beta readout | 1 | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Readiness and assets: internal enablement | 0 | 0 | 0 | 0 | 1 | 2 | 3 | 3 | 1 | 0 | 0 | 0 |
@@ -58,28 +58,28 @@ Feature, target segment, channels, tier, PMM owner. One-sentence promise and pub
 | Adoption and review: adoption threshold, tracking, reviews | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 3 | 2 | 2 |
 | Adoption and review: feedback loop and iterations | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 2 | 2 |
 
-Tier 2: compress, light bible. Tier 3: release notes and in-app only. During a Tier 1, the readiness and assets work rises above half of the owner's time.
+Tier 2: compress, light Feature Bible. Tier 3: release notes and in-app only. During a Tier 1, the readiness and assets work rises above half of the owner's time.
 
 ## When each discipline should happen before a launch
 
 The ideal timing of each discipline relative to the beta and D0 is in [audit.md](audit.md), Step 3. Key message: all the work of stages 1 to 4 precedes the beta, otherwise the beta produces no usable evidence.
 
-## The bible structure
+## The Feature Bible structure
 
-The skill writes the structure of the bible, not its content: a control block, then twenty-two sections in reading order (identity sheet, promise and positioning, evidence, language, offer policy, pitches, master FAQ, objection bank, qualification questions, public anti-scope and known limits, demo script and proposal block, distribution and journey, partner sheet, internal launch note, activation sequences, customer success, support, escalation path, adoption threshold, measurement operations, blind spots, sources and systems of record), each with what it must hold, the framing document it is built from, its owner, its due day relative to D0 and its status. Sections with no owner, or due after the go / no-go, are flagged in the go / no-go. The owners write the content from the framing; `challenge` can review their drafts against the promise, the lexicon and the anti-scope. Template: [templates/launch-bible.md](../templates/launch-bible.md).
+For a formal readiness workflow, the skill sets up and maintains the Feature Bible's controlled structure: a control block, then twenty-two sections in reading order (identity sheet, promise and positioning, evidence, language, offer policy, pitches, master FAQ, objection bank, qualification questions, public anti-scope and known limits, demo script and proposal block, distribution and journey, partner sheet, internal launch note, activation sequences, customer success, support, escalation path, adoption threshold, measurement operations, blind spots, sources and systems of record), each with what it must hold, the framing document it is built from, its owner, its due day relative to D0 and its status. Sections with no owner, or due after the go / no-go, are flagged in the go / no-go. Owners remain accountable for approving the content. On request, the skill can draft the actual sections or downstream assets from approved evidence, clearly marked draft, and `challenge` can review them against the promise, the lexicon and the anti-scope. No draft is automatically promoted to approved or live. Template: [templates/launch-bible.md](../templates/launch-bible.md).
 
 The structure also sets the order of the launch narrative, which its owner writes from the messaging house before any asset: the change in the world (why now), the problem in the customer's words, the old way and why it fails, the new way (the idea before the product), the product, the proof, the call to action for each audience. An asset that opens on the product skipped the first four steps.
 
-The **control block** opens the bible and is pure framing: the decision the launch carries out and the customer problem, the segment targeted and those excluded, what the launch must produce (a link to the business case and the investment line), the go / no-go criteria and their status, the landing definition and threshold, the next review. A team that reads only this block knows why the launch exists and what will be measured.
+The **control block** opens the Feature Bible and is pure framing: the decision the launch carries out and the customer problem, the segment targeted and those excluded, what the launch must produce (a link to the business case and the investment line), the go / no-go criteria and their status, the landing definition and threshold, the next review. A team that reads only this block knows why the launch exists and what will be measured.
 
-What the bible covers beyond the message, each part written by the function that answers for it:
+What the Feature Bible covers beyond the message, each part written by the function that answers for it:
 
 - **The offer policy** (the revenue owner): packages, inclusions and exclusions, eligibility, the price book, discounts and who approves them, trials and promotions, migration and grandfathering, refund and renewal, the billing system that is the source, the effective date. The skill frames what the section must answer; it never writes a price, a discount or a term.
 - **Distribution and journey**: channels, product surfaces and the installed base, lead routing and handover to Sales, the journey from discovery to expansion with the friction at each step, the communications calendar.
 - **Customer success and support**: success milestones and health signals; runbooks, the billing FAQ, upgrade, downgrade and refund flows.
 - **Measurement operations** (with the Data owner): event names, CRM fields, billing references, attribution rules, dashboards, and who reconciles the forecast with actuals. The skill lists what must be defined; the definitions are theirs.
 
-The bible stays the single source of truth under six rules. One link, pinned where the teams work, and no copies. Each section shows its owner and its last-updated date. Each version carries a status (draft, validated, approved, live, superseded) and its last approval; nobody works from a version that is not approved or live. A figure or a term that lives in a system of record (the price, the contract terms, a forecast) is linked, never copied: a stale copy of a price is how a wrong quote reaches a customer. Any change to the message, the offer or the scope is a new version, entered in the decisions log with its evidence, who approved it, its effective date, the teams notified and its consequence. After D0 a monthly review reads the measures against the gates' assumptions, the objections and the feedback that repeats, sends its findings to the review gate, and versions the bible when the message or the offer moves. A reading by team (sales, support, CS, marketing, partners, internal) says what changes for that team, what it must do by when, and which sections to read, so nobody has to read everything; the skill can fill it, since it names actions and owners, not content.
+The Feature Bible stays the single source of truth under six rules. One link, pinned where the teams work, and no copies. Each section shows its owner and its last-updated date. Each version carries a status (draft, validated, approved, live, superseded) and its last approval; nobody works from a version that is not approved or live. A figure or a term that lives in a system of record (the price, the contract terms, a forecast) is linked, never copied: a stale copy of a price is how a wrong quote reaches a customer. Any change to the message, the offer or the scope is a new version, entered in the decisions log with its evidence, who approved it, its effective date, the teams notified and its consequence. After D0 a monthly review reads the measures against the gates' assumptions, the objections and the feedback that repeats, sends its findings to the review gate, and versions the Feature Bible when the message or the offer moves. A reading by team (sales, support, CS, marketing, partners, internal) says what changes for that team, what it must do by when, and which sections to read, so nobody has to read everything; the skill can fill it, since it names actions and owners, not content.
 
 ### Variant: the catch-up audit (outside a project)
 
@@ -105,9 +105,9 @@ What a catch-up teaches, and what to say to leadership: a beta not designed as a
 
 ### Companion formats
 
-Formats the owners may use. The skill frames them (purpose, owner, due day, bible section they draw on); it writes only the framing ones, the marketing handover one-pager, the go-to-market page and the register.
+Formats the owners may use. The skill frames them (purpose, owner, due day, Feature Bible section they draw on); it writes the framing ones, the marketing handover one-pager, the go-to-market page and the register, and drafts the others when their owner asks.
 
-- **The single enablement deck** of a Tier 1 (distinct from the strategic bible): how it works, what the product does not do, limitations and default rules, discovery questions, which pillar this prospect is sensitive to; segmentation by the customer's current situation (one offer per type of current alternative); eligibility criteria with their reason; persona fit (strong, medium to confirm by pilot, weak); sales process by step with owner.
+- **The single enablement deck** of a Tier 1 (distinct from the strategic Feature Bible): how it works, what the product does not do, limitations and default rules, discovery questions, which pillar this prospect is sensitive to; segmentation by the customer's current situation (one offer per type of current alternative); eligibility criteria with their reason; persona fit (strong, medium to confirm by pilot, weak); sales process by step with owner.
 - **The marketing handover one-pager**: context; objective with a single KPI (today and target); audience; message; caveats. The PMM fills phase, timing and target and proposes channels; performance marketing validates and prioritises; the content team recommends formats, quantities and owners.
 - **The go-to-market page per launch**: identity (novelty, type, objective, module, targets, one-line positioning, price, production date); communication dates by audience (network, press, public, internal); value and context; impact (visibility, level of disruption, change management); messages, competition and objections; objectives and key results at day 30 and day 90; green lights by team; risks and trade-offs. Avoid key results still empty on production day. Sequence the audience: first customers who missed the feature, then those who left for that reason, then prescribers. The launch is not over on day 0.
 - **The 360 roll-out plan** of a feature over a quarter: use cases and results on each side for a two-sided product, timeline by stream (product by segment, PMM, go-to-market, sales training, growth, brand), activation and engagement tracking by segment.
@@ -122,11 +122,11 @@ Beyond enablement, a readiness checklist covers six families: marketing, sales, 
 
 Pronounced by the PMM owner, on the checklist and the criteria written before, for the decider named in `PROJECT.md`. Each readiness line reads green, amber or red: any red delays the announcement; an amber passes only with a named owner and a date. A no-go is written, reasoned, with a review date. It does not block the technical release; it blocks the announcement and enablement.
 
-Day 0 runs from a runbook written and rehearsed the day before, hour by hour, each action with its owner and channel: final checks and the flag, the release, the internal announcement before any customer hears, customers, then press, social and community, the first metrics check and issue triage, the recap to the company. A war room channel holds the people who can decide, and the rollback trigger is written: which signal turns the flag off, and who pulls it. On day 0: bible sections due by D0 validated by their owners, in-app in place, teams equipped within the tier's lead time. The internal announcement says whom we target and what we gain, not the feature list.
+Day 0 runs from a runbook written and rehearsed the day before, hour by hour, each action with its owner and channel: final checks and the flag, the release, the internal announcement before any customer hears, customers, then press, social and community, the first metrics check and issue triage, the recap to the company. A war room channel holds the people who can decide, and the rollback trigger is written: which signal turns the flag off, and who pulls it. On day 0: Feature Bible sections due by D0 validated by their owners, in-app in place, teams equipped within the tier's lead time. The internal announcement says whom we target and what we gain, not the feature list.
 
 ## Launch review
 
-The review at the dates set in the brief is the review gate ([review.md](review.md), template `gate-growth-review.md`): adoption against threshold, message gaps, field feedback, questions the bible did not answer, and a scale, iterate, pivot, maintain or sunset recommendation. It feeds the message reference, the roadmap and, if what follows is structural, a decision note.
+The review at the dates set in the brief is the review gate ([review.md](review.md), template `gate-growth-review.md`): adoption against threshold, message gaps, field feedback, questions the Feature Bible did not answer, and a scale, iterate, pivot, maintain or sunset recommendation. It feeds the message reference, the roadmap and, if what follows is structural, a decision note.
 
 ## Production plan
 

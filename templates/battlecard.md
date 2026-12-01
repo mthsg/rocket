@@ -1,7 +1,7 @@
 # Field read and battlecards: [project or segment]
 <!-- rocket:template battlecard -->
 
-Starting tool of 02 Get Ready for a Fight (`rocket compete`). Part 1, the field read, serves the business case gate. Part 2, the battlecards, is sales enablement. On a project, the skill fills only its frame, at readiness (`launch`): the alternative, where it breaks, proof on hand, questions, objections to answer, what never to say, owner, due day; Sales enablement writes the answers. Outside a project, the whole card is drafted. Before readiness it stays empty. Label each answer fact (source), hypothesis or opinion; battlecard answers carry field-tested, to test or opinion.
+Starting tool of 02 Get Ready for a Fight (`rocket compete`). Part 1, the field read, serves the business case gate. Part 2, the battlecards, is sales enablement. At readiness (`launch`), the project records which cards are needed: the alternative, where it breaks, proof on hand, questions, objections to answer, what never to say, owner, due day. On request, `produce` drafts complete cards, standalone or for a named project, at any stage; a card stays a draft until Sales enablement approves it. Label each answer fact (source), hypothesis or opinion; battlecard answers carry field-tested, to test or opinion.
 
 - Version, date, content owner:
 - Sources (win/loss, calls, CRM, reviews, teardown):
@@ -48,9 +48,9 @@ The promise the main rival cannot make without hurting itself, and what we would
 - What the current way costs the buyer (process, hours, loaded cost, what it lets slip), in the buyer's numbers, with source:
 - Is the status quo strong and free to the buyer? If so, a fit problem for the gate, not a messaging problem.
 
-# Part 2. Battlecards (at readiness; on a project, the frame only)
+# Part 2. Battlecards (needed at readiness; drafts on request, approved by Sales enablement)
 
-One card per alternative that matters, by deal frequency and cost, plus a card for doing nothing. On a project, the skill fills the frame (alternative, where it breaks, proof on hand, questions, objections to answer, never-say list, owner, due day) and leaves the answers, the counters and the champion's sentence to their owner. Content: PMM (arguments, evidence, benefits). Format, training and use: Sales Enablement. Update at least quarterly and at each rival price change.
+One card per alternative that matters, by deal frequency and cost, plus a card for doing nothing. Each card carries its status: draft, or approved by its owner with the date. A drafted card holds the answers, the counters and the champion's sentence, each claim to verify listed apart. Content: PMM (arguments, evidence, benefits). Format, training and use: Sales Enablement. Update at least quarterly and at each rival price change.
 
 ## Card: [us] against [alternative]
 

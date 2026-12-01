@@ -6,7 +6,7 @@ Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill fo
 
 **Building products is an investment activity.** Every stage of the journey is a decision to put more money, time and people behind an idea, or not, and every recommendation answers the same question: **what would have to be true for this to be worth building?**
 
-This is version 4.0.0-beta.90. It is written for the person who does the work: a product marketer, a product manager or a founder.
+This is version 4.0.0-beta.93. It is written for the person who does the work: a product marketer, a product manager or a founder.
 
 ## The journey: five phases, eight stages, from an idea to revenue
 
@@ -46,7 +46,7 @@ What a product marketer knows how to do, in four pillars. Each has a command you
 | | 11 Close the Feedback Loop | `loop` |
 | | 12 Invest in What Moves the Business | `invest` (`fund` still works) |
 
-Other commands: `init` (scope a project), `audit` (score the evidence for the next decision and write the plan), `challenge` (test a reasoning or a document), `compare` (options on explicit criteria), `produce` (a complete draft of one asset, outside a project only), `export` (see Launchpad below).
+Other commands: `init` (scope a project), `audit` (score the evidence for the next decision and write the plan), `challenge` (test a reasoning or a document), `compare` (options on explicit criteria), `produce` (a complete draft of one asset, standalone or for a named project, never approved or published by the skill), `export` (see Launchpad below).
 
 Coming from an earlier version: `land` now means the first value, and the launch is `launch` (the skill says so the first time); `activate` is split into `land` and `expand`; the pillar shortcuts (`understand`, `shape`, `launch`, `grow`) are gone.
 
@@ -88,7 +88,7 @@ rocket path
 rocket offer
 rocket readiness
 ```
-Build it, buy it, or partner. Then the offer, the tier of the launch, the launch brief, the structure of the launch bible and the go / no-go criteria. The skill writes the framing; your teams write the content.
+Build it, buy it, or partner. Then the offer, the tier of the launch, the launch brief, the structure of the Feature Bible and the go / no-go criteria. The skill writes the framing and, when asked, complete drafts of sections and assets; your teams review and approve them.
 
 ```
 rocket entry
@@ -110,7 +110,7 @@ rocket challenge "we should make the entry plan free to fight the free alternati
 
 The discipline works on the topic alone, and keeps its deliverable apart from your projects. A plain question gets its answer in the reply; work of substance gets the discipline's deliverable.
 
-Outside a project, `produce` writes a complete draft of one asset (a battlecard, a one-pager, a FAQ, page or email copy, an onboarding message), every claim to check listed apart from the copy. On a project it writes no asset's content: the launch bible and the battlecards stay a frame that their owners fill.
+`produce` writes a complete draft of one asset (a battlecard, a one-pager, a FAQ, page or email copy, an onboarding message, a section of the Feature Bible), standalone or for a named project, every claim to check listed apart from the copy. A draft is never approved or published by the skill: its owners review and approve it.
 
 ## Launchpad
 

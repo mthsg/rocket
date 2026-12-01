@@ -21,7 +21,7 @@ Read this when the user types `rocket` or `/rocket` with no argument. They are a
 **Project**: `init [project]`, `audit`, `export`
 **Disciplines** (on a topic, or on the project): `market`, `compete`, `buyers`, `position`, `message`, `distribute`, `price`, `launch`, `demand`, `land`, `expand`, `loop`, `invest`
 **Evaluate**: `challenge [idea or document]`, `compare [decision]`
-**Draft** (outside a project): `produce [asset] [subject]`
+**Draft** (standalone or for a named project): `produce [asset] [subject]`
 
 Add `--batch` to any command to run it without questions.
 
@@ -37,7 +37,7 @@ Answer without running commands.
 - "What does a gate produce?" A deliverable that ends on a recommendation for a named decider: the business case, the path, the offer, the go / no-go and the review. The skill recommends; the decider decides.
 - "Do I need a PMM to use this?" No. The commands work for a founder, a PM or a sales leader.
 - "Can I run one command alone?" Yes. Each discipline command works on its own: on a topic outside any project (its deliverable goes under `pmm/topics/`), or on the active project.
-- "Does it write the launch bible?" It writes the framing (launch brief, tier, readiness, go / no-go criteria) and the bible's structure: control block, sections, owners, due days, decisions log. The teams write the content; `challenge` can review their drafts. Outside a project, `produce` writes a complete draft of one asset, as one-off help.
+- "Does it write the Feature Bible?" It manages the controlled structure, framing and readiness criteria, and can draft individual sections or commercial assets when asked, inside or outside a project. Responsible owners review and approve the drafts; a generated draft never becomes an approved claim or launch decision automatically.
 - "What is Launchpad?" A web board, coming soon, where a project is followed through the same stages and gates, with or without this skill. `rocket export` writes the file to import there; a file exported from Launchpad is taken in by `rocket audit` or `rocket init`. The skill never connects to it.
 - "Can it run without me?" Yes, in batch: no questions, every assumption marked, questions grouped at the end. It never crosses a gate on its own.
 - "Can it use my tools?" Yes, when they are connected to Claude or exported as files: CRM, call recordings, docs and wiki, analytics, support tool, billing, web search. Each discipline reference says what to pull.
@@ -57,7 +57,7 @@ A topic with no project goes to one discipline. Say which in one line, and proce
 | Route to the customer, self-serve against sales, partners, marketplaces, cost to acquire by route, PLG | `distribute` |
 | Price level, value metric, pricing model, tiers, add-ons, free plan, discounts, price change, migration | `price` |
 | Prioritising a roadmap, a feature request, an investment case, saying no, return and payback | `invest` |
-| A launch, tiering, readiness, launch brief, bible structure, work-back, go / no-go criteria | `launch` |
+| A launch, tiering, readiness, launch brief, Feature Bible structure, work-back, go / no-go criteria | `launch` |
 | Pipeline, demand generation, attribution, paid against organic, content plan, category creation | `demand` |
 | Activation, onboarding, time to value, adoption of a new capability, first value | `land` |
 | Upsell, expansion, churn, net and gross retention, the ascent in packaging | `expand` |

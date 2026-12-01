@@ -10,7 +10,7 @@ Entering or leaving a segment, sizing an opportunity for planning or fundraising
 
 ## Context needed
 
-From PMM.md: segments, motion, product and price. If missing (in Assist, assume and name; in Decision, ask): which segment and geography are in question, what is sold at roughly what price, and what decision this reading must serve (enter, exit, invest, reprice).
+From PMM.md: segments, motion, product and price. If missing (in Assist, assume and name; in Decision, ask after the provisional assessment): which segment and geography are in question, what is sold at roughly what price, and what decision this reading must serve (enter, exit, invest, reprice).
 
 ## Reflex question
 

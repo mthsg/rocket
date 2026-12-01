@@ -74,7 +74,7 @@ Decided before this project, when it starts after stage 2, one line per decision
 
 Decision register: every decision a person took on this project, sorted by date; a line is never edited or removed (an outcome left unset is completed once the decider confirms it; an identifier changes only in a merge), a gate reopened and decided again adds a line. A review left open (measure, threshold, reread date) is not a decision and has no line here.
 
-| ID (decision:<4 characters>, never changed; an older DEC-… kept as written) | Also (another identifier of the same entry) | Gate or kind (triage, a gate, first reading, tier frozen, bible change) | Sub-object | Phase | Outcome (for an iterate or a pivot, the stage it reopens) | By | Date | Recorded (here, in Launchpad) |
+| ID (decision:<4 characters>, never changed; an older DEC-… kept as written) | Also (another identifier of the same entry) | Gate or kind (triage, a gate, first reading, tier frozen, Feature Bible change) | Sub-object | Phase | Outcome (for an iterate or a pivot, the stage it reopens) | By | Date | Recorded (here, in Launchpad) |
 |---|---|---|---|---|---|---|---|---|
 
 ## Working hypotheses

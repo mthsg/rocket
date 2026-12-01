@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-beta.90
+## 4.0.0-beta.93
 
 The first public version of rocket 4.0. What changed from 3.x:
 
@@ -10,8 +10,10 @@ The first public version of rocket 4.0. What changed from 3.x:
 - **Building products is an investment activity.** The business case reads the business at rough grain (top line or bottom line, return, payback, cost of the route) against doing nothing and the best other use of the same means, with every figure from the team. Build, buy or partner is asked at intake and settled at the path.
 - **No figure made up.** The skill structures and computes from the team's figures, documents and sourced facts; it never supplies a cost, an effort or a threshold. Every piece of evidence carries its status.
 - **The review decides**: scale, iterate, pivot, maintain or sunset, or it stays open with a measure, a threshold and a date when nothing can be read yet. Recorded decisions are never rewritten.
-- **Drafting**: `produce` writes complete drafts outside a project only; on a project the skill writes the framing and the structure, and the owners write the content.
+- **Assist first, Decision for the gates.** An ordinary question or a request for a draft gets the answer or the complete draft first, inside a project or not, with only the assumptions that would change it; nothing in Assist moves a gate or changes the project's files unless asked. Gates run in Decision, with the full method and the decider's approval.
+- **Drafting**: `produce` writes complete drafts (battlecard, one-pager, FAQ, page or email copy, Feature Bible sections), standalone or for a named project. A draft is never approved, published or treated as a decision by the skill: the owners review and approve it.
 - **The `.rocket` file.** One file carries a project to Launchpad (coming soon) and back. Each element keeps the identifier it was given at creation and a version that changes at each edit, so a change made on one side is taken in and a change made on both is asked about, never settled by the date. It works without code execution too. Nothing in the skill calls the network.
+- **The Feature Bible** (formerly launch bible): the single handover artefact of a launch. Projects that hold a launch bible are read as they are; identifiers in files and the exchange format do not change.
 - **The method lives in a canon** shared with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
 
 ## Next

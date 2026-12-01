@@ -1,11 +1,11 @@
-# Launch bible structure: [object], version [n]
+# Feature Bible structure: [object], version [n]
 <!-- rocket:template launch-bible -->
 
-The structure of the single handover artefact of a launch (`rocket launch`). The skill writes this structure: which sections, who owns each, by which day relative to D0, built from which framing document. The owners write the content. Execution teams adapt from the bible, never from a conversation; what is not in the bible is not in the message. One link, pinned where the teams work, no copies. Versioned: any change to the message, the offer or the scope is a new version, logged below with who approved it and the teams that must act. After D0 the bible stays alive: it is reviewed each month until the project closes. Standard: `reference/launch-bible.md`.
+The structure of the single handover artefact of a launch (`rocket launch`). The skill writes this structure: which sections, who owns each, by which day relative to D0, built from which framing document. The owners own the content and approve it; on request the skill drafts a section for them, never approved by being drafted. Execution teams adapt from the Feature Bible, never from a conversation; what is not in the Feature Bible is not in the message. One link, pinned where the teams work, no copies. Versioned: any change to the message, the offer or the scope is a new version, logged below with who approved it and the teams that must act. After D0 the Feature Bible stays alive: it is reviewed each month until the project closes. Standard: `reference/launch-bible.md`.
 
-Tier: · D0: · PMM owner: · Bible owner (assembles and versions): · Version and date: · Version status: [draft, validated, approved, live, superseded] · Last approval (by whom, date): · Link:
+Tier: · D0: · PMM owner: · Feature Bible owner (assembles and versions): · Version and date: · Version status: [draft, validated, approved, live, superseded] · Last approval (by whom, date): · Link:
 
-**Never a stale copy.** A figure or a term that lives in a system of record (the price, the contract terms, a forecast, a metric) is linked from the bible, not copied into it. A superseded version is marked as such at its top and points to the live one.
+**Never a stale copy.** A figure or a term that lives in a system of record (the price, the contract terms, a forecast, a metric) is linked from the Feature Bible, not copied into it. A superseded version is marked as such at its top and points to the live one.
 
 ## Control block
 
@@ -22,7 +22,7 @@ Framing, filled by the skill from the gate files; nothing here is new content.
 
 ## Sections
 
-By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light bible (the control block and sections 1, 2, 4, 7, 8, 10, 14 and 19); a Tier 3 has no bible. Delete the rows the tier does not keep.
+By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Feature Bible (the control block and sections 1, 2, 4, 7, 8, 10, 14 and 19); a Tier 3 has no Feature Bible. Delete the rows the tier does not keep.
 
 | # | Section | What it must hold (one line) | Built from | Owner | Due (relative to D0) | Status (not started, drafting, validated) | Last updated | Link |
 |---|---|---|---|---|---|---|---|---|
@@ -49,7 +49,7 @@ By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light bible
 | 21 | Blind spots and hypotheses to validate | What the launch still does not know | Gate deliverables | | | | | |
 | 22 | Sources and systems of record | Every source used; where each changing figure lives (finance model, analytics, CRM, billing, roadmap, knowledge base, support tool) | All deliverables | | | | | |
 
-The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the gate files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, written by their owners; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: release notes and in-app only, no bible. Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
+The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the gate files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, owned by their owners, who write it or ask the skill for a draft to review; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: release notes and in-app only, no Feature Bible. Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
 
 ## Reading by team
 
@@ -79,8 +79,8 @@ Every change after the first approved version: an assumption, the offer, the cop
 
 ## Monthly review after D0
 
-Held by the bible owner until the project closes. It reads the measures against the assumptions of the gates, the objections heard, the product feedback that repeats and the questions the bible did not answer; what it decides is recorded in the growth review (`gate-growth-review.md`), and any change to the message or the offer becomes a new version above.
+Held by the Feature Bible owner until the project closes. It reads the measures against the assumptions of the gates, the objections heard, the product feedback that repeats and the questions the Feature Bible did not answer; what it decides is recorded in the growth review (`gate-growth-review.md`), and any change to the message or the offer becomes a new version above.
 
-| Date | What was read | What changes in the bible (version) | Sent to the review |
+| Date | What was read | What changes in the Feature Bible (version) | Sent to the review |
 |---|---|---|---|
 | | | | |

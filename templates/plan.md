@@ -1,7 +1,7 @@
 # Plan: [project]
 <!-- rocket:template plan -->
 
-Written by `rocket audit`, updated by every command that produces, refreshes or closes a line. One line per deliverable the decision needs. Framing lines are produced by the skill; asset lines are produced by other teams from the framing, and the skill only lists them with their owner.
+Written by `rocket audit`, updated by every command that produces, refreshes or closes a line. One line per deliverable the decision needs. Framing lines are produced by the skill; asset lines are support deliverables the skill can draft on request, which the responsible team reviews and approves; listing one never means drafting it.
 
 Next gate: [gate, date] · Decider: [name] · D0: [date or none] · Tier: [proposed or frozen, n]
 

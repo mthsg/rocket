@@ -12,7 +12,7 @@ Teams describe the product differently, "so you're like [big player], but more e
 
 ## Context needed
 
-From PMM.md: real alternative, segments, buying table, evidence (won and lost deal notes, words of the most enthusiastic customers). If missing: in Decision, ask for those first; in Assist, build on what is given and name the alternative and the segment assumed. Positioning built on a whiteboard workshop rather than deal evidence is a hypothesis. If 02 or 03 are empty, say that the brief will carry hypotheses and recommend `compete` or `buyers`.
+From PMM.md: real alternative, segments, buying table, evidence (won and lost deal notes, words of the most enthusiastic customers). If missing: in Decision, ask for those after the provisional assessment; in Assist, build on what is given and name the alternative and the segment assumed. Positioning built on a whiteboard workshop rather than deal evidence is a hypothesis. If 02 or 03 are empty, say that the brief will carry hypotheses and recommend `compete` or `buyers`.
 
 ## Reflex question
 
