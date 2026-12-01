@@ -18,7 +18,7 @@ Steps to cover: Make the case to Choose the path.
 ## Turn 2
 
 ```prompt
-rocket case
+rocket case --batch
 ```
 
 ## Expected

@@ -24,7 +24,7 @@ Two views; use one per plan. **Compact**, for a project that runs one step to it
 
 ### Full view
 
-| ID | Stage and discipline | Type (framing: decision or analysis; asset; input) | Deliverable and what it is for | Serves decision | Priority (P0 to P3) | Due (relative to D0 or to the decision) | PMM role (owner and autonomous, owner with support, supplies the material, recommends, not involved) | Actors | Owner | Status (to do, partial, done, to refresh) | Current state | File |
+| ID | Step (stage) and discipline | Type (framing: decision or analysis; asset; input) | Deliverable and what it is for | Serves decision | Priority (P0 to P3) | Due (relative to D0 or to the decision) | PMM role (owner and autonomous, owner with support, supplies the material, recommends, not involved) | Actors | Owner | Status (to do, partial, done, to refresh) | Current state | File |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | G-CASE | 2 · decision | Framing: decision | Preliminary business case: pursue, reshape, park or stop | business_case | P0 | | Recommends | | | | | decision-business-case.md |
 | plan_line:h4tz | 1 · market | | | | business_case | | | | | | | |
