@@ -3,7 +3,7 @@
 
 The structure of the single handover artefact of a launch (`rocket launch`). The skill writes this structure: which sections, who owns each, by which day relative to D0, built from which framing document. The owners own the content and approve it; on request the skill drafts a section for them, never approved by being drafted. Execution teams adapt from the Feature Bible, never from a conversation; what is not in the Feature Bible is not in the message. One link, pinned where the teams work, no copies. Versioned: any change to the message, the offer or the scope is a new version, logged below with who approved it and the teams that must act. After D0 the Feature Bible stays alive: it is reviewed each month until the project closes. Standard: `reference/launch-bible.md`.
 
-Tier: · D0: · PMM owner: · Feature Bible owner (assembles and versions): · Version and date: · Version status: [draft, validated, approved, live, superseded] · Last approval (by whom, date): · Link:
+Tier: · D0: · PMM owner: · Feature Bible owner (assembles and versions): · Version (a whole number: 1, 2, 3) and date: · Version status: [draft, validated, approved, live, superseded] · Last approval (by whom, date): · Link:
 
 **Never a stale copy.** A figure or a term that lives in a system of record (the price, the contract terms, a forecast, a metric) is linked from the Feature Bible, not copied into it. A superseded version is marked as such at its top and points to the live one.
 

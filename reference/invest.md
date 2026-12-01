@@ -51,7 +51,7 @@ Orders of magnitude of payback by horizon, to adapt: optimisations in a few mont
 
 - attach rate = paying accounts of the item / eligible accounts;
 - gross margin = (revenue − variable costs) / revenue; contribution = revenue − variable costs − fixed running costs;
-- ROI = (cumulative contribution − investment) / investment; payback = the period when cumulative contribution covers the investment; net present value = each period's contribution discounted at finance's rate, minus the investment;
+- ROI = (cumulative contribution − investment) / investment; payback = the period when cumulative contribution covers the investment (say whether each year's return is one cohort or adds to the previous ones, and with no retention figure from the team give both the reading with every customer kept, labelled favourable, and the simple reading on one year's return; never only the favourable one); net present value = each period's contribution discounted at finance's rate, minus the investment;
 - value of one adopter = monthly revenue × gross margin / monthly churn of the item; ARPU uplift = (ARPU after − ARPU before) / ARPU before.
 
 Retention value (accounts saved × their remaining contribution) stays on its own line, outside the total, until it is measured against a comparable group that did not get the item: adopters are often the accounts that were going to stay anyway. Then move each assumption alone, by a step the team chooses, and rank them by effect on the result. An assumption at the top of that ranking with low confidence is the first discovery test; the two or three at the top become the indicators `loop` watches after launch, with their thresholds set before D0.

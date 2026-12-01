@@ -6,7 +6,7 @@ Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill fo
 
 **Building products is an investment activity.** Every stage of the journey is a decision to put more money, time and people behind an idea, or not, and every recommendation answers the same question: **what would have to be true for this to be worth building?**
 
-This is version 4.0.0-beta.94. It is written for the person who does the work: a product marketer, a product manager or a founder.
+This is version 4.0.0-beta.95. It is written for the person who does the work: a product marketer, a product manager or a founder.
 
 ## The journey: five phases, eight stages, from an idea to revenue
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-beta.94
+## 4.0.0-beta.95
 
 The first public version of rocket 4.0. What changed from 3.x:
 
@@ -16,6 +16,7 @@ The first public version of rocket 4.0. What changed from 3.x:
 - **The Feature Bible** (formerly launch bible): the single handover artefact of a launch. Projects that hold a launch bible are read as they are; identifiers in files and the exchange format do not change.
 - **Two ways in.** Typing `rocket` with no project offers a question or a discipline first, then the way to follow an initiative; nothing is created until asked. The level (Assist or Decision) is separate from the way in.
 - **The Feature Bible can be assembled** from the project's files on request: each section with its source, owner and status, gaps named, nothing approved without a name and a date. A Tier 3 keeps a one-page release record.
+- **Tested in real Claude Code sessions** on three fictional cases, end to end: the Feature Bible gets a new version the day a decision changes what is sold, keeps its previous version, and is approved or live only when every section is validated; payback shown in both readings when retention is unknown; no sample size or rate proposed without a source; a restricted export keeps its confidentiality line true.
 - **The method lives in a canon** shared with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
 
 ## Next

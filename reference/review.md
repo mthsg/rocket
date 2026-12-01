@@ -74,7 +74,7 @@ The recommendation is **scale, iterate, pivot, maintain or sunset**, with what e
 
 An iterate or a pivot is recorded only with the stage the decider names. Until it is named, the decision keeps the decider's words with its outcome unset, and the stage is a question to the decider; the skill never picks it.
 - **Maintain**: keep the offer and stop developing it. An active decision, not neglect: its customers are served and its obligations owned (support, security, contracts). Stopping the development is not switching it off.
-- **Sunset**: withdraw the offer. It is compared with maintaining it on the same lines (cost of running it, value customers lose, revenue and contracts at risk, migration, legal and data obligations, trust), each from the team or a source, and designed like a launch: the customers to migrate, the commitments to honour, the promise to withdraw, who tells whom. It is proposed only: nothing is switched off without the decider.
+- **Sunset**: withdraw the offer; the Feature Bible gets its new version the day it is decided ([launch-bible.md](launch-bible.md)). It is compared with maintaining it on the same lines (cost of running it, value customers lose, revenue and contracts at risk, migration, legal and data obligations, trust), each from the team or a source, and designed like a launch: the customers to migrate, the commitments to honour, the promise to withdraw, who tells whom. It is proposed only: nothing is switched off without the decider.
 
 The review sets the next review dates with the team (D+30, D+60 and D+90 are the usual marks, then a monthly adoption review with a decision log and a quarterly portfolio review) and the owner of each.
 
