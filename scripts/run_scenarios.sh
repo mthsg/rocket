@@ -43,7 +43,7 @@ installed="$(version_of "$skill_dir/SKILL.md" 2>/dev/null || true)"
 [ "$installed" = "$version" ] || { echo "Installed skill is '${installed:-none}', this commit is '$version': run with --install" >&2; exit 1; }
 
 out="${out:-$root/dist/scenarios-$version}"
-mkdir -p "$out"
+mkdir -p "$out"; out="$(cd "$out" && pwd)"
 base="$(mktemp -d "${TMPDIR:-/tmp}/rocket-scenarios.XXXXXX")"   # outside the repository: no project CLAUDE.md is loaded
 echo "Workspaces in $base"
 

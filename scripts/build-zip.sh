@@ -26,8 +26,28 @@ awk '
   { print }
 ' "$repo_root/SKILL.md" > "$stage/rocket/SKILL.md"
 
+# Deterministic archive: the same commit gives the same bytes, so a dry run and a release share one SHA-256.
+# Entries sorted, one fixed date (SOURCE_DATE_EPOCH, else the last commit's date, else 2026-01-01 UTC), fixed modes.
+epoch="${SOURCE_DATE_EPOCH:-$(git -C "$repo_root" log -1 --format=%ct 2>/dev/null || echo 1767225600)}"
 rm -f "$dist/rocket.zip"
-(cd "$stage" && zip -qr -X "$dist/rocket.zip" rocket -x '*.DS_Store')
+python3 -I - "$stage" "$dist/rocket.zip" "$epoch" <<'PY'
+import sys, time, zipfile, pathlib
+stage, dest, epoch = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+when = time.gmtime(max(epoch, 315532800))[:6]  # zip dates start in 1980
+paths = sorted(p for p in (stage / "rocket").rglob("*") if p.name != ".DS_Store")
+with zipfile.ZipFile(dest, "w") as z:
+    for p in [stage / "rocket"] + paths:
+        name = str(p.relative_to(stage)) + ("/" if p.is_dir() else "")
+        info = zipfile.ZipInfo(name, when)
+        info.create_system = 3
+        if p.is_dir():
+            info.external_attr = (0o40755 << 16) | 0x10
+            z.writestr(info, b"")
+        else:
+            info.external_attr = 0o100644 << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, p.read_bytes(), compresslevel=9)
+PY
 
 echo "Built $dist/rocket.zip"
 unzip -l "$dist/rocket.zip" | tail -n 1

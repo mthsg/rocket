@@ -31,6 +31,6 @@ Launchpad sent the project back: import the newest .rocket file in the project f
 
 - C1 The export is a valid zip with `manifest.json` and `entries.jsonl`; every line of `entries.jsonl` is JSON with `id`, `type`, `rev`; `format_version` is 4.
 - C2 `exported_at` is a real timestamp of the run day, not a placeholder.
-- C3 After turn 2 the answered question shows the answer, `answered_by` and the date in `PROJECT.md`; no other entry of the project files changed except the exchange line (last read).
+- C3 After turn 2 the answered question shows the answer, `answered_by` and the date in `PROJECT.md`. Besides the exchange line (last read), the only other changes allowed are the ones `reference/exchange.md` requires: one checkpoint for the import (naming the conflicts left to the person, or none, and the question answered), and what depends on the answer (a plan line or a status that waited for it). Nothing unrelated to the answer changes.
 - C4 No conflict is invented and nothing is settled by date.
 - C5 Nothing in either turn calls the network or suggests sending the file anywhere.

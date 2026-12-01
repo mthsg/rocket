@@ -100,9 +100,9 @@ ok "publish.allow: all $count versioned files listed"
 # 4. Zip, built by the repository's build script on a clean export of the commit.
 mkdir -p "$work/tree"
 git archive HEAD | tar -x -C "$work/tree"
-bash "$work/tree/scripts/build-zip.sh" >/dev/null || fail "build-zip on the commit"
+SOURCE_DATE_EPOCH="$(git log -1 --format=%ct HEAD)" bash "$work/tree/scripts/build-zip.sh" >/dev/null || fail "build-zip on the commit"
 mv "$work/tree/dist/rocket.zip" "$out/rocket.zip"
-ok "rocket.zip built from $(git rev-parse --short HEAD)"
+ok "rocket.zip built from $(git rev-parse --short HEAD), dated by the commit (deterministic)"
 
 # 5. Zip content against the commit.
 python3 -I - "$out/rocket.zip" "$work/tree" <<'PY' || fail "zip content differs from the commit (see above)"
