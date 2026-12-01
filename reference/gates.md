@@ -1,18 +1,24 @@
-# Gates: the protocol every stage follows
+# Decisions: the protocol every step follows
 
-Five stages of the journey ([journey.md](journey.md)) end on a gate, each named by what it decides. A stage command runs the plan lines of its stage, then assembles the gate file, which ends on a recommendation for the named decider. The skill recommends; it never decides. This file holds what is common to all of them: how a stage is run to its gate, and how a gate is refreshed or reopened. The rules of each gate are in the file of its stage.
+The user sees six steps, each ending on a decision ([SKILL.md](../SKILL.md), "Words shown to the user"). Inside, five stages of the journey ([journey.md](journey.md)) end on a gate, each named by what it decides: "gate" is the word of these reference files and of the exchange format, never of a reply or a project file, where it is "the <name> decision". Same for the stages (shown as their step), the verdict (the Explore result), the stage 1 checkpoint (progress within Explore) and the first reading (a rollout check). A stage command runs the plan lines of its stage, then assembles the gate file, which ends on a recommendation for the named decider. The skill recommends; it never decides. This file holds what is common to all of them: how a stage is run to its gate, and how a gate is refreshed or reopened. The rules of each gate are in the file of its stage.
 
-| Stage | Command and rules | Gate | File written | Decision |
-|---|---|---|---|---|
-| 2 | [case.md](case.md) | Business case | gate-business-case.md | Pursue, reshape, park or stop |
-| 3 | [path.md](path.md) | Path | gate-offer-decision.md, sections 1 and 2 | Nothing new, build, buy, partner or a mix, with what is committed to it |
-| 4 | [offer.md](offer.md) | Offer | gate-offer-decision.md, sections 3 to 8 | Which offer, for whom, at what price or in which plan, through which route; tier frozen |
-| 5 | [readiness.md](readiness.md) | Go / no-go | gate-go-no-go.md | Go or no-go to market, with a review date if no-go |
-| 7 | [review.md](review.md) | Review | gate-growth-review.md | Scale, iterate, pivot, maintain or sunset |
+| Step shown | Stage | Command and rules | Gate (key) | File written (template) | Decision |
+|---|---|---|---|---|---|
+| 2 Make the case | 2 | `case`, [case.md](case.md) | Business case (`business_case`) | decision-business-case.md (gate-business-case) | Pursue, reshape, park or stop |
+| 3 Choose the path | 3 | `path`, [path.md](path.md) | Path (`path`) | decision-offer.md, sections 1 and 2 (gate-offer-decision) | Nothing new, build, buy, partner or a mix, with what is committed to it |
+| 4 Design the offer | 4 | `offer`, [offer.md](offer.md) | Offer (`offer`) | decision-offer.md, sections 3 to 8 (gate-offer-decision) | Which offer, for whom, at what price or in which plan, through which route; tier frozen; or not applicable |
+| 5 Prepare to launch | 5 | `prepare`, [readiness.md](readiness.md) | Go / no-go (`go_no_go`) | decision-go-no-go.md (gate-go-no-go) | Go or no-go to market, with a review date if no-go |
+| 6 Launch & learn | 7 | `learn`, [review.md](review.md) | Review (`review`) | decision-review.md (gate-growth-review) | Scale, iterate, pivot, maintain or sunset |
 
-Stages 1 and 6 end on a checkpoint and a first reading, with no gate: [problem.md](problem.md) and [entry.md](entry.md).
+Explore (stages 0 and 1) ends on the Explore result and the problem's reading, with no decision file: [triage.md](triage.md) and [problem.md](problem.md). Launch & learn holds the rollout checks too (stage 6, [entry.md](entry.md)), read in the go / no-go file.
 
-## The run-to-gate protocol
+**Files.** A decision file is written as `decision-<name>.md` above. A project that already holds a `gate-*.md` file (written before 4.0.0-beta.97) keeps it: it is read and refreshed under its name, never renamed or duplicated, and the index and `PROJECT.md` keep pointing to it; a `decision-*.md` file is created only where none of the two exists. The exchange carries the file's path as it is.
+
+**Depth follows the size of the bet** ([SKILL.md](../SKILL.md)): the same decision, never skipped, at the depth the stake calls for. A small change to an existing product: the business case in four lines (expected gain, known cost, alternative, stop condition) in section 1 of its file; the path in one line that still names reusing what exists and building nothing; the readiness as a release note and support told. The skill says which depth it used and why in one line, and the decider can ask for more.
+
+**Not applicable.** Only Design the offer may be not applicable, when nothing changes in what is sold (no price, plan, packaging, entitlement, audience or route changes). It is recorded, never skipped silently: the offer section of the decision file says "Not applicable" with the reason, who says so and the date; the decisions table of `PROJECT.md` marks the offer "not applicable"; the register gets a decision line with outcome left empty and the reason; the export writes it as a decision `kind` gate, `gate` offer, `outcome` null, `outcome_text` "Not applicable: <reason>", `by` and `date` filled ([exchange.md](exchange.md)). Who says so is the offer's decider; the skill proposes it, never records it alone. Any other step is never not applicable: a light depth is the answer to a small change.
+
+## The run-to-decision protocol
 
 1. **Load the project.** `PMM.md`, `PROJECT.md`, `plan.md`, the index, and the object profile of the project ([objects.md](objects.md)): it says what this gate weighs for this object, who decides, and the confidentiality rules to apply. First line in the format of `SKILL.md`, "Version check"; then the decision expected and the decider.
 2. **Check the gate before.** If an earlier stage of this project has a gate not yet decided, say so in one line. Interactive: ask once whether to proceed on its recommendation as a hypothesis. Batch: proceed, and mark this stage's deliverables "conditional on the <gate> decision". If the upstream recommendation is to stop, to park, or to reshape with a test to run first, do not run this stage; say why. This is the only rule for a stage run before its turn. An earlier stage the project does not cover is not a gate: its gaps, from the audit, are carried as hypotheses.
@@ -29,11 +35,11 @@ A batch runs steps 1 to 9 and stops there: it never writes step 10 (see [project
 
 **Sub-objects.** When `PROJECT.md` lists sub-objects (the object holds several decisions, [init.md](init.md), Step 3), the business case gate assesses each one on its own rows and ends on one recommendation per sub-object, then on the whole; the decider can pursue one and stop another. When two sub-objects rest on the same evidence, one row serves both. From the path gate on, the gates work on what was pursued, and the path can differ by part.
 
-## Refreshing a gate not yet decided
+## Refreshing a decision not yet taken
 
 A gate that is "ready for decision" or "awaiting inputs" has no decision yet: it still holds the skill's recommendation, so running the stage again refreshes it, in batch as in interactive mode. This is not a reopening. The gate file gets a dated line in its "Revisions" section: what the new run changed, which condition or recommendation moved, and from what to what. If the recommendation changes, its first line says so ("recommendation revised on <date>: was <x>, now <y>"), and the change goes first in "Questions for you". The status is set again by step 9. Reopening applies only to a gate already decided.
 
-## Reopening a gate
+## Reopening a decision
 
 A **decided** gate is reopened when work run after it, on the same decision, could change it: a `compare` on the options the gate settled, a `challenge` that finds a claim the gate rests on unsupported, new evidence that moves a condition from met to not met or the reverse.
 

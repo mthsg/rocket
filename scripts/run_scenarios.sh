@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Behaviour tests before a significant version.
 #
-#   bash scripts/run_scenarios.sh [s1 s2 s3 s4 ...]     default: s1 s2 s3 (add s4 when the exchange changes)
+#   bash scripts/run_scenarios.sh [s1 s2 ... s8]     default: s1 s2 s3 (add the others when their trigger applies)
 #   options: --install   install this commit's skill in ~/.claude/skills/rocket first (the old one is archived)
 #            --out <dir> default dist/scenarios-<version>
 #
@@ -54,7 +54,8 @@ for id in "${ids[@]}"; do
   [ -n "$file" ] || { echo "No scenario $id" >&2; exit 1; }
   name="$(basename "$file" .md)"; sout="$out/$name"; ws="$base/$name/ws"
   mkdir -p "$sout" "$ws"
-  if grep -q '^Fixture: project' "$file"; then cp -R "$scen_dir/fixture-project/." "$ws/"; fi
+  fixture="$(sed -n 's/^Fixture: \([a-z-]*\).*/\1/p' "$file" | head -1)"
+  if [ -n "$fixture" ] && [ -d "$scen_dir/fixture-$fixture" ]; then cp -R "$scen_dir/fixture-$fixture/." "$ws/"; fi
   (cd "$ws" && git init -q && git add -A && git -c user.email=t@t -c user.name=test commit -q --allow-empty -m fixture)
   sid="$(uuidgen | tr 'A-Z' 'a-z')"
   # Turns: each "## Turn n" section holds an optional ```setup block (shell, run in the workspace) and a ```prompt block.

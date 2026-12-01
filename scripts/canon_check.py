@@ -39,7 +39,11 @@ COPIES = {
     "exchange/exchange-migration.json": "reference/exchange-migration.json",
     "exchange/rocket-format4.schema.json": "reference/rocket-format4.schema.json",
     "exchange/format4-rules.json": "reference/format4-rules.json",
+    "method/steps.json": "reference/steps.json",
 }
+# The command that runs each visible step (the skill's choice; the method names the steps, not the commands).
+STEP_COMMANDS = {"explore": "explore", "case": "case", "path": "path", "offer": "offer", "prepare": "prepare",
+                 "launch_learn": "learn"}
 def block(name):
     return re.compile(rf"(<!-- @generated {name} -->\n)(.*?)(<!-- @end {name} -->)", re.S)
 
@@ -160,8 +164,18 @@ def render_stages():
     return "\n".join(rows) + "\n"
 
 
+def render_steps():
+    st = load(COPIES["method/steps.json"])
+    rows = ["| Step | The question | What it ends on | Inside it (stages) | Command |", "|---|---|---|---|---|"]
+    for s in st["steps"]:
+        stages = ", ".join(str(n) for n in s["stages"])
+        rows.append(f"| {s['number']} {s['name']['en']} | {plain(s['question']['en'])} | {plain(s['result']['en'])} | "
+                    f"{stages} | `{STEP_COMMANDS[s['key']]}` |")
+    return "\n".join(rows) + "\n"
+
+
 GENERATED = {
-    "SKILL.md": [("map", render_map), ("stages", render_stages)],
+    "SKILL.md": [("map", render_map), ("steps", render_steps), ("stages", render_stages)],
     "reference/journey.md": [("glance", render_glance), ("matrix", render_matrix)],
 }
 

@@ -1,8 +1,8 @@
 # Preliminary business case: [object]
 <!-- rocket:template gate-business-case -->
-<!-- Business case gate, stage 2 (`rocket case`). An opportunity check: is the opportunity worth pursuing? It describes the object only as far as the assessment needs (what, for whom, which existing offer it changes) and does not say how to sell, package, position or price it: a sentence that decides a price, a tier, a channel or commercial terms with a partner belongs to the offer, at stage 4. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). The page is written for the decider: the first section is readable on its own in two minutes. Rules: `reference/case.md`. Do not copy this comment into the deliverable. -->
+<!-- Make the case: the business case decision (step 2, stage 2, `rocket case`). Written to the project as `decision-business-case.md`. Depth follows the size of the bet: for a small change, section 1 and four lines (expected gain, known cost, alternative, stop condition) may be the whole file; never skipped. In the file, say decision, never gate. An opportunity check: is the opportunity worth pursuing? It describes the object only as far as the assessment needs (what, for whom, which existing offer it changes) and does not say how to sell, package, position or price it: a sentence that decides a price, a tier, a channel or commercial terms with a partner belongs to the offer, at stage 4. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). The page is written for the decider: the first section is readable on its own in two minutes. Rules: `reference/case.md`. Do not copy this comment into the deliverable. -->
 
-Project: · Decider: · Decision asked for by: · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the gate it depends on]
+Project: · Decider: · Decision asked for by: · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the decision it depends on]
 
 ## 1. For the decider
 
@@ -128,7 +128,7 @@ What this case could not see, each with the command or evidence that would close
 
 ## Revisions
 
-A dated line per revision: what changed, which condition or recommendation moved, from what to what. Refreshing a gate not yet decided, and reopening a decided one: `reference/gates.md`.
+A dated line per revision: what changed, which condition or recommendation moved, from what to what. Refreshing a decision not yet taken, and reopening one taken: `reference/gates.md`.
 
 ## Changes
 

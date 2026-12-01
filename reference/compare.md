@@ -21,7 +21,7 @@ A decision has more than one credible answer, a gate needs its options compared 
 
 ## After a gate on the same decision
 
-A compare run after a gate deliverable exists on the same decision (the offer gate's offer options, the business case gate's recommendation, a sub-object already recommended) says so in its first lines. If the gate is not yet decided, the comparison is an input to its next refresh ([gates.md](gates.md), "Refreshing a gate not yet decided"). If the gate is decided, it reopens it ([gates.md](gates.md), "Reopening a gate"):
+A compare run after a gate deliverable exists on the same decision (the offer gate's offer options, the business case gate's recommendation, a sub-object already recommended) says so in its first lines. If the gate is not yet decided, the comparison is an input to its next refresh ([gates.md](gates.md), "Refreshing a decision not yet taken"). If the gate is decided, it reopens it ([gates.md](gates.md), "Reopening a decision"):
 
 - interactive: the gate file gets a dated revision with what the comparison found and the revised recommendation; the gate status becomes "reopened";
 - batch: the gap between the gate and the comparison is noted in the gate file as "pending review by the decider", and the gate's recommendation, status and decision record are never changed by the batch.

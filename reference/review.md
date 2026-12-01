@@ -1,6 +1,6 @@
 # review: stage 7, the review and its gate
 
-`rocket review` runs stage 7 and assembles [gate-growth-review.md](../templates/gate-growth-review.md). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+`rocket learn` (earlier `rocket review`), once the rollout is read, runs the review of Launch & learn (step 6, stage 7) and assembles `decision-review.md`, from [gate-growth-review.md](../templates/gate-growth-review.md) (a project that holds `gate-growth-review.md` keeps it). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 

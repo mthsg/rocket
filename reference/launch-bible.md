@@ -126,7 +126,7 @@ Day 0 runs from a runbook written and rehearsed the day before, hour by hour, ea
 
 ## Launch review
 
-The review at the dates set in the brief is the review gate ([review.md](review.md), template `gate-growth-review.md`): adoption against threshold, message gaps, field feedback, questions the Feature Bible did not answer, and a scale, iterate, pivot, maintain or sunset recommendation. It feeds the message reference, the roadmap and, if what follows is structural, a decision note.
+The review at the dates set in the brief is the review decision ([review.md](review.md), file `decision-review.md`): adoption against threshold, message gaps, field feedback, questions the Feature Bible did not answer, and a scale, iterate, pivot, maintain or sunset recommendation. It feeds the message reference, the roadmap and, if what follows is structural, a decision note.
 
 ## Production plan
 

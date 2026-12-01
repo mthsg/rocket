@@ -1,7 +1,7 @@
 # Field read and battlecards: [project or segment]
 <!-- rocket:template battlecard -->
 
-Starting tool of 02 Get Ready for a Fight (`rocket compete`). Part 1, the field read, serves the business case gate. Part 2, the battlecards, is sales enablement. At readiness (`launch`), the project records which cards are needed: the alternative, where it breaks, proof on hand, questions, objections to answer, what never to say, owner, due day. On request, `produce` drafts complete cards, standalone or for a named project, at any stage; a card stays a draft until Sales enablement approves it. Label each answer fact (source), hypothesis or opinion; battlecard answers carry field-tested, to test or opinion.
+Starting tool of 02 Get Ready for a Fight (`rocket compete`). Part 1, the field read, serves the business case decision. Part 2, the battlecards, is sales enablement. At readiness (`launch`), the project records which cards are needed: the alternative, where it breaks, proof on hand, questions, objections to answer, what never to say, owner, due day. On request, `produce` drafts complete cards, standalone or for a named project, at any stage; a card stays a draft until Sales enablement approves it. Label each answer fact (source), hypothesis or opinion; battlecard answers carry field-tested, to test or opinion.
 
 - Version, date, content owner:
 - Sources (win/loss, calls, CRM, reviews, teardown):
@@ -46,7 +46,7 @@ The promise the main rival cannot make without hurting itself, and what we would
 | What it says about the opportunity | | |
 
 - What the current way costs the buyer (process, hours, loaded cost, what it lets slip), in the buyer's numbers, with source:
-- Is the status quo strong and free to the buyer? If so, a fit problem for the gate, not a messaging problem.
+- Is the status quo strong and free to the buyer? If so, a fit problem for the business case decision, not a messaging problem.
 
 # Part 2. Battlecards (needed at readiness; drafts on request, approved by Sales enablement)
 

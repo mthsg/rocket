@@ -37,6 +37,6 @@ The question asked of whoever brought the idea and whoever owns the roadmap. The
 
 ## Versions
 
-One dated line per version: what changed, from what to what, and why (an answer above, the stage 1 checkpoint, the stage 2 gate). Revised, never rewritten from zero.
+One dated line per version: what changed, from what to what, and why (an answer above, the end of Explore, the business case decision). Revised, never rewritten from zero.
 
 - v1 · date · first draft

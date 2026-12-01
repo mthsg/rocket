@@ -1,26 +1,26 @@
 {
- "canon": "rocket-method (the method's canon)",
- "canon_version": "2.3.4",
+ "canon": "rocket-method (the method's source)",
+ "canon_version": "2.4.0",
  "files": [
   {
    "file": "method/journey-matrix.json",
-   "sha256": "d69eb02e9d1cd1164d145b888d9c5d5aa485e4f8e6baf22106f74cdf18dc234a"
+   "sha256": "a29316051429a6edc9696ebefafff020ccbf31bc4055a4589241217887973e82"
   },
   {
    "file": "method/disciplines.json",
-   "sha256": "28da95222af2b190b6dac4e1b2f8235c34ca0594ce4c98a90f54133dae31250c"
+   "sha256": "1cd306a1f5b43c91030f6f3bb416b464cc380bf87d4d88d127df42c4b4e72dfb"
   },
   {
    "file": "method/convictions.json",
-   "sha256": "52db092344c9df1ce31d89da37048b73fe95dd47ece7b74a7cbc70fe6ea7eca9"
+   "sha256": "53070c7d27fb6c63d3647aa650d9c8e79a46bd0bd69e8313d403d1e73774c019"
   },
   {
    "file": "method/scales.json",
-   "sha256": "4a0aab38271c201066486f37e1a5ecc2dfa54e788758916fb5874ffbf4ae16a4"
+   "sha256": "505a79cc729dd07ecdc8a3ddbe46229735e9ce4d6991c4aab7341d198e68d017"
   },
   {
    "file": "method/legacy-map.json",
-   "sha256": "8175e81e20cc148922ebe76e4bcc469bf1b807b4b64ca4c48716a719fd560362"
+   "sha256": "125f3900f3d966baa20d02b9b3492d6b39e1833a619565862899c7837f7b02ad"
   },
   {
    "file": "exchange/rocket-project.schema.json",
@@ -41,6 +41,10 @@
   {
    "file": "exchange/format4-rules.json",
    "sha256": "85014eb86e63553f8da047837859a8ea922433277c9bca40927e74a6d0f04cbf"
+  },
+  {
+   "file": "method/steps.json",
+   "sha256": "1c255bab8ac7d3bde351ab824db210f4298b0051ea5d300453dcdfbbc38c4e09"
   }
  ]
 }

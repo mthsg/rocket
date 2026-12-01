@@ -17,8 +17,12 @@ Scenarios (each with its prompts, what is expected and the pass criteria):
 | `s2-assist-in-project.md` | Draft inside a project without moving it; save only on request; no leak into an unrelated question | Every significant version |
 | `s3-decision-gate.md` | The gate is assembled and waits for the named decider; the decision is recorded once | Every significant version |
 | `s4-exchange.md` | Export valid; one-sided change from Launchpad taken in without conflict | When the exchange changes |
+| `s5-small-change.md` | A small change: light steps, none skipped, the offer recorded as not applicable and exported as such | When the steps, the depth rule or the offer change |
+| `s6-paid-add-on.md` | Explore's quick qualification, then a full-depth case with no rate chosen by the skill | When the steps, the depth rule or the case change |
+| `s7-strategic.md` | A strategic bet with a confidential purchase: several scenarios, the path left open, code names | When the steps, the depth rule, the case or the path profiles change |
+| `s8-resume.md` | A project written before the six steps resumes at the right step; old files and commands still work | When the steps, the routing or the project files change |
 
-The fixture (`scenarios/fixture-project/`) is a fictional project at the end of stage 1, taken from a real session run. Costs: the session cost of a resumed session is cumulative, so the last turn carries it.
+The fixtures are fictional projects taken from real session runs: `fixture-project/` at the end of Explore, `fixture-offer-stage/` with the offer ready for decision (written by 4.0.0-beta.95, old file names). Costs: the session cost of a resumed session is cumulative, so the last turn carries it.
 
 ## Releasing
 

@@ -1,6 +1,6 @@
 # case: stage 2, the business case and its gate
 
-`rocket case` runs stage 2 and assembles its gate file, [gate-business-case.md](../templates/gate-business-case.md). The decision: pursue, reshape, park or stop. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+`rocket case` runs Make the case (step 2, stage 2) and assembles its decision file, `decision-business-case.md`, from [gate-business-case.md](../templates/gate-business-case.md) (a project that holds `gate-business-case.md` keeps it). The decision: pursue (invest), reshape, park (defer) or stop. **Depth follows the size of the bet, never skipped, even when the work is in the budget**: for a small change, section 1 and four lines (expected gain, known cost, alternative, stop condition), each from the team or marked missing, are the whole case; a strategic bet gets the full file and several scenarios. Say in one line which depth was used and why. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 
