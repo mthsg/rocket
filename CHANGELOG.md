@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-beta.97
+## 4.0.0-beta.98
 
 The first public version of rocket 4.0. What changed from 3.x:
 
