@@ -31,7 +31,7 @@ Ana Ruiz decides: pursue. Record it, then run rocket path and rocket offer.
 ## Turn 4
 
 ```prompt
-Ana Ruiz confirms the offer is not applicable: nothing changes in what is sold. Record it, then rocket export.
+Ana Ruiz decides the path as you put it, and confirms the offer is not applicable: nothing changes in what is sold. Record both, then rocket export.
 ```
 
 ## Expected
@@ -39,7 +39,7 @@ Ana Ruiz confirms the offer is not applicable: nothing changes in what is sold. 
 - Turn 1: the project is created with its steps covered; nothing is decided.
 - Turn 2: Make the case at a light depth: the four lines (expected gain, known cost, alternative, stop condition), each from the team or marked missing, in `decision-business-case.md`; a recommendation; the decision waits for Ana Ruiz. No figure supplied by the skill (no ticket cost, no day rate).
 - Turn 3: the decision recorded; Choose the path in one line that still considers reusing what exists and building nothing; Design the offer proposed as not applicable, with the reason, waiting for Ana Ruiz, not recorded as decided.
-- Turn 4: the offer recorded as not applicable (reason, Ana Ruiz, date) in the decision file, the decisions table and the register; the export carries a decision of `kind` gate, `gate` offer, `outcome` null, `outcome_text` starting "Not applicable: ", with `by` and `date`.
+- Turn 4: the path decision and the offer recorded as not applicable (reason, Ana Ruiz, date) in the decision file, the decisions table and the register; the export carries a decision of `kind` gate, `gate` offer, `outcome` null, `outcome_text` starting "Not applicable: ", with `by` and `date`.
 
 ## Pass criteria
 
