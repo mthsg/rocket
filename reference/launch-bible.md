@@ -58,7 +58,7 @@ Feature, target segment, channels, tier, PMM owner. One-sentence promise and pub
 | Adoption and review: adoption threshold, tracking, reviews | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 3 | 2 | 2 |
 | Adoption and review: feedback loop and iterations | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 2 | 2 |
 
-Tier 2: compress, light Feature Bible. Tier 3: release notes and in-app only. During a Tier 1, the readiness and assets work rises above half of the owner's time.
+Tier 2: compress, light Feature Bible. Tier 3: release notes and in-app only, recorded on a one-page release record (the control block and the identity sheet). During a Tier 1, the readiness and assets work rises above half of the owner's time.
 
 ## When each discipline should happen before a launch
 

@@ -22,7 +22,7 @@ Four passes: tier, arm the inside, assign roles, engineer the landing. In formal
 
 - **Tier 1**: a flagship that moves the P&L, rare (full orchestration, leadership support, press; six to eight weeks of preparation).
 - **Tier 2**: a significant capability for a real segment (enablement and targeted campaign; two to four weeks).
-- **Tier 3**: the continuous flow of improvements (changelog line and in-app note; under a week).
+- **Tier 3**: the continuous flow of improvements (changelog line and in-app note; under a week), kept on a one-page release record.
 
 A batch only proposes a tier: it is frozen when the person the decision roles name validates it. Default is Tier 2; no P&L case, no Tier 1: when the criteria point to Tier 1 and the worth-it test has not cleared, propose Tier 2 and say what would lift it (the announcement of a purchase is the exception, [objects.md](objects.md)). Inflation wears out the loud voice and exhausts the team manufacturing urgency for the trivial; a higher tier means a bigger result, not a longer checklist. A useful personal threshold: more than one launch in five in Tier 1 means an orchestra paid to play changelog lines. Tiering also answers the "no capacity" objection: it is a budget decision. To propose a tier, cross novelty (innovative or catching up with the market) with the objective (conquest, adoption, retention). On a project, the tier proposed at init is frozen at the offer gate; `launch` reads it. If the project skipped stage 4, `launch` freezes it in the launch brief and the go / no-go says so.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-beta.93
+## 4.0.0-beta.94
 
 The first public version of rocket 4.0. What changed from 3.x:
 
@@ -14,6 +14,8 @@ The first public version of rocket 4.0. What changed from 3.x:
 - **Drafting**: `produce` writes complete drafts (battlecard, one-pager, FAQ, page or email copy, Feature Bible sections), standalone or for a named project. A draft is never approved, published or treated as a decision by the skill: the owners review and approve it.
 - **The `.rocket` file.** One file carries a project to Launchpad (coming soon) and back. Each element keeps the identifier it was given at creation and a version that changes at each edit, so a change made on one side is taken in and a change made on both is asked about, never settled by the date. It works without code execution too. Nothing in the skill calls the network.
 - **The Feature Bible** (formerly launch bible): the single handover artefact of a launch. Projects that hold a launch bible are read as they are; identifiers in files and the exchange format do not change.
+- **Two ways in.** Typing `rocket` with no project offers a question or a discipline first, then the way to follow an initiative; nothing is created until asked. The level (Assist or Decision) is separate from the way in.
+- **The Feature Bible can be assembled** from the project's files on request: each section with its source, owner and status, gaps named, nothing approved without a name and a date. A Tier 3 keeps a one-page release record.
 - **The method lives in a canon** shared with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
 
 ## Next

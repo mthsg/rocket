@@ -7,6 +7,7 @@ Definitions in the sense of the rocket.pm method.
 - **Anti-customer**: the segment you explicitly choose not to serve.
 - **Anti-scope (public)**: what the version does not do, written and shared to avoid over-promising.
 - **Benefit Ladder**: rocket.pm ladder from features to product, client, emotional and transformational benefits; climb to build the message, climb down to prove it.
+- **Release record**: the one-page record of a Tier 3 launch: the Feature Bible's control block and identity sheet, with the release note and the in-app note linked.
 - **Feature Bible (formerly launch bible)**: the single handover artefact of a launch, from which every team adapts, and the single source of truth on what is sold, to whom, at what terms and how it is measured, kept alive after D0. The skill writes its structure (control block, sections, owners, due days, decisions log); the teams own its content and approve it; the skill drafts a section on request. See `launch-bible.md`.
 - **Buying table**: every seat that can kill a deal (champion, economic buyer, blocker, user, absent decider, external prescriber), with its job and its fear.
 - **Business case (preliminary)**: the file of the business case gate, at stage 2; an opportunity check (market there, worth it, fit with target customers, constraints compatible) ending on pursue, reshape, park or stop. It does not say how to sell, package or price.

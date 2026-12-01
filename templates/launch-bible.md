@@ -1,4 +1,4 @@
-# Feature Bible structure: [object], version [n]
+# Feature Bible: [object], version [n]
 <!-- rocket:template launch-bible -->
 
 The structure of the single handover artefact of a launch (`rocket launch`). The skill writes this structure: which sections, who owns each, by which day relative to D0, built from which framing document. The owners own the content and approve it; on request the skill drafts a section for them, never approved by being drafted. Execution teams adapt from the Feature Bible, never from a conversation; what is not in the Feature Bible is not in the message. One link, pinned where the teams work, no copies. Versioned: any change to the message, the offer or the scope is a new version, logged below with who approved it and the teams that must act. After D0 the Feature Bible stays alive: it is reviewed each month until the project closes. Standard: `reference/launch-bible.md`.
@@ -22,9 +22,9 @@ Framing, filled by the skill from the gate files; nothing here is new content.
 
 ## Sections
 
-By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Feature Bible (the control block and sections 1, 2, 4, 7, 8, 10, 14 and 19); a Tier 3 has no Feature Bible. Delete the rows the tier does not keep.
+By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Feature Bible (the control block and sections 1, 2, 4, 7, 8, 10, 14 and 19); a Tier 3 keeps a one-page release record (the control block and section 1, with the release note and the in-app note linked), not the sections. Delete the rows the tier does not keep. A section's status says how far its content went (not started, drafting, validated by its owner); the version status above says whether the whole is a draft, validated, approved or live. A section the skill drafted is "drafting" until its owner validates it.
 
-| # | Section | What it must hold (one line) | Built from | Owner | Due (relative to D0) | Status (not started, drafting, validated) | Last updated | Link |
+| # | Section | What it must hold (one line) | Built from | Owner | Due (relative to D0) | Status (not started, drafting, validated; to refresh or gap when assembled) | Last updated | Link |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Identity sheet | Displayed name, descriptions in 25, 50 and 100 words, segment, channels, tier, version, date, PMM owner | Launch brief, positioning brief | | | | | |
 | 2 | Promise and positioning | For whom, against what, what only we bring, one promise; the launch narrative in order: change in the world, problem in the customer's words, old way, new way, product, proof, call to action by audience | Positioning brief, messaging house, offer gate | | | | | |
@@ -49,7 +49,7 @@ By tier: a Tier 1 keeps every section that applies; a Tier 2 keeps a light Featu
 | 21 | Blind spots and hypotheses to validate | What the launch still does not know | Gate deliverables | | | | | |
 | 22 | Sources and systems of record | Every source used; where each changing figure lives (finance model, analytics, CRM, billing, roadmap, knowledge base, support tool) | All deliverables | | | | | |
 
-The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the gate files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, owned by their owners, who write it or ask the skill for a draft to review; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: release notes and in-app only, no Feature Bible. Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
+The control block and the reading by team are framing: the skill fills them here. For sections 10 (the anti-scope part), 19 and 21 the framing already exists in the launch brief and the gate files: the skill puts their link in the Link column and copies nothing. For section 20 the "what it must hold" cell is the list of what must be defined. The others are content, owned by their owners, who write it or ask the skill for a draft to review; section 5 belongs to the revenue owner, and the skill never writes a price, a discount or a term into it. Tier 2: sections 1, 2, 4, 7, 8, 10, 14 and 19 at least, plus 5 and 17 when the offer or the bill changes. Tier 3: the one-page release record (the control block and section 1, with the release note and the in-app note linked). Sections with no owner, or due after the go / no-go, are flagged in the go / no-go.
 
 ## Reading by team
 
@@ -84,3 +84,7 @@ Held by the Feature Bible owner until the project closes. It reads the measures 
 | Date | What was read | What changes in the Feature Bible (version) | Sent to the review |
 |---|---|---|---|
 | | | | |
+
+## Gaps
+
+When the Feature Bible is assembled: each section missing a source, an owner or a due day, or to refresh, with who supplies it and by when.
