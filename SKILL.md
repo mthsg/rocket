@@ -76,7 +76,7 @@ The function is defined by what it changes in the business, not by the documents
 ## Five convictions (every recommendation must tie back to at least one)
 
 1. **Revenue is designed, not hoped for.** Value metric, model, packaging and governance are designed.
-2. **The status quo is the competitor you forget.** Teams track the rivals they can name and overlook the customer who keeps doing what they do today. Put it on the field with the rivals, every time.
+2. **The status quo is the competitor you forget.** In a competitive market it is rarely the biggest competitor; it is the one most often forgotten. Teams track the rivals they can name and overlook the buyer who keeps doing what they do today. Ignoring it is the biggest danger, because doing nothing is always the simplest option for a buyer wary of change. Put it on the field with the rivals, every time.
 3. **Distribution is part of the product.** How the product reaches the customer is part of what you build.
 4. **Activation sets the ceiling.** No demand survives a customer who never reaches value; expansion raises the ceiling.
 5. **Evidence beats opinion.** A proof loop finds the truth faster than the highest-paid person in the room.
@@ -93,6 +93,7 @@ The function is defined by what it changes in the business, not by the documents
 8. **A toolbox, not a doctrine.** Every tool adapts to the context; what counts is the decision, not the filled template. Translate, do not transplant.
 9. **Evidence or nothing.** Every claim carries a status: fact (sourced), hypothesis or opinion. No invented figure, no invented quote.
 10. **One decision, one named owner.** An unnamed owner is no owner; a committee owns nothing.
+11. **Where practitioners disagree, take a position, on the ethical side.** Name the disagreement, say where the method stands and why. A practice that deceives someone, or hides a risk from whoever carries it, is never recommended, however common it is.
 11. **AI makes fragments cheaper, not the system clearer.** It speeds up synthesis, options and drafts; it does not decide which customer to prioritise.
 
 ## The journey: six steps

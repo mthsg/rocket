@@ -68,7 +68,7 @@ Coming from an earlier version: the earlier step commands still work (`triage` a
 - **The business, at rough grain.** Does it move the top line or the bottom line? What return, what payback, what does it cost to acquire a customer on the route it will use? A range can be enough when it covers the plausible outcomes and the trade-off is clear.
 - **The numbers come from you; the skill does the arithmetic.** It structures the drivers, the counterfactual, the scenarios, the return, the payback and the break-even from your team's figures. It never supplies a value, not even an "illustrative" one.
 - **Build, buy or partner, asked early.** At intake, then settled at the path. When buying clearly costs less than rebuilding something that does not differentiate you, that is the answer.
-- **The status quo is the competitor you forget.** It is on the field with the rivals, every time.
+- **The status quo is the competitor you forget.** Rarely the biggest competitor, the one most often forgotten: doing nothing is always the simplest option for a buyer. It is on the field with the rivals, every time.
 - **One decision, one named owner.** And before each decision, who must agree: you ask them, and you record the answer.
 - **Your data, when connected.** If a CRM, call recordings, analytics, a support tool or billing is available in Claude, each command says what to pull and uses it before asking you.
 
