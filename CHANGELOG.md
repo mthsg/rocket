@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-beta.101
+
+- Method 2.5.1. Conviction 2 now says why the status quo matters: rarely the biggest competitor, the one most often forgotten, and ignoring it is the biggest danger because doing nothing is the simplest option for a buyer (SKILL.md, README).
+- New position 11: where practitioners disagree, Rocket takes a position, on the ethical side.
+- Competitive intelligence comes from public or fairly obtained sources only, under your real name and company; information that needs deception stays a gap (reference/compete.md).
+
 ## 4.0.0-beta.100
 
 - The list of methods the journey was checked against now names Working Backwards and stage-gate approval by function only (README, SKILL.md, reference/sources.md). No change to the method or to how Rocket works.

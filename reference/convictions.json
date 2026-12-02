@@ -1,7 +1,7 @@
 {
  "format": "rocket-convictions",
  "format_version": 2,
- "canon_version": "2.5.0",
+ "canon_version": "2.5.1",
  "status": "Point of view of rocket.pm (site, skill). The convictions do not structure the book. Order and wording follow the site in production.",
  "thesis": "Building products is an investment activity.",
  "question": "What would have to be true for this to be worth building?",
@@ -15,7 +15,7 @@
   {
    "number": 2,
    "title": "The status quo is the competitor you forget.",
-   "note": "Rewritten 2026-11-11. Never 'the biggest competitor': the status quo is one alternative on the field, not the main enemy."
+   "note": "Rewritten 2026-12-03 (Mathieu). In a competitive market the status quo is rarely the biggest competitor; it is the one most often forgotten. Ignoring it is the biggest danger, because doing nothing is always the simplest option for a buyer wary of change. It goes on the field with the rivals, every time."
   },
   {
    "number": 3,

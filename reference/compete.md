@@ -73,7 +73,9 @@ Quick CRM audit on the last ten losses: express closures, most losses attributed
 
 ## Cover everything
 
-Competitive intelligence goes far beyond a rival's homepage. Walk this list for each alternative kept on the field, in the order of the ranking in step 1; each line is covered, not applicable (say why), or a gap. Rows run from the most direct evidence of who you lose to down to the slower signals. Archive every item with its date and source: a reading is a comparison over time.
+Competitive intelligence goes far beyond a rival's homepage, and it stays fair. Public sources, or sources obtained fairly, and nothing else: no false identity and no deception. Do not pose as a prospect, a candidate or a student, do not make pretext calls, do not ask a new hire or a partner for a former employer's or a client's confidential material. A trial, a demo or a mystery-shopper approach is done under your real name and your real company. Information that can only be had by deceiving someone stays a gap, written as such. Practitioners disagree on this; the method does not.
+
+Walk this list for each alternative kept on the field, in the order of the ranking in step 1; each line is covered, not applicable (say why), or a gap. Rows run from the most direct evidence of who you lose to down to the slower signals. Archive every item with its date and source: a reading is a comparison over time.
 
 | Input or signal | What to look at | What it reveals | Cadence |
 |---|---|---|---|
@@ -83,7 +85,7 @@ Competitive intelligence goes far beyond a rival's homepage. Walk this list for 
 | Pricing and packaging, and their history | Tiers, value metric, limits, free plan, add-ons, annual discount, "contact sales" thresholds; archived versions | Price moves, upmarket or downmarket shifts, where their value metric stops tracking value | Monthly, and at each change |
 | Website and messaging over time | Homepage, product and solution pages, category words, hero promise, customer logos; archived versions in a web archive, compared side by side | Shifts in target segment, category, promise; who they now want to win | Monthly, and a diff at each visible change |
 | Changelog, release notes, docs, API | Release pace, what actually shipped against what was announced, API reference and limits, integrations depth, deprecations | Real product bets and speed, the gap between claims and product | Monthly |
-| Hands-on trial | Sign up, onboard, hit the limits, read the upgrade prompts and the emails that follow | Time to value, friction, the real upgrade path | Twice a year, and at each major release |
+| Hands-on trial | Sign up under your real name and company, onboard, hit the limits, read the upgrade prompts and the emails that follow | Time to value, friction, the real upgrade path | Twice a year, and at each major release |
 | Reviews | Software marketplaces and review sites, app stores; rating trends, recurring complaints, reviewer role and company size, vendor replies | Switching reasons, segments that love or leave them, weaknesses users name in their own words | Quarterly |
 | Customer base | Logo pages, case studies, review profiles, public references | The segments they actually win, not the ones they claim | Quarterly |
 | Job postings | Roles, seniority, locations, teams, the tools and segments named in each ad | Strategy before it is announced: a new segment (enterprise sellers), a new geography, a product bet (specialist engineers), partnerships, CS scaling or cuts | Monthly |
