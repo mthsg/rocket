@@ -30,9 +30,11 @@ Exercise: divide what your ten largest accounts pay by their volume of the value
 
 ### 2. The model
 
-It must fit the value metric and the buyer. Choice rule: usage for infrastructure and APIs; seat, for now, for collaboration; outcome if the result is measurable and attributable; hybrid (committed base for predictability, metered part for expansion) by default; never copy the model of a company whose value metric differs. State the floor if usage drops to zero and the gain when the customer doubles.
+Name who can change the price, approve exceptions and provide the data to measure the result when a decision depends on them. State any missing authority as a condition of the recommendation. The model must fit the value metric and the buyer. Choice rule: usage for infrastructure and APIs; seat, for now, for collaboration; outcome if the result is measurable and attributable; hybrid (committed base for predictability, metered part for expansion) by default; never copy the model of a company whose value metric differs. State the floor if usage drops to zero and the gain when the customer doubles.
 
 Two warnings: a transaction commission is exposed to compression (you end up handing scale economies back to the customer) and, with no flow beneath the software, does not allow free; outcome pricing requires defining exactly what counts as a delivered outcome, or it profits from ambiguity (attribution, measurement window, under-reporting, vendor exposure: a base plus a bonus limits the risk). Usage needs guardrails (caps, alerts before the invoice, floor). With AI, measure inference cost per customer from day one and never absorb unlimited usage in a fixed seat. Facing a buyer who refuses usage (conservative procurement, finance forecasting on the contract), hybrid is the first answer; the second is an annual indexation clause, easier to obtain at signature than afterwards.
+
+In Assist, when choosing how to package one feature, give the provisional recommendation first. Contrast the requested options and any materially different higher-tier option in one line each, stating when it would win. Close with only the decisive inputs, at most three direct questions.
 
 Then the way in, which the model alone does not settle:
 

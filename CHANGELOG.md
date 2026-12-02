@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.0-beta.99
+
+- Run a light initiative through all six questions using its existing decision records. State the evidence needed for larger commitments and revisit depth when exposure changes.
+- Name the people who can move the commercial lever and commit resources. At review, distinguish activity, behaviour and business impact.
+
 ## 4.0.0-beta.98
 
 The first public version of rocket 4.0. What changed from 3.x:
@@ -17,7 +22,7 @@ The first public version of rocket 4.0. What changed from 3.x:
 - **Two ways in.** Typing `rocket` with no project offers a question or a discipline first, then the way to follow an initiative; nothing is created until asked. The level (Assist or Decision) is separate from the way in.
 - **The Feature Bible can be assembled** from the project's files on request: each section with its source, owner and status, gaps named, nothing approved without a name and a date. A Tier 3 keeps a one-page release record.
 - **Tested in real Claude Code sessions** on three fictional cases, end to end: the Feature Bible gets a new version the day a decision changes what is sold, keeps its previous version, and is approved or live only when every section is validated; payback shown in both readings when retention is unknown; no sample size or rate proposed without a source; a restricted export keeps its confidentiality line true. Expanding or scaling a launch also makes a new version, a maintain adds a dated line, and a version goes live on D0; payback in both readings at the case and the review too. A draft inside a project is returned whole and saved only on request, with no unsourced claim in the copy.
-- **The method lives in a canon** shared with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
+- **The method is shared** with Launchpad and the site; the skill keeps checked copies and refuses to build when they drift.
 
 ## Next
 

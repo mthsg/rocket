@@ -58,6 +58,8 @@ Retention value (accounts saved × their remaining contribution) stays on its ow
 
 ### 3. Make the requester a co-investor
 
+For each material gain, name who controls the lever and who can commit the budget or capacity. Record the commitment or the condition that still awaits confirmation.
+
 For each request: "what will you invest to make this succeed?". Small bets (cognitive currency): discovery, framing the real need, help on pricing, evidence rather than opinion, access to customers ("if you cannot give me access, how can you promise these leads?"). Big bets (operational currency): owning enablement, stepping in at launch, being the named champion, committing to a pipeline or adoption number. In product-led companies nobody has field time: currencies become committed marketing budget, a friction ceiling accepted outside Product, an activation or expansion number owned.
 
 Give your share first: Product commits to engineering time counted in return rather than output, profitability rather than volume, performance reported after release whether flattering or not, and the amplification that carries the thing to market. Capital on one side of a table is not a table. It is a toll booth with good manners. The requester's willingness to invest is the fastest signal of their conviction, never of market demand. A co-investor who only hears from you at funding time is a donor. Prefer an iterative pitch to a big business case; take a business case apart in two steps (is it in an investment zone of the strategy? then a financial adviser's reading: haircut, worst case).

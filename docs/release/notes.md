@@ -1,15 +1,15 @@
-## 4.0.0-beta.98
+## 4.0.0-beta.99
 
-Plainer words everywhere after the move to six steps: in replies, in new file lines and in the export summary.
+Run the six steps of the Rocket method at a depth that fits the decision.
 
-**What's new**
-- Replies and every new line written in a project say step and decision, never the earlier internal words ("review gate", "stage 1 deliverables"); the export summary counts decisions, progress lines and questions, not the format's type names.
-- A decision's status is updated in its place in the project file, never added as a second line beside the old one.
-- The first time a decision file is written, every pointer to it takes its new name, so the plan and the decisions table agree.
-- The reply says which depth the business case was made at, and why.
-- In a confidential project, replies use the code name too, never the real name.
+- Light initiatives use the project and decision records already in place. Initialisation records the scope. It opens each decision file when that work is requested.
+- Larger commitments call for stronger evidence, a comparison with alternatives and a named person who can commit the resources.
+- At review, distinguish activity, customer behaviour and business impact. Separate the value of keeping the current offer from the case for the next investment.
+- Import a `.rocket` file from Launchpad to take in the changes. Ask for an audit when you want the evidence and plan reviewed. Rocket preserves received named decisions and their links through re-export.
+- Existing projects resume at their current step and retain the labels and file names already in use.
 
-**Install on Claude.ai:** download `rocket.zip` below, then upload it as a skill (see the README).
-**Install in Claude Code:** `git -C ~/.claude/skills/rocket pull`, or clone the repository.
+**Claude.ai or the Claude app.** Download `rocket.zip` from Assets and upload it under Settings → Capabilities → Skills.
+
+**Claude Code.** Run `git -C ~/.claude/skills/rocket pull`, then start a new session. For a first installation, follow the README.
 
 Apache 2.0.

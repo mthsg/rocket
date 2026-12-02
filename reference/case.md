@@ -23,6 +23,8 @@
 
 ## The gate: the preliminary business case
 
+For each lever essential to the expected gain, name who can act on it and who can commit the budget, capacity or commercial authority. One line is enough for a light bet. For a larger commitment, say who confirmed the lever and leave the recommendation conditional when a required commitment is missing.
+
 Before any sizing, the problem must be established: that is the checkpoint of stage 1 ([problem.md](problem.md)). With no checkpoint written, read it first.
 
 An opportunity check. It establishes whether the opportunity is worth pursuing, before anyone designs how to sell it. It does **not** say how to sell, package, position or price the object: that is the offer's work, at stage 4. From `invest` it takes two questions only, what the decider would invest and what the same means would deliver otherwise; the investment line (underwriting sentence, co-investor, tranche, stop threshold) is written at the path gate.

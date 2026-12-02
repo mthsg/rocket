@@ -5,8 +5,8 @@ How a version is tested and released: this folder, `scripts/run_scenarios.sh`, `
 ## Before a significant version: behaviour tests
 
 1. Commit the version on its branch (SKILL.md `metadata.version`, README "This is version", CHANGELOG first heading, `docs/release/notes.md`).
-2. `bash scripts/run_scenarios.sh --install` runs S1 to S3; add `s4` when the exchange format, `reference/exchange.md` or the project files' schema change (`bash scripts/run_scenarios.sh --install s1 s2 s3 s4`).
-3. Read `dist/scenarios-<version>/report.md`: one verdict per scenario from a separate judging session, with evidence per criterion. Read the replies themselves for any FAIL before acting on it: the judge can be wrong both ways.
+2. `bash scripts/run_scenarios.sh --install` runs S1 to S3; run S5 to S8 when step depth or navigation changes, and add `s4` when the exchange format, `reference/exchange.md` or the project files' schema change (`bash scripts/run_scenarios.sh --install s1 s2 s3 s4`).
+3. To test local changes with a project-scoped skill, run `bash scripts/run_scenarios.sh --working-tree s1 s2 s3 s4 s5 s6 s7 s8` from the repository after signing in with `claude auth login`. Read `dist/scenarios-<version>/report.md`: one verdict per scenario from a separate judging session, with evidence per criterion. Read the replies themselves for any FAIL before acting on it: the judge can be wrong both ways.
 4. A FAIL on a criterion is fixed before release, or written down as a known gap in the report to the publisher.
 
 Scenarios (each with its prompts, what is expected and the pass criteria):
