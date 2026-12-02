@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.0-beta.100
+
+- The list of methods the journey was checked against now names Working Backwards and stage-gate approval by function only (README, SKILL.md, reference/sources.md). No change to the method or to how Rocket works.
+
 ## 4.0.0-beta.99
 
 - Run a light initiative through all six questions using its existing decision records. State the evidence needed for larger commitments and revisit depth when exposure changes.
