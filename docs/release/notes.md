@@ -1,8 +1,10 @@
-## 4.0.0-beta.100
+## 4.0.0-beta.101
 
-A documentation update. The method and the way Rocket works do not change.
+Rocket follows method 2.5.1.
 
-- The methods the journey was checked against are now Working Backwards and stage-gate approval by function, in the README, SKILL.md and reference/sources.md.
+- The status quo is rarely the biggest competitor, but it is the one most often forgotten. Ignoring it is the biggest danger, because doing nothing is the simplest option for a buyer.
+- Where practitioners disagree, Rocket takes a position, on the ethical side.
+- Competitive intelligence uses public or fairly obtained sources only, under your real name and company. Information that can only be had by deceiving someone stays a gap.
 
 **Claude.ai or the Claude app.** Download `rocket.zip` from Assets and upload it under Settings → Capabilities → Skills.
 
