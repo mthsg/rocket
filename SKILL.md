@@ -127,7 +127,7 @@ The stages keep their numbers, their files, their gate keys and the exchange for
 | 7 | Review | What revenue or retention movement did this produce, and what do we change? | **Review gate**: scale, iterate, pivot, maintain, sunset | `review` |
 <!-- @end stages -->
 
-Five gates (shown as decisions), named by what they decide, after the triage verdict (shown as the Explore result). Which disciplines each stage involves is the matrix of [reference/journey.md](reference/journey.md), and each stage has its own file, named after its command; the question of the stage is the reflex question of everything produced at that stage. The journey was checked against published methods (Working Backwards, Discovery Discipline, stage-gate approval by function): [reference/sources.md](reference/sources.md) says what was taken from each.
+Five gates (shown as decisions), named by what they decide, after the triage verdict (shown as the Explore result). Which disciplines each stage involves is the matrix of [reference/journey.md](reference/journey.md), and each stage has its own file, named after its command; the question of the stage is the reflex question of everything produced at that stage. The journey was checked against published methods (Working Backwards, stage-gate approval by function): [reference/sources.md](reference/sources.md) says what was taken from each.
 
 ## The map: 12 disciplines in 4 pillars
 

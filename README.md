@@ -129,7 +129,7 @@ A `.rocket` is a zip with one entry per element of the project (a decision, a hy
 
 ## Where this comes from
 
-The journey was checked, step by step, against methods used in the market: Amazon's Working Backwards (the announcement written before anything is built), Discovery Discipline and its F.O.C.U.S.E.D. method (a promise stated early, in a short form), and stage-gate approval processes where each function concerned agrees at several moments rather than once before release. [reference/sources.md](reference/sources.md) says what was taken from each, and what the journey has that they do not: the sizing of the case, the choice to build, buy or partner, a status on every piece of evidence, and a gate after the launch that reads the money.
+The journey was checked, step by step, against methods used in the market: Amazon's Working Backwards (the announcement written before anything is built) and stage-gate approval processes where each function concerned agrees at several moments rather than once before release. [reference/sources.md](reference/sources.md) says what was taken from each, and what the journey has that they do not: the sizing of the case, the choice to build, buy or partner, a status on every piece of evidence, and a gate after the launch that reads the money.
 
 ## Install
 
