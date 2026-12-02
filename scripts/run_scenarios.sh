@@ -3,6 +3,7 @@
 #
 #   bash scripts/run_scenarios.sh [s1 s2 ... s8]     default: s1 s2 s3 (add the others when their trigger applies)
 #   options: --install   install this commit's skill in ~/.claude/skills/rocket first (the old one is archived)
+#            --working-tree   test the local files, using an isolated project skill
 #            --out <dir> default dist/scenarios-<version>
 #
 # Each scenario (docs/release/scenarios/<id>-*.md) runs in a real Claude Code session (`claude -p`, resumed
@@ -15,10 +16,11 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 scen_dir="$root/docs/release/scenarios"
 skill_dir="$HOME/.claude/skills/rocket"
-install=0; out=""; ids=()
+install=0; working_tree=0; out=""; ids=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --install) install=1 ;;
+    --working-tree) working_tree=1 ;;
     --out) out="$2"; shift ;;
     -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
     *) ids+=("$1") ;;
@@ -29,6 +31,14 @@ done
 
 version_of() { awk '/^---/{n++; next} n==1 && /^[[:space:]]+version:/{print $2; exit}' "$1"; }
 version="$(cd "$root" && git show HEAD:SKILL.md | awk '/^---/{n++; next} n==1 && /^[[:space:]]+version:/{print $2; exit}')"
+
+if [ "$working_tree" = 1 ]; then
+  [ "$install" = 0 ] || { echo '--working-tree and --install cannot be combined' >&2; exit 1; }
+  skill_dir="$root"
+  version="$(version_of "$skill_dir/SKILL.md")"
+fi
+
+claude auth status --text >/dev/null || { echo 'Sign in with claude auth login before running the scenarios.' >&2; exit 1; }
 
 if [ $install = 1 ]; then
   if [ -d "$skill_dir" ]; then
@@ -48,7 +58,27 @@ base="$(mktemp -d "${TMPDIR:-/tmp}/rocket-scenarios.XXXXXX")"   # outside the re
 echo "Workspaces in $base"
 
 tools="Read Write Edit Glob Grep Skill Bash(python3:*) Bash(ls:*) Bash(mkdir:*) Bash(zip:*) Bash(unzip:*) Bash(cat:*)"
-total=0
+
+# Claude Code can return either the result object or the full event array in JSON mode.
+read_result() {
+  python3 -I - "$1" "$2" <<'PYRESULT'
+import json
+import pathlib
+import sys
+
+source, destination = map(pathlib.Path, sys.argv[1:])
+events = json.loads(source.read_text())
+if isinstance(events, list):
+    result = next((event for event in reversed(events) if event.get("type") == "result"), {})
+else:
+    result = events
+if not result or result.get("is_error") or not result.get("result"):
+    raise SystemExit(f"{source.name}: Claude Code did not return a successful result")
+destination.write_text(result["result"])
+print(result.get("total_cost_usd") or 0)
+PYRESULT
+}
+
 for id in "${ids[@]}"; do
   file="$(ls "$scen_dir/$id"-*.md 2>/dev/null | head -1)"
   [ -n "$file" ] || { echo "No scenario $id" >&2; exit 1; }
@@ -57,6 +87,17 @@ for id in "${ids[@]}"; do
   fixture="$(sed -n 's/^Fixture: \([a-z-]*\).*/\1/p' "$file" | head -1)"
   if [ -n "$fixture" ] && [ -d "$scen_dir/fixture-$fixture" ]; then cp -R "$scen_dir/fixture-$fixture/." "$ws/"; fi
   (cd "$ws" && git init -q && git add -A && git -c user.email=t@t -c user.name=test commit -q --allow-empty -m fixture)
+  if [ "$working_tree" = 1 ]; then
+    # Keep the temporary skill out of the scenario's diff and fixture inventory.
+    echo '/.claude/' >> "$ws/.git/info/exclude"
+    local_skill="$ws/.claude/skills/rocket"
+    mkdir -p "$local_skill"
+    cp "$root/SKILL.md" "$root/README.md" "$root/LICENSE" "$root/NOTICE" "$local_skill/"
+    cp -R "$root/reference" "$root/templates" "$local_skill/"
+    origins=(--setting-sources project)
+  else
+    origins=()
+  fi
   sid="$(uuidgen | tr 'A-Z' 'a-z')"
   # Turns: each "## Turn n" section holds an optional ```setup block (shell, run in the workspace) and a ```prompt block.
   python3 -I - "$file" "$sout" <<'PY'
@@ -73,15 +114,15 @@ PY
     if [ -f "$sout/$t.setup" ]; then (cd "$ws" && SCENARIOS="$scen_dir" bash "$sout/$t.setup") > "$sout/$t.setup.log" 2>&1; fi
     if [ $n = 1 ]; then sess=(--session-id "$sid"); else sess=(--resume "$sid"); fi
     (cd "$ws" && claude -p "$(cat "$pf")" "${sess[@]}" --output-format json --permission-mode acceptEdits \
-      --add-dir "$skill_dir" --allowedTools "$tools" < /dev/null > "$sout/$t.json" 2> "$sout/$t.err") || true
-    python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); open(sys.argv[2],'w').write(d.get('result') or '')" "$sout/$t.json" "$sout/$t.reply.md" || echo "(no reply)" > "$sout/$t.reply.md"
+      ${origins[@]+"${origins[@]}"} --add-dir "$skill_dir" --allowedTools "$tools" < /dev/null > "$sout/$t.json" 2> "$sout/$t.err") || true
+    if ! read_result "$sout/$t.json" "$sout/$t.reply.md" > "$sout/cost.txt"; then
+      echo "Scenario $name interrupted on $t. See $sout/$t.err and $sout/$t.json." >&2
+      exit 1
+    fi
     (cd "$ws" && git add -A && { git -c user.email=t@t -c user.name=test commit -q -m "$t" || true; } \
       && git show --stat --format='%s' HEAD > "$sout/$t.files.txt")
     echo "$name $t done"
   done
-  # Cost of a resumed session is cumulative: the last turn carries it.
-  cost="$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1])).get('total_cost_usd') or 0)" "$(ls "$sout"/turn*.json | sort -V | tail -1)" 2>/dev/null || echo 0)"
-  echo "$cost" > "$sout/cost.txt"
   (cd "$ws" && git diff --stat "$(git rev-list --max-parents=0 HEAD)" HEAD; git log --format='--- %s' -p "$(git rev-list --max-parents=0 HEAD)..HEAD" -- . ':!*.rocket') > "$sout/workspace.diff" 2>&1 || true
   ls -R "$ws" | grep -v '^\.git' > "$sout/workspace-tree.txt" || true
 
@@ -101,14 +142,18 @@ PY
     echo; echo "=== WORKSPACE DIFF FROM FIXTURE ==="; head -c 150000 "$sout/workspace.diff"
   } > "$jp"
   (cd "$base" && claude -p --output-format json --add-dir "$skill_dir" --allowedTools "Read Glob Grep" < "$jp" > "$sout/verdict.json" 2> "$sout/verdict.err") || true
-  python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); open(sys.argv[2],'w').write(d.get('result') or ''); print(d.get('total_cost_usd') or 0)" "$sout/verdict.json" "$sout/verdict.md" > "$sout/judge-cost.txt" || echo "(no verdict)" > "$sout/verdict.md"
+  if ! read_result "$sout/verdict.json" "$sout/verdict.md" > "$sout/judge-cost.txt"; then
+    echo "Judging $name failed. See $sout/verdict.err and $sout/verdict.json." >&2
+    exit 1
+  fi
   echo "$name judged: $(grep -m1 -o 'Overall: [A-Z]*' "$sout/verdict.md" || echo 'no verdict')"
 done
 
 {
   echo "# Behaviour tests: rocket $version"
   echo
-  echo "Commit $(cd "$root" && git rev-parse --short HEAD) · $(date -u +%Y-%m-%dT%H:%M:%SZ) · workspaces in $base"
+  if [ "$working_tree" = 1 ]; then source="Working tree based on"; else source=Commit; fi
+  echo "$source $(cd "$root" && git rev-parse --short HEAD) · $(date -u +%Y-%m-%dT%H:%M:%SZ) · workspaces in $base"
   echo
   echo "| Scenario | Verdict | Session cost (USD) | Judge cost (USD) |"
   echo "|---|---|---|---|"

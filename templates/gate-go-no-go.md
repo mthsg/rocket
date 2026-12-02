@@ -2,7 +2,7 @@
 <!-- rocket:template gate-go-no-go -->
 <!-- Prepare to launch: the go / no-go decision (step 5, stage 5, `rocket prepare`), written to the project as `decision-go-no-go.md`. Light for a small change (release note, support told), complete for a new offer (billing, sales, support). In the file, say decision and rollout check, never gate or first reading. The skill frames the launch and structures the Feature Bible; the teams own and approve the Feature Bible's content (the skill drafts a section on request). Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
 
-Project: · PMM owner (pronounces the go; for the announcement of a purchase, whoever leads it): · Decider: · D0: · Tier (frozen on ____): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the offer decision]
+Project: · PMM owner: · Decider: · D0: · Tier (frozen on ____): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the offer decision]
 
 ## 1. For the decider
 
@@ -57,7 +57,7 @@ Planned on ____ (the date of section 9 of the launch plan, set by the PMM owner;
 
 ## Decision record
 
-Decision: GO / NO-GO · Pronounced by (PMM owner; the decider when they say it themselves): ____ · Decided by: ____ · Date: ____ · Differs from the recommendation: [no, or the risk it accepts] · Review date if no-go: ____ · Announcement date set by Marketing, or by whoever the object profile names: ____
+Decision: GO / NO-GO · Communicated by (only if reported; otherwise leave blank): ____ · Decided by: ____ · Date: ____ · Differs from the recommendation: [no, or the risk it accepts] · Review date if no-go: ____ · Announcement date set by Marketing, or by whoever the object profile names: ____
 
 ## Revisions
 

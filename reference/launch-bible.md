@@ -120,7 +120,7 @@ Beyond enablement, a readiness checklist covers six families: marketing, sales, 
 
 ## Go / no-go and day 0
 
-Pronounced by the PMM owner, on the checklist and the criteria written before, for the decider named in `PROJECT.md`. Each readiness line reads green, amber or red: any red delays the announcement; an amber passes only with a named owner and a date. A no-go is written, reasoned, with a review date. It does not block the technical release; it blocks the announcement and enablement.
+Use the checklist and the criteria written before for the decider named in `PROJECT.md`. The PMM owner normally communicates the decision. Record who communicated it only when the user reports that information. Each readiness line reads green, amber or red: any red delays the announcement; an amber passes only with a named owner and a date. A no-go is written, reasoned, with a review date. It does not block the technical release; it blocks the announcement and enablement.
 
 Day 0 runs from a runbook written and rehearsed the day before, hour by hour, each action with its owner and channel: final checks and the flag, the release, the internal announcement before any customer hears, customers, then press, social and community, the first metrics check and issue triage, the recap to the company. A war room channel holds the people who can decide, and the rollback trigger is written: which signal turns the flag off, and who pulls it. On day 0: Feature Bible sections due by D0 validated by their owners, in-app in place, teams equipped within the tier's lead time. The internal announcement says whom we target and what we gain, not the feature list.
 

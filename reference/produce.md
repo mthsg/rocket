@@ -13,6 +13,8 @@
 
 ## Assembling the Feature Bible
 
+Reuse the approved claim from its project source and link it from each derivative asset where source notes belong. When a claim is stale or ownership has changed, name the affected asset or section, the source and the person who can revalidate it.
+
 Asked to assemble a project's Feature Bible, `produce` writes it as one draft from [templates/launch-bible.md](../templates/launch-bible.md), with the sections the tier keeps (a Tier 3: the one-page release record). Each section is filled from the project file it is built from (or linked, where the template says so), with the link to that source, its owner and its status; a section the skill drafted is "drafting", and the version status is "draft". A section whose source is missing, or older than a working hypothesis or a decision it rests on, is named as a gap or "to refresh", never filled by guess. Nothing is marked validated or approved unless its owner did, with the name and the date. The gaps, by owner and due day, go in its "Gaps" section. When `launch` already wrote the project's `launch-bible.md`, it is refreshed in place, owners and due days kept. It is saved only when asked, as `launch-bible.md` of the project, like any saved draft; assembling it never moves the go / no-go gate.
 
 Nothing is published, sent, priced in billing or bought: drafting only.

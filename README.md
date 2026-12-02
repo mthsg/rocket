@@ -6,7 +6,7 @@ Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill fo
 
 **Building products is an investment activity.** Every step of the journey is a decision to put more money, time and people behind an idea, or not, and every recommendation answers the same question: **what would have to be true for this to be worth building?**
 
-This is version 4.0.0-beta.98. It is written for the person who does the work: a product marketer, a product manager or a founder.
+This is version 4.0.0-beta.99. It is written for the person who does the work: a product marketer, a product manager or a founder.
 
 ## The journey: six steps, from an idea to revenue
 
@@ -23,7 +23,15 @@ A project is a new product, a feature, an offer change, a segment entry or a rep
 
 The step Launch & learn is run with `rocket learn`; `rocket launch` stays the discipline that plans a launch.
 
-**The depth follows the size of the bet**, never the obligation to think. A small change gets four lines for its business case (expected gain, known cost, alternative, stop condition), one line for its path, which still considers reusing what exists and building nothing, and a release note with support told. A strategic bet gets several scenarios and the full readiness. Being in the budget is not a reason to skip the business case. Only the offer can be not applicable, and it is recorded with its reason and who said so.
+## Match the effort to the decision
+
+Every initiative starts in Explore. Ideas can be merged, parked with a trigger to revisit them, or dropped with a reason. An initiative that moves forward works through the six questions. If you join partway through, record earlier decisions with their sources and keep the open questions visible.
+
+- **Light** for a local, inexpensive and reversible change. Aim for 5 to 15 minutes of desk work per step. Record the expected gain, known cost, alternative and stop condition. Name the smallest useful test, who reads it and when.
+- **Intermediate** when the change affects a segment, several teams or a meaningful cost. Seek direct evidence on the condition that would change the decision. Compare an alternative and bound the rollout while uncertainty is material.
+- **Strategic** when the commitment, price, contracts or cost of reversal are material. Check the downside, the status quo and the best other use of the resources. Name who controls each critical lever and who can commit the resources.
+
+The durations are starting points for the working session. Collection and observation take the time they need. A quick AI-assisted benchmark can surface examples from sources you can verify. Keep the source alongside the observation and label the inference as a hypothesis. If a change leaves what you sell untouched, the offer decision can be recorded as not applicable with a reason, a name and a date.
 
 At the review, the two questions are kept apart: is the offer worth keeping as it is, and does the next increment deserve new means? An iterate names the step it reopens; maintain keeps the offer and stops developing it; sunset withdraws it, designed like a launch. When a threshold cannot be read yet, the review stays open with its measure, its threshold and the date it will be read again: "we do not know yet" is not a decision.
 
@@ -57,7 +65,7 @@ Coming from an earlier version: the earlier step commands still work (`triage` a
 - **Think of everything.** Each discipline carries the list of every input a senior PMM would check: competitive intelligence well beyond a rival's homepage, market catalysts, every seat at the buying table, pricing inputs, readiness in every function.
 - **Evidence or nothing.** Every claim is a fact with its source, a hypothesis, or an opinion with its author. No invented figure, no invented quote. An empty box is next week's work.
 - **No cost made up.** The skill never estimates a cost, an effort or a threshold. Those come from your team; when one is missing, it says which, and who can give it.
-- **The business, at rough grain.** Does it move the top line or the bottom line? What return, what payback, what does it cost to acquire a customer on the route it will use? A range is enough to decide; a model exact to the unit is not the point.
+- **The business, at rough grain.** Does it move the top line or the bottom line? What return, what payback, what does it cost to acquire a customer on the route it will use? A range can be enough when it covers the plausible outcomes and the trade-off is clear.
 - **The numbers come from you; the skill does the arithmetic.** It structures the drivers, the counterfactual, the scenarios, the return, the payback and the break-even from your team's figures. It never supplies a value, not even an "illustrative" one.
 - **Build, buy or partner, asked early.** At intake, then settled at the path. When buying clearly costs less than rebuilding something that does not differentiate you, that is the answer.
 - **The status quo is the competitor you forget.** It is on the field with the rivals, every time.
@@ -77,7 +85,7 @@ Claude restates the idea as a problem, checks what traces exist, gives a first g
 rocket init
 rocket audit
 ```
-The project is scoped: its object, the steps it will cover, the decision expected and who takes it. The audit scores the evidence for that decision and writes the plan.
+The project is scoped: its object, the steps it will cover, the decision expected and who takes it. Use the audit when it can uncover a gap that changes the decision. For a light initiative, go straight from init to the current step.
 
 ```
 rocket explore
@@ -115,7 +123,7 @@ The discipline works on the topic alone, and keeps its deliverable apart from yo
 
 ## Launchpad
 
-Launchpad, coming soon, is the web board that follows projects through the same six steps and their decisions. It works on its own; the skill is its helper. `rocket export` writes one file, `YYYY-MM-DD-<project id>.rocket` (exchange format 4), that you import there, and a `.rocket` exported from Launchpad is taken back in by `rocket audit`. A project can start on either side. The skill itself never connects to anything: you move the file. The file name never carries the project's title.
+Launchpad, coming soon, is the web board that follows projects through the same six steps and their decisions. It works on its own; the skill is its helper. `rocket export` writes one file, `YYYY-MM-DD-<project id>.rocket` (exchange format 4), that you import there, and `rocket import <file>` brings a file exported from Launchpad back into the project. Run `rocket audit` when you also want the evidence and plan reviewed. A project can start on either side. You choose when to move its file. The file name never carries the project's title.
 
 A `.rocket` is a zip with one entry per element of the project (a decision, a hypothesis, a plan line, a deliverable…). Each entry keeps the identifier it was given when it was created, and a version that changes at each edit. So when a file comes back, each side can tell, entry by entry, who moved on: a change made on one side is taken in, and a change made on both is shown and asked about, never settled by the date. Nothing is deleted because it is missing from a file. Without code execution, the skill writes the same content as separate files, which Launchpad imports together. Projects exchanged in the earlier format move to the new one at their next export.
 
@@ -145,7 +153,7 @@ In Claude.ai there is no project folder: each file comes back as a document. Kee
 
 ### Check it works
 
-Start a new conversation or session and type `rocket`. The first line of every answer states the version. With no project yet, the menu leads with `rocket init`.
+Start a new conversation or session and type `rocket`. The first line of every answer states the version. With no project yet, ask a question or use `rocket explore` to qualify an idea.
 
 ## Languages
 

@@ -1474,7 +1474,8 @@
       "gate",
       "stage6",
       "tier_frozen",
-      "bible_change"
+      "bible_change",
+      "named"
      ],
      "description": "The stage 1 checkpoint is not a decision: it travels as item problem.checkpoint. stage6 is the first reading after the go; it overlaps the item entry.first_reading on purpose, like triage.study_envelope and decisions[kind=triage].envelope: the item is the field of the stage, the decision is the log. A decision only inferred by the skill is not exported."
     },
@@ -1591,6 +1592,21 @@
     "reopens": {
      "type": "integer",
      "description": "The stage an outcome that reopens one names, as the decider names it: required on 'iterate' (4, 5 or 6) and 'pivot' (1, 3 or 4), absent on every other outcome. The allowed stages are those of outcome_details in journey-matrix.json, stage 7."
+    },
+    "stage": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7
+    },
+    "amends": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/ulid"
+      }
+     ]
     }
    },
    "allOf": [
@@ -1835,6 +1851,45 @@
       "not": {
        "required": [
         "reopens"
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "named"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "stage",
+       "outcome_text"
+      ],
+      "properties": {
+       "outcome": {
+        "type": "null"
+       },
+       "outcome_text": {
+        "type": "string",
+        "pattern": "\\S"
+       }
+      },
+      "not": {
+       "required": [
+        "reopens"
+       ]
+      }
+     },
+     "else": {
+      "not": {
+       "required": [
+        "amends"
        ]
       }
      }

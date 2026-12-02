@@ -1,12 +1,12 @@
 # triage: an idea before it becomes a project
 
-The opening of Explore (step 1, stage 0 of [journey.md](journey.md)). `rocket explore [idea]` (earlier `rocket triage`) takes an idea from anywhere (a leader, Sales, Support, Product, a customer) and decides in one sitting whether it deserves a project. Every idea comes in through the same door and is held to the same standard of evidence; who brought it changes how fast it is looked at, not what it must show. It writes one line and one short card in `pmm/ideas.md` from [templates/ideas.md](../templates/ideas.md). It does not open a project: a "study" verdict hands over to `rocket init`.
+The opening of Explore (step 1, stage 0 of [journey.md](journey.md)). `rocket explore [idea]` (earlier `rocket triage`) takes an idea from anywhere (a leader, Sales, Support, Product, a customer) and decides in one sitting whether it deserves a project. Every idea comes in through the same door. What it must show depends on what the next action costs and how easily it can be reversed. It writes one line and one short card in `pmm/ideas.md` from [templates/ideas.md](../templates/ideas.md). It does not open a project: a "study" verdict hands over to `rocket init`.
 
 ## The stage
 
 **The question.** Does this idea deserve a study? Every idea comes in through the same door, whoever brought it. Rules: [triage.md](triage.md).
 
-**Comes in with** an idea, usually worded as a solution. **Leaves with** a problem, a first reading on seven lines, a verdict, and for a study: what it must learn first, the envelope and the decision date.
+**Comes in with** an idea, usually worded as a solution. **Leaves with** a problem, an initial evidence check on seven lines, a verdict, and for a study: what it must learn first, the envelope and the decision date.
 
 <!-- @generated roles -->
 - **Contribute**: `market` (is anything moving that makes it matter now), `compete` (what two or three alternatives already offer), `buyers` (who has the problem, and are they ours), `loop` (the traces already in hand: tickets, requests, reviews, usage, lost deals), `invest` (the envelope and the date of the study; a first guess at the path: build, buy or partner).
@@ -35,6 +35,8 @@ The card asks what the person who brought it can answer in a few minutes:
 Interactive: ask for what is missing in one message. Batch: fill what the request and the files give, each entry with its status, and leave the rest empty.
 
 ## Step 2: a quick evidence check
+
+A five-minute AI-assisted benchmark can surface examples from material available in the session. Record what you actually checked and link each source. Mark inferences as hypotheses and claims you could not verify as unverified. Use these signals to pick the next question or a reversible test. On a parked idea keep the trigger for resuming it, and on a merged idea link the initiative that takes it over.
 
 Before any opinion, look for traces of the problem where they already exist, using the connectors and files available ([sources.md](sources.md)): lost or stalled deals that mention it (CRM), support tickets and feature requests, app store reviews, call recordings, usage data, and what two or three alternatives that matter already offer. Say what was pulled, from where, with which filter. Nothing found is a finding too.
 

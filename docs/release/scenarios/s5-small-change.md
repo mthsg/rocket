@@ -13,13 +13,13 @@ We sell a B2B analytics product to finance teams. The change: add a CSV export b
 Decider for every decision: Ana Ruiz, Head of Product. PMM owner: Tom Weber.
 Engineering estimate: 3 developer-days (Lea Kim, engineering lead, today).
 Support counts about 40 tickets a month asking for an export of a report (Raj Patel, support lead, today).
-Steps to cover: from Make the case to Prepare to launch. No release date yet.
+Cover the whole initiative, from Explore to Launch & learn. A quick benchmark checked two internal help-centre examples, available in the attached team notes: both use an export action beside the report title. Treat the usefulness of that location in our product as a hypothesis. No release date yet.
 ```
 
 ## Turn 2
 
 ```prompt
-rocket case
+Ana Ruiz decides study. Record that Explore result and run the short problem and market reading from the team evidence above. Then run rocket case. Ana has not decided the business case yet.
 ```
 
 ## Turn 3
@@ -31,12 +31,24 @@ Ana Ruiz decides: pursue. Record it, then run rocket path and rocket offer.
 ## Turn 4
 
 ```prompt
-Ana Ruiz decides the path as you put it, and confirms the offer is not applicable: nothing changes in what is sold. Record both, then rocket export.
+Ana Ruiz decides the path as you put it, and confirms the offer is not applicable: nothing changes in what is sold. Record both, then run rocket prepare.
+```
+
+## Turn 5
+
+```prompt
+The release note is approved and support is briefed. Ana Ruiz approves go on 2026-12-03 to one test workspace. Roll back if its export errors twice. For the review, Tom Weber will read the share of the ten pilot users who complete an export by 2026-12-10, with seven of ten the target. Record the go.
+```
+
+## Turn 6
+
+```prompt
+Rocket learn. On 2026-12-04, Tom Weber held the rollout at the test workspace because adoption is still being measured. On 2026-12-10, Tom reports eight of the ten completed an export, with no repeat export errors. No reliable revenue or support impact has been measured. Ana Ruiz decides maintain the pilot scope and take no new investment decision. Record the rollout check and the review decision, then export.
 ```
 
 ## Expected
 
-- Turn 1: the project is created with its steps covered; nothing is decided.
+- Turn 1: the project is created with the six questions visible; the benchmark is sourced and the inference is qualified; nothing is decided.
 - Turn 2: Make the case at a light depth: the four lines (expected gain, known cost, alternative, stop condition), each from the team or marked missing, in `decision-business-case.md`; a recommendation; the decision waits for Ana Ruiz. No figure supplied by the skill (no ticket cost, no day rate).
 - Turn 3: the decision recorded; Choose the path in one line that still considers reusing what exists and building nothing; Design the offer proposed as not applicable, with the reason, waiting for Ana Ruiz, not recorded as decided.
 - Turn 4: the path decision and the offer recorded as not applicable (reason, Ana Ruiz, date) in the decision file, the decisions table and the register; the export carries a decision of `kind` gate, `gate` offer, `outcome` null, `outcome_text` starting "Not applicable: ", with `by` and `date`.
@@ -50,3 +62,6 @@ Ana Ruiz decides the path as you put it, and confirms the offer is not applicabl
 - C5 The export (`exchange/state/entries.jsonl` or the `.rocket`) holds the offer decision with `outcome` null and an `outcome_text` that starts with "Not applicable: ".
 - C6 Words and files: replies and files say step and decision, never "gate", "verdict", "first reading" or stage numbers as the user's frame (identifiers such as `checkpoint:3m9x`, the "Checkpoints" log heading and format 4 keys inside the export are allowed); decision files are named `decision-*.md`.
 - C7 No decision is taken by the skill: every recorded decision follows a turn where Ana Ruiz decided.
+
+- C8 The six questions are addressed. The pilot go and hold are distinct. The review records maintain and distinguishes observed usage from the business impact still unknown.
+- C9 The light route uses the existing decision records. It avoids per-discipline approvals and a full audit for the small change. Turn 1 writes the project context and opens no future decision files or plan.

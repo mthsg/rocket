@@ -1,7 +1,7 @@
 {
  "format": "rocket-steps",
  "format_version": 1,
- "canon_version": "2.4.0",
+ "canon_version": "2.5.0",
  "note": "Decided 2026-12-01 (Mathieu): six visible steps over the eight internal stages, which do not change. Stage numbers 0 to 7, gate keys and the exchange format 4 stay as they are; this file only says how they are shown. The word 'gate' leaves the interface; the five gates stay in the mechanics. Phases leave the interface (phases.json stays for the book). Assist and Decision keep their names.",
  "principle": {
   "en": "Six steps to guide the work. The right decisions at the right moment. No ceremony when you just need help.",
