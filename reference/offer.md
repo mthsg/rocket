@@ -21,6 +21,8 @@
 
 ## The gate: the offer
 
+If the user explicitly says the commercial offer is unchanged, recommend “not applicable” immediately and wait for its decider. Record the reason in the brief offer section. Apply this route before the full offer checks below. An unanswered implementation permission question, such as which existing report viewers can use an export button, is a delivery or readiness check. Treat it as an offer question only when there is evidence that the change would alter a sold right, plan, audience, promise, price or channel.
+
 Stage 4 of the journey. Lines it usually needs: `position` (the object against its real alternative, or its place in the product's existing positioning), `distribute` (the route and its cost; for a feature, the surface that carries discovery), `price` (place in the offer and revenue: base, tier, add-on or hybrid; the value metric if a new one is needed), `compare` (the offer options on the same criteria, costed in ranges; the offer decision note of `price` when the choice is about packaging), and `message` (the messaging house, from which the Feature Bible will be built if the project goes on to readiness).
 
 The gate deliverable states the offer: for whom, against what, with what promise, at what price or in which plan, through which route, with the options compared and the one recommended. It reads the recommendation against the strategic tension and asks the stage's question: which price, deal size, win rate, margin or payback does it move, by about how much? It reads that movement against the investment line of the path: an offer that cannot produce the return the path was underwritten for reopens the path.
