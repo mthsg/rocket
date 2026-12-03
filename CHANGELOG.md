@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-beta.102
+
+- `learn` reads the path as well as the object: for an iterate, a pivot or a sunset, and in every post-mortem, which step gave way, was skipped or done too lightly for the size of the bet, or was decided without an owner (reference/review.md).
+- `learn` on a project already closed, or run outside Rocket, holds a post-mortem: the record rebuilt with sources, the case reread, two diagnoses, written as `post-mortem.md`, with no decision.
+- A step that gave way ends on an adjustment to how the organisation runs the path, proposed and, once accepted, written in `PMM.md` for the next project. The growth review template gains the matching line.
+
 ## 4.0.0-beta.101
 
 - Method 2.5.1. Conviction 2 now says why the status quo matters: rarely the biggest competitor, the one most often forgotten, and ignoring it is the biggest danger because doing nothing is the simplest option for a buyer (SKILL.md, README).

@@ -1,6 +1,6 @@
 # review: stage 7, the review and its gate
 
-`rocket learn` (earlier `rocket review`), once the rollout is read, runs the review of Launch & learn (step 6, stage 7) and assembles `decision-review.md`, from [gate-growth-review.md](../templates/gate-growth-review.md) (a project that holds `gate-growth-review.md` keeps it). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+`rocket learn` (earlier `rocket review`), once the rollout is read, runs the review of Launch & learn (step 6, stage 7) and assembles `decision-review.md`, from [gate-growth-review.md](../templates/gate-growth-review.md) (a project that holds `gate-growth-review.md` keeps it). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. On a project already closed, or one run outside Rocket, `learn` holds a post-mortem instead (below): no decision, lessons and adjustments to the path. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 
@@ -67,6 +67,37 @@ Starting points, not conclusions. When those who use the object are not those wh
 | Revenue without margin | Cost to serve, support load, cost of the route | 4 (`distribute`, `price`) |
 | Retention without expansion | No adjacent job served, or the next offer not discovered | 4 (`price`, `expand`: the ascent in the offer), or the product |
 | Good customer measures, poor return | Acquisition cost, size of the investment, timing | 4 (`distribute`, the cost of the route), or a pivot of the path (3, `invest`) |
+
+## Which step gave way: the process diagnosis
+
+The tables above read the object. Read the path too, whenever a review recommends an iterate, a pivot or a sunset, and in every post-mortem: a miss often starts in a step that was skipped, done too lightly for the size of the bet, or decided without an owner. One line per step: done at the right depth, too light, skipped, or gave way, each with its evidence.
+
+| Step | Gave way when | What shows it |
+|---|---|---|
+| Explore | The solution came before the problem; the alternative, doing nothing included, was never named | No statement of the problem older than the solution; a field read written after launch, or never |
+| Make the case | No counterfactual, no stop condition, or a case written to justify a decision already taken | The case dated after the commitment; no stop threshold; one scenario for a strategic bet |
+| Choose the path | Build taken by reflex; reuse, buy or partner never compared | A path decision with a single option |
+| Design the offer | Price, plan or route set late, by default, or by one function alone | The price set after the release date; several descriptions of the object in circulation |
+| Prepare to launch | The go given on the release date, not on readiness | No threshold set before D0; readiness lines with no evidence; billing never tested |
+| Launch & learn | No rollout rule, no review held, or a review that reported instead of deciding | No expand, hold or roll back reading; no dated review; "decide later" |
+| Any step | A decision nobody owned, or owned by a committee | A decision with no named decider |
+
+A light step is not a fault in itself: a small, reversible bet travels light by design ([journey.md](journey.md), "By size"). It is a finding when the cost of the miss shows the bet deserved more depth than it got. Separate what the team could know at the time from what only hindsight shows, and name steps and decisions, never people's failings: a decider is named as the role that held the decision.
+
+## A closed project, or one run outside Rocket: the post-mortem
+
+`rocket learn` on a project already stopped, withdrawn or abandoned, or one never run with Rocket, holds a post-mortem. There is no gate to decide: the outcome was decided, or the project simply ended. The post-mortem looks for what to change next time.
+
+- **The record first.** No project folder: create it with [init.md](init.md), its scope marked closed, the steps it travelled and who decided each one. Rebuild what was decided, when, by whom and on what evidence, from the documents and figures the team gives, each line with its source and status. What cannot be rebuilt is a gap, never a guess.
+- **The case reread**, as above, against the business case or the working hypotheses, whatever their form.
+- **Two diagnoses**: the object, with the gap tables above; the path, with the process diagnosis.
+- **Written** as `post-mortem.md` in the project folder, with no gate file and no decision record: what happened, what each diagnosis found with its evidence, what the team could have known at the time, and the adjustments below. A post-mortem never reopens a decision; a new idea it raises starts at Explore.
+
+## Adjust the path to the organisation
+
+A review or a post-mortem that finds a step that gave way ends on an adjustment to how this organisation runs the path, not on a report. Each adjustment names the step, the change (a default depth for this kind of object, a step not to skip, a decision role to name, a check to add, a threshold to set before D0), who owns the change, and the next project that will apply it. The skill proposes; the person the team names for the process accepts or refuses. An accepted adjustment is written in `PMM.md`, "Constraints and decisions already taken", with its date and source, so that `init` and every step read it on the next project. A process that no miss ever changes is not being used.
+
+## The recommendation
 
 The recommendation is **scale, iterate, pivot, maintain or sunset**, with what each would need, read through the two questions:
 
