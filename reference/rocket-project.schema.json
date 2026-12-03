@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://launchpad.rocket.pm/schemas/rocket-project/3",
  "title": "rocket-project, format_version 3",
- "description": "Exchange file between the rocket skill and Launchpad. One file per project, same shape both ways. Format 3: a competence is identified by its key (disciplines.json of the rocket method canon), never by its number; every identifier a copy creates carries that copy's origin and never changes (DEC-S12, CP-L4; conventions.shared_identifiers). The stage is the unit: a project covers stages, a gate is named by what it decides, a catalogue key is prefixed by its stage. A format 1 or 2 file is upgraded on the way in, through the chain written once in exchange-migration.json. Closed values stay in English. Unknown fields are allowed everywhere and must be kept and returned unchanged by both sides. An importer validates entry by entry: it imports what passes, reports what fails, and never rejects the whole file for one bad entry. A tool that does not know a file's format_version refuses the file with a message; it never guesses.",
+ "description": "Exchange file between the rocket skill and Launchpad. One file per project, same shape both ways. Format 3: a competence is identified by its key (disciplines.json of the rocket method method), never by its number; every identifier a copy creates carries that copy's origin and never changes (DEC-S12, CP-L4; conventions.shared_identifiers). The stage is the unit: a project covers stages, a gate is named by what it decides, a catalogue key is prefixed by its stage. A format 1 or 2 file is upgraded on the way in, through the chain written once in exchange-migration.json. Closed values stay in English. Unknown fields are allowed everywhere and must be kept and returned unchanged by both sides. An importer validates entry by entry: it imports what passes, reports what fails, and never rejects the whole file for one bad entry. A tool that does not know a file's format_version refuses the file with a message; it never guesses.",
  "type": "object",
  "required": [
   "format",
@@ -22,7 +22,7 @@
   },
   "method_version": {
    "type": "string",
-   "description": "The version of the method the file was written with: the skill's version for a file from the skill, 'canon <version>' for a file from Launchpad."
+   "description": "The version of the method the file was written with: the skill's version for a file from the skill, 'method <version>' for a file from Launchpad (earlier files carry the method's former name before the version; read the same)."
   },
   "exported_at": {
    "type": "string",
@@ -45,7 +45,7 @@
     },
     "origin": {
      "$ref": "#/$defs/origin",
-     "description": "The copy that exports this file. Written by every export from canon 2.0.3; absent from older files and from the output of a migration."
+     "description": "The copy that exports this file. Written by every export from method 2.0.3; absent from older files and from the output of a migration."
     }
    }
   },
@@ -59,7 +59,7 @@
     "integer",
     "null"
    ],
-   "description": "Before canon 2.0.3: the revision this export started from, in a series shared by both sides. Read, never written from 2.0.3, which writes based_on instead."
+   "description": "Before method 2.0.3: the revision this export started from, in a series shared by both sides. Read, never written from 2.0.3, which writes based_on instead."
   },
   "restricted_export_confirmed": {
    "type": "boolean",
@@ -1370,7 +1370,7 @@
        "null"
       ],
       "pattern": "^[a-z]+(_[a-z]+)*$",
-      "description": "The key of a competence in disciplines.json of the canon, or a retired key (operate), read and never proposed. Never a number."
+      "description": "The key of a competence in disciplines.json of the method, or a retired key (operate), read and never proposed. Never a number."
      },
      "type": {
       "enum": [

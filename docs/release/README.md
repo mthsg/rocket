@@ -26,8 +26,8 @@ The fixtures are fictional projects taken from real session runs: `fixture-proje
 
 ## Releasing
 
-1. The version is merged into `main` by pull request (`canon_check` and `build-zip` green): SKILL.md `metadata.version`, README "This is version", CHANGELOG first heading and `docs/release/notes.md` all carry it.
-2. On the commit of `origin/main`: `bash scripts/publish.sh` (dry run, the default). It checks the canon, the versions and that the tag is free, that every versioned file is listed in `publish.allow`, builds the zip from a clean export of the commit, checks it file by file (only difference allowed: the Claude Code-only frontmatter keys of SKILL.md), writes the SHA-256, the release notes carrying it, and the changes since the last release. Output: `dist/release-<version>/` (`rocket.zip`, `rocket.zip.sha256`, `release-notes.md`, `changes.txt`, `report.md`).
+1. The version is merged into `main` by pull request (`method_check` and `build-zip` green): SKILL.md `metadata.version`, README "This is version", CHANGELOG first heading and `docs/release/notes.md` all carry it.
+2. On the commit of `origin/main`: `bash scripts/publish.sh` (dry run, the default). It checks the method, the versions and that the tag is free, that every versioned file is listed in `publish.allow`, builds the zip from a clean export of the commit, checks it file by file (only difference allowed: the Claude Code-only frontmatter keys of SKILL.md), writes the SHA-256, the release notes carrying it, and the changes since the last release. Output: `dist/release-<version>/` (`rocket.zip`, `rocket.zip.sha256`, `release-notes.md`, `changes.txt`, `report.md`).
 3. The publisher reads the report, then runs `bash scripts/publish.sh --publish`: the tag `v<version>` on that commit and the release, marked latest, never prerelease, with `rocket.zip` and its `.sha256`.
 
 A file committed outside `publish.allow` stops the release with its name: remove it, or list it if it belongs in the repository. Workshop notes, test workspaces and anything about real companies never enter it.

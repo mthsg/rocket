@@ -56,9 +56,10 @@
        "enum": [
         "rocket-skill",
         "launchpad",
+        "method",
         "canon"
        ],
-       "description": "canon: the reference migration (canon.py migrate4)."
+       "description": "method: the reference migration (method.py migrate4). The last value is the same migration under the method's former name, written before method 2.5.2: read, never written."
       },
       "version": {
        "type": "string",
@@ -154,7 +155,7 @@
        ]
       }
      },
-     "description": "Optional. Carried by the output of a migration (canon.py migrate4) and by the first export of a tool that follows a migration, never by the exports after it: the format, copy and revision of the file migrated. Information only (format4-rules.json, file.manifest)."
+     "description": "Optional. Carried by the output of a migration (method.py migrate4) and by the first export of a tool that follows a migration, never by the exports after it: the format, copy and revision of the file migrated. Information only (format4-rules.json, file.manifest)."
     }
    }
   },
@@ -2223,7 +2224,7 @@
       "null"
      ],
      "pattern": "^[a-z]+(_[a-z]+)*$",
-     "description": "The key of a competence in disciplines.json of the canon, or a retired key (operate), read and never proposed. Never a number."
+     "description": "The key of a competence in disciplines.json of the method, or a retired key (operate), read and never proposed. Never a number."
     },
     "type": {
      "enum": [

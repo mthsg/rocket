@@ -11,8 +11,8 @@ dist="$repo_root/dist"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
-# The method lives in its canon, kept by the author and copied here: refuse to build on a copy that drifted from it.
-python3 "$repo_root/scripts/canon_check.py"
+# The method lives in its method, kept by the author and copied here: refuse to build on a copy that drifted from it.
+python3 "$repo_root/scripts/method_check.py"
 
 mkdir -p "$stage/rocket" "$dist"
 cp "$repo_root/SKILL.md" "$repo_root/README.md" "$repo_root/LICENSE" "$repo_root/NOTICE" "$stage/rocket/"

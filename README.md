@@ -6,7 +6,7 @@ Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill fo
 
 **Building products is an investment activity.** Every step of the journey is a decision to put more money, time and people behind an idea, or not, and every recommendation answers the same question: **what would have to be true for this to be worth building?**
 
-This is version 4.0.0-beta.102. It is written for the person who does the work: a product marketer, a product manager or a founder.
+This is version 4.0.0-beta.103. It is written for the person who does the work: a product marketer, a product manager or a founder.
 
 ## The journey: six steps, from an idea to revenue
 
