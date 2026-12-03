@@ -4,7 +4,7 @@ description: "Product Marketing method by Mathieu Seguy (rocket.pm): expert help
 license: Apache-2.0
 argument-hint: "[explore | case | path | offer | prepare | learn · init · audit · export · challenge | compare · produce · market | compete | buyers · position | message | distribute | price · launch | demand | land · expand | loop | invest] [project or topic] [--batch]"
 metadata:
-  version: 4.0.0-beta.101
+  version: 4.0.0-beta.102
   author: Mathieu Seguy, rocket.pm
 ---
 
@@ -63,7 +63,7 @@ This holds for every line the skill writes into a file from now on (a progress l
 
 ## Version check (every answer)
 
-The first line of every rocket answer states the version, for example "rocket 4.0.0-beta.101", followed by the project line, in one format: "rocket <version> · Project: <name> · <current step>: <status of its decision>" (for example "Make the case: awaiting inputs"), the current step being always the one that holds the first decision not yet taken. With no project: "rocket <version> · <command>" for `explore` on an idea with no project, "rocket <version> · Topic: <topic> · <command>" for a discipline working a topic, even with a project active. While a conflict with a Launchpad file is open, the line ends with " · <n> conflict(s) open". Where a filesystem is available, read that version from the `metadata.version` of `SKILL.md` on disk (its first ten lines are enough), at every command, not from the copy of this file already in context. If the two differ, re-read `SKILL.md` and the reference files the command needs from disk before going on, and say so in one line. Files on disk win over any cached copy. This check only works from the version that carries it: after an update, start a new session.
+The first line of every rocket answer states the version, for example "rocket 4.0.0-beta.102", followed by the project line, in one format: "rocket <version> · Project: <name> · <current step>: <status of its decision>" (for example "Make the case: awaiting inputs"), the current step being always the one that holds the first decision not yet taken. With no project: "rocket <version> · <command>" for `explore` on an idea with no project, "rocket <version> · Topic: <topic> · <command>" for a discipline working a topic, even with a project active. While a conflict with a Launchpad file is open, the line ends with " · <n> conflict(s) open". Where a filesystem is available, read that version from the `metadata.version` of `SKILL.md` on disk (its first ten lines are enough), at every command, not from the copy of this file already in context. If the two differ, re-read `SKILL.md` and the reference files the command needs from disk before going on, and say so in one line. Files on disk win over any cached copy. This check only works from the version that carries it: after an update, start a new session.
 
 ## The definition
 
