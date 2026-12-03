@@ -5,7 +5,7 @@ Thank you for wanting to make rocket better. Contributions that make the skill m
 ## How to propose a change
 
 1. Open an issue that says what you want to change and why: the request that went wrong, the rule that is missing, the reference that is unclear.
-2. Fork the repository, make the change on a branch, and open a pull request against `v4.0`.
+2. Fork the repository, make the change on a branch, and open a pull request against `main`.
 3. Run the checks before you open it: `python3 scripts/method_check.py` and `bash scripts/build-zip.sh` must both pass.
 4. Add a line to `CHANGELOG.md` saying what changed for the person who uses the skill.
 
