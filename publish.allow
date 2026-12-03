@@ -23,7 +23,7 @@ method.lock.json
 .gitignore
 publish.allow
 scripts/build-zip.sh
-scripts/canon_check.py
+scripts/method_check.py
 scripts/publish.sh
 scripts/run_scenarios.sh
 docs/evals/*

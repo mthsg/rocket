@@ -5,7 +5,7 @@
 #   bash scripts/publish.sh --publish     the same, then the tag v<version> on that commit and the release, marked latest
 #   options: --out <dir> (default dist/release-<version>)
 #
-# Steps: the commit is the one of origin/main; canon check; version coherence (SKILL.md, README, CHANGELOG,
+# Steps: the commit is the one of origin/main; method check; version coherence (SKILL.md, README, CHANGELOG,
 # release notes, tag free); every versioned file listed in publish.allow; build-zip run on a clean export of
 # the commit; the zip checked file by file against it (only difference allowed: the Claude Code-only keys of
 # the SKILL.md frontmatter); SHA-256; release notes carrying it; changes since the latest release.
@@ -58,8 +58,8 @@ if ! git diff --quiet HEAD -- || ! git diff --cached --quiet; then
   echo "warn  uncommitted changes are ignored: the release reads HEAD"
 fi
 
-# 1. Canon.
-python3 scripts/canon_check.py >/dev/null || { echo "FAIL  canon check" >&2; exit 1; }
+# 1. Method.
+python3 scripts/method_check.py >/dev/null || { echo "FAIL  method check" >&2; exit 1; }
 
 # 2. Versions.
 version="$(git show HEAD:SKILL.md | awk '/^---/{n++; next} n==1 && /^[[:space:]]+version:/{print $2; exit}')"
@@ -67,7 +67,7 @@ version="$(git show HEAD:SKILL.md | awk '/^---/{n++; next} n==1 && /^[[:space:]]
 tag="v$version"
 out="${out:-$root/dist/release-$version}"
 rm -rf "$out"; mkdir -p "$out"
-ok "canon copies match method.lock.json"
+ok "method copies match method.lock.json"
 
 [ "$(git show HEAD:CHANGELOG.md | grep -m1 '^## ' | sed 's/^## //')" = "$version" ] || fail "CHANGELOG first entry is not $version"
 git show HEAD:README.md | grep -q "This is version $version\." || fail "README does not say 'This is version $version.'"

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Lock test of the method's canon copies in this skill (standard library only, no network).
+"""Lock test of the method copies in this skill (standard library only, no network).
 
-    python3 scripts/canon_check.py          check: copies against method.lock.json, SKILL.md against the copies
-    python3 scripts/canon_check.py write    rewrite every generated block (SKILL.md tables, journey.md tables, the
+    python3 scripts/method_check.py          check: copies against method.lock.json, SKILL.md against the copies
+    python3 scripts/method_check.py write    rewrite every generated block (SKILL.md tables, journey.md tables, the
                                             roles of each stage file) from the copies
 
-The canon (the method's source, kept by the author) is the only place the method changes. This skill keeps copies of the files it
+The method's own repository, kept by the author, is the only place the method changes. This skill keeps copies of the files it
 consumes, listed with their sha256 in method.lock.json. The check fails when a copy differs from the lock, when the
 generated block of SKILL.md differs from what the copies render, or when a hand-written table of SKILL.md names a
-stage, an outcome or a command the copies do not have. When the canon is checked out next to this repository, its
+stage, an outcome or a command the copies do not have. When the method is checked out next to this repository, its
 own `verify` can be run too:
 
-    python3 <canon>/scripts/canon.py verify . \\
+    python3 <method>/scripts/method.py verify . \\
         method/journey-matrix.json=reference/journey-matrix.json method/disciplines.json=reference/disciplines.json \\
         exchange/rocket-project.schema.json=reference/rocket-project.schema.json \\
         exchange/exchange-keys.json=reference/exchange-keys.json \\
@@ -25,6 +25,8 @@ import pathlib
 import re
 import sys
 
+# The method's former name: read in an older lock, never written.
+OLD_NAME = "can" + "on"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOCK = ROOT / "method.lock.json"
 SKILL = ROOT / "SKILL.md"
@@ -56,7 +58,7 @@ def load(rel):
 
 
 def plain(text):
-    # SKILL.md is written with straight apostrophes; the canon keeps typographic ones.
+    # SKILL.md is written with straight apostrophes; the method keeps typographic ones.
     return text.replace("’", "'")
 
 
@@ -197,7 +199,7 @@ def check_generated():
             if not m:
                 errors.append(f"{rel}: generated block <!-- @generated {name} --> missing")
             elif m.group(2) != fn():
-                errors.append(f"{rel}: block '{name}' differs from the canon copies (run: scripts/canon_check.py write)")
+                errors.append(f"{rel}: block '{name}' differs from the method copies (run: scripts/method_check.py write)")
     return errors
 
 
@@ -211,7 +213,7 @@ def write_generated():
                 return 1
             text = block(name).sub(lambda mo, fn=fn: mo.group(1) + fn() + mo.group(3), text)
         f.write_text(text, encoding="utf-8")
-    print("generated blocks written from the canon copies")
+    print("generated blocks written from the method copies")
     return 0
 
 
@@ -221,17 +223,17 @@ def check_lock():
     listed = {e["file"]: e["sha256"] for e in lock["files"]}
     if set(listed) != set(COPIES):
         errors.append(f"method.lock.json lists {sorted(listed)}, the skill consumes {sorted(COPIES)}")
-    for canon_path, copy in COPIES.items():
+    for method_path, copy in COPIES.items():
         f = ROOT / copy
         if not f.exists():
             errors.append(f"copy missing: {copy}")
-        elif canon_path in listed and hashlib.sha256(f.read_bytes()).hexdigest() != listed[canon_path]:
-            errors.append(f"copy differs from the lock: {copy} (the method changes only in the canon)")
-    return errors, lock.get("canon_version")
+        elif method_path in listed and hashlib.sha256(f.read_bytes()).hexdigest() != listed[method_path]:
+            errors.append(f"copy differs from the lock: {copy} (the method changes only in the method)")
+    return errors, lock.get("method_version", lock.get(OLD_NAME + "_version"))
 
 
 def check_skill():
-    """The hand-written commands table of SKILL.md: every discipline command of the canon, each under its number."""
+    """The hand-written commands table of SKILL.md: every discipline command of the method, each under its number."""
     errors = []
     text = SKILL.read_text(encoding="utf-8")
     discs = load(COPIES["method/disciplines.json"])["disciplines"]
@@ -242,22 +244,22 @@ def check_skill():
             seen.add(cmd.group(1))
             d = next((x for x in discs if x["number"] == int(cmd.group(2))), None)
             if not d or cmd.group(1) not in d["commands"]:
-                errors.append(f"SKILL.md: `{cmd.group(1)}` listed as discipline {cmd.group(2)}, canon "
+                errors.append(f"SKILL.md: `{cmd.group(1)}` listed as discipline {cmd.group(2)}, method "
                               f"{d['commands'] if d else 'none'}")
     wanted = {c for x in discs for c in x["commands"]}
     if seen != wanted:
-        errors.append(f"SKILL.md: discipline commands {sorted(seen)}, canon {sorted(wanted)}")
+        errors.append(f"SKILL.md: discipline commands {sorted(seen)}, method {sorted(wanted)}")
     errors += check_outcome_lists(load(COPIES["method/journey-matrix.json"]))
     conv = load(COPIES["method/convictions.json"])
     titles = re.findall(r"^\d\. \*\*(.+?)\*\*", text.split("## Five convictions", 1)[-1].split("\n## ", 1)[0], re.M)
     want = [plain(c["title"]) for c in conv["convictions"]]
     if titles != want:
-        errors.append(f"SKILL.md: convictions {titles}, canon {want}")
+        errors.append(f"SKILL.md: convictions {titles}, method {want}")
     for phrase in (conv["thesis"].rstrip("."), conv["question"].rstrip("?")):
         if phrase.lower() not in text.lower():
-            errors.append(f"SKILL.md: the canon's '{phrase}' is missing")
+            errors.append(f"SKILL.md: the method's '{phrase}' is missing")
     if "cleverness of the idea" in text:
-        errors.append("SKILL.md: the refrain retired in canon 2.0.0 is still there")
+        errors.append("SKILL.md: the refrain retired in method 2.0.0 is still there")
     return errors
 
 
@@ -270,6 +272,29 @@ ITEM = r"\*{0,2}[A-Za-z]+\*{0,2}"
 # A closed list: "a, b, c or d" (ends on or / and), or "a, b, c, d" ending a cell, a clause or the line.
 LISTS = [re.compile(rf"{ITEM}(?:, {ITEM})+,? (?:or|and) {ITEM}"),
          re.compile(rf"{ITEM}(?:, {ITEM}){{2,}}(?=\s*(?:\||[.;:)]|$))")]
+
+
+def check_old_name():
+    """The method's former name never comes back in a file of this repository. The only exception is the legacy value
+    between straight double quotes (the reference migration of an older exchange file, read and never written).
+    "canonical" (a canonical JSON form) does not name the method."""
+    errors = []
+    word = re.compile(OLD_NAME + r"(?!ical|iq)", re.I)
+    legacy = re.compile('"' + OLD_NAME + '"')
+    for path in sorted(ROOT.rglob("*")):
+        rel = path.relative_to(ROOT)
+        if not path.is_file() or rel.parts[0] in (".git", "dist") or "__pycache__" in rel.parts:
+            continue
+        if word.search(str(rel)):
+            errors.append(f"{rel}: the method's former name in the path")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            if word.search(legacy.sub("", line)):
+                errors.append(f"{rel}:{n}: the method's former name")
+    return errors
 
 
 def check_outcome_lists(matrix):
@@ -299,7 +324,7 @@ def check_outcome_lists(matrix):
                         if len(set(items) & outcomes) >= 3:
                             extra = [w for w in items if w not in outcomes]
                             if extra:
-                                errors.append(f"{rel}:{n}: outcome list {items} has {extra}, canon {sorted(outcomes)}")
+                                errors.append(f"{rel}:{n}: outcome list {items} has {extra}, method {sorted(outcomes)}")
     return sorted(set(errors))
 
 
@@ -309,9 +334,10 @@ def main(args):
     errors, version = check_lock()
     errors += check_generated()
     errors += check_skill()
+    errors += check_old_name()
     for e in errors:
         print("ERROR", e)
-    print("canon check:", "OK" if not errors else f"{len(errors)} error(s)", "· canon", version)
+    print("method check:", "OK" if not errors else f"{len(errors)} error(s)", "· method", version)
     return 1 if errors else 0
 
 

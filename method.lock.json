@@ -1,30 +1,30 @@
 {
- "canon": "rocket-method (the method's source)",
- "canon_version": "2.5.1",
+ "method": "rocket-method (the method's source)",
+ "method_version": "2.5.2",
  "files": [
   {
    "file": "method/journey-matrix.json",
-   "sha256": "6c05712465ef8598be1a303d015e6758467c944ba70d7c30394e3a49c32e1ffb"
+   "sha256": "61d242c53f77666ef38c57e9002fabe0162c494f71cac838740c523f5c67074e"
   },
   {
    "file": "method/disciplines.json",
-   "sha256": "4c8a32c7e2ed32a6913bb5f67063fae97a6a8ff157eba67a5845e31acdb7225c"
+   "sha256": "d1a7098cf2f7e7ac73e6d8044a6dad569059af953c0535090e8c2242683965a9"
   },
   {
    "file": "method/convictions.json",
-   "sha256": "504a697b1ea8de2dd09ed1eab88e0e1b36afc28a193b7c9ae24f2a6d182f58e3"
+   "sha256": "70d8dad2654a0f08b5bf776c470b12f122f1a125d1108ce104135252e9570f0a"
   },
   {
    "file": "method/scales.json",
-   "sha256": "9d4783b9c6f30f9ed38b41a2ea0021cec32504b1f15ddd1fb0e2aec56ea5bdec"
+   "sha256": "2141a6ed018b403ec99c598e71b32f41b07513e947e0001211aace5826c2fc92"
   },
   {
    "file": "method/legacy-map.json",
-   "sha256": "8c72efefe3ce256402099f9aa63165800c3719c8eb228efd2d9401455a912569"
+   "sha256": "ba62a0fafe701fd462f532ca28552a9ee84da8fddf575b96e5e51c8774c21388"
   },
   {
    "file": "exchange/rocket-project.schema.json",
-   "sha256": "7a1cd3e3a112cb760ba04e738804a02adce15409451f882a1038dc2c38f6f493"
+   "sha256": "ab20a8e3cfd39584ae4f5c7588af76fa027cf37a7a350ddcf28bc311c6550a05"
   },
   {
    "file": "exchange/exchange-keys.json",
@@ -32,19 +32,19 @@
   },
   {
    "file": "exchange/exchange-migration.json",
-   "sha256": "985cbacb9b02cd7da20edf62da2aa5a9d6e343a618d3736294b4217b4af4e445"
+   "sha256": "c9f18a454ca203a600882de185a279feeb0427500d21ea1034a5a6b405126bba"
   },
   {
    "file": "exchange/rocket-format4.schema.json",
-   "sha256": "0186c22a32286d1bc25dd00372a2e5f0e7c2ef55743258430ad745ca066f5ab1"
+   "sha256": "feb17351b6e4b6315343b664b167ee2aad7131cadd998c03cb93ba1b090aad93"
   },
   {
    "file": "exchange/format4-rules.json",
-   "sha256": "85014eb86e63553f8da047837859a8ea922433277c9bca40927e74a6d0f04cbf"
+   "sha256": "4d4b1131bcc99751634a5dacd0246584e7651c3197ce3ca694d9d172dc358599"
   },
   {
    "file": "method/steps.json",
-   "sha256": "e8b4cc2e150a2495f9113803569e335356f5b15e62767fac060b879044c4fcc5"
+   "sha256": "c5acb4f9d2a5a33bbe9497da8dcd7f96c64927c770e63114cedb443c5386f431"
   }
  ]
 }

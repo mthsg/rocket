@@ -1,7 +1,7 @@
 {
  "format": "rocket-scales",
  "format_version": 1,
- "canon_version": "2.5.1",
+ "method_version": "2.5.2",
  "note": "The evidence scale, the only one. English as written in the skill (reference/audit.md); French is a plain translation.",
  "scales": [
   {

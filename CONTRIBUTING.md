@@ -6,7 +6,7 @@ Thank you for wanting to make rocket better. Contributions that make the skill m
 
 1. Open an issue that says what you want to change and why: the request that went wrong, the rule that is missing, the reference that is unclear.
 2. Fork the repository, make the change on a branch, and open a pull request against `v4.0`.
-3. Run the checks before you open it: `python3 scripts/canon_check.py` and `bash scripts/build-zip.sh` must both pass.
+3. Run the checks before you open it: `python3 scripts/method_check.py` and `bash scripts/build-zip.sh` must both pass.
 4. Add a line to `CHANGELOG.md` saying what changed for the person who uses the skill.
 
 ## Sign your work
@@ -30,4 +30,4 @@ Contributions are received under the [Apache License, Version 2.0](LICENSE), the
 
 ## Where the method lives
 
-The method itself (the twelve disciplines, the stages and their gates, the exchange format with Launchpad) is maintained by Mathieu Seguy. This repository keeps a versioned copy. The copies in `reference/` (`journey-matrix.json`, `disciplines.json`, the exchange files and the others listed in `method.lock.json`) are never edited here: `scripts/canon_check.py` refuses the build when they drift. Propose method changes to Mathieu first, then update the skill’s checked copy. Open an issue for it, and say what you would change and why.
+The method itself (the twelve disciplines, the stages and their gates, the exchange format with Launchpad) is maintained by Mathieu Seguy. This repository keeps a versioned copy. The copies in `reference/` (`journey-matrix.json`, `disciplines.json`, the exchange files and the others listed in `method.lock.json`) are never edited here: `scripts/method_check.py` refuses the build when they drift. Propose method changes to Mathieu first, then update the skill’s checked copy. Open an issue for it, and say what you would change and why.

@@ -1,10 +1,6 @@
-## 4.0.0-beta.102
+## 4.0.0-beta.103
 
-Learn now reads the path, not only the product.
-
-- At a review that ends on iterate, pivot or sunset, Rocket asks which step gave way, was skipped or was done too lightly for the size of the bet.
-- Run `learn` on a project that is already closed, or that was never run with Rocket, to hold a post-mortem: the record rebuilt from sources, two diagnoses, and no decision to take.
-- Each step that gave way ends on a proposed adjustment to how your organisation runs the path. Once accepted, it is kept in `PMM.md` for the next project.
+A maintenance update. Rocket follows method 2.5.2, which renames technical identifiers only. The method and the way Rocket works do not change, and existing projects and `.rocket` files are read as before.
 
 **Claude.ai or the Claude app.** Download `rocket.zip` from Assets and upload it under Settings → Capabilities → Skills.
 
