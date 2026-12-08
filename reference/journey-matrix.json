@@ -1,7 +1,7 @@
 {
  "format": "rocket-journey-matrix",
  "format_version": 2,
- "method_version": "2.5.2",
+ "method_version": "2.5.3",
  "note": "The journey of the rocket method for a program: eight stages, what each ends on, and for each of the twelve competences its role at that stage. Rows are identified by the key of the competence and are by command: 'position' has two (position, message). 'outcomes' lists the closed values of the decision; the offer gate's outcome is free text. 'governance' is what discipline 12 (operate) brought in method v1: it now belongs to the stage and its gate. A null text has no validated wording yet in that language. An object or path profile can move a role (reference/objects.md).",
  "roles": [
   "leads",

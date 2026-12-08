@@ -1,7 +1,7 @@
 {
  "format": "rocket-disciplines",
  "format_version": 2,
- "method_version": "2.5.2",
+ "method_version": "2.5.3",
  "note": "Method v2: the map of the twelve competences decided on 2026-11-14. A competence is identified by its key, never by its number: the number is a display order, not the order of the process. Keys follow ^[a-z]+(_[a-z]+)*$. 'operate' is no longer a competence. Only public fields live here: every older name (numbers, slugs, anchors, titles, commands, book v1 chapters) is in legacy-map.json.",
  "open_points": [
   {
