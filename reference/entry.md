@@ -1,5 +1,7 @@
 # entry: stage 6, market entry
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
 `rocket learn` after the go (earlier `rocket entry`) runs the rollout of Launch & learn (step 6, stage 6). Each phase of the rollout ends on a rollout check (internally the first reading): expand, hold or roll back, under the rollback rule; to the user, say "rollout check", never "first reading" or "gate". Once the last rollout check is written, `rocket learn` runs the review ([review.md](review.md)). Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage

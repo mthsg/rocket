@@ -6,6 +6,8 @@
 
 Deals are lost to "price" or "timing" with no buyer interview behind the label, a rival's move worries Sales, a battlecard is requested, the no-decision rate is high or unknown, or the audit scored 02 at 0 or 1.
 
+When revisiting a decision with an earlier brief, lead with what the new evidence changes for the buyer and whether that changes your recommendation. If the evidence only confirms the previous view, say so briefly. Without a baseline, avoid claiming a trend.
+
 ## Context needed
 
 From PMM.md: real alternative and rivals, segments, recent losses and evidence. If missing (in Assist, assume and name; in Decision, ask after the provisional assessment): what do buyers do instead of buying you, which rivals actually appear in deals, and what do the last ten losses say (CRM reason, notes, interviews).

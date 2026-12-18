@@ -25,6 +25,11 @@ Exchange: format 4 · project_id [none yet, or the ULID] · last export [none, o
 | Tier: proposed at init when the project covers stage 5, else at the offer decision (1, 2, 3, with the reason); frozen at the offer decision | Proposed: · Frozen: | |
 | What exists already (documents, connected sources, earlier deliverables) | | |
 
+## Commitment and context
+
+Economic intent: ____ · Maturity and dated evidence: ____ · Investment exposure and reason: ____ · Parent launch if grouped: ____
+Proposed commitment by object: ____ · Authorized scope or pending: ____ · Decider, date, evidence, cap and next check: ____
+
 ## Timing
 
 | Milestone | Date or relative day | Status |

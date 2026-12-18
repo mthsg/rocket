@@ -1,6 +1,10 @@
 # review: stage 7, the review and its gate
 
-`rocket learn` (earlier `rocket review`), once the rollout is read, runs the review of Launch & learn (step 6, stage 7) and assembles `decision-review.md`, from [gate-growth-review.md](../templates/gate-growth-review.md) (a project that holds `gate-growth-review.md` keeps it). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. On a project already closed, or one run outside Rocket, `learn` holds a post-mortem instead (below): no decision, lessons and adjustments to the path. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
+Apply [decision economics](economic-reading.md) to the next commitment. Keep a light case short. Separate recommended scope from authorization and cite evidence at the claim.
+
+`rocket learn` (earlier `rocket review`), once the rollout is read, runs the review of Launch & learn (step 6, stage 7) and assembles `decision-review.md`, from [gate-growth-review.md](../templates/gate-growth-review.md) (a project that holds `gate-growth-review.md` keeps it). The decision: scale, iterate, pivot, maintain or sunset, or the review stays open. For a lessons-only request on a closed or external project, `learn` holds a post-mortem instead (below): no decision, lessons and adjustments to the path. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 
@@ -111,7 +115,7 @@ An iterate or a pivot is recorded only with the stage the decider names. Until i
 
 The review sets the next review dates with the team (D+30, D+60 and D+90 are the usual marks, then a monthly adoption review with a decision log and a quarterly portfolio review) and the owner of each.
 
-**The review stays open when a threshold cannot be read yet.** "We do not know yet" is not an outcome, and "decide later" is still forbidden: an open review names the measure, the threshold and the reread date, and the approved plan carries on as it is. The gate keeps its status "in progress", nothing is recorded as a decision, and the review closes later with one of the five outcomes.
+**The review stays open when a threshold cannot be read yet.** In a retrospective without original targets, follow lifecycle section 6. Record missing targets and proposed future checks separately. The following scheduling rule applies to planned reviews. "We do not know yet" is not an outcome, and "decide later" is still forbidden: an open review names the measure, the threshold and the reread date, and the approved plan carries on as it is. The gate keeps its status "in progress", nothing is recorded as a decision, and the review closes later with one of the five outcomes.
 
 - **A review held before the horizon of a threshold** reads that level "not conclusive yet" and stays open on it, with the date it will be readable. An outcome can still be decided on another level already readable (an iterate on a message or readiness gap shown with its evidence); the level that cannot be read keeps its measure, threshold and reread date in section 7 of the gate file and as the next review's plan line, without counting as a decision.
 - **The rank of a review** (`G-REVIEW`, `G-REVIEW-2`…) is given when the review opens, in the order reviews are held; a review only planned has a date and no rank yet.

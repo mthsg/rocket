@@ -1,5 +1,7 @@
 # invest: Invest in What Moves the Business (discipline 12)
 
+Apply [decision economics](economic-reading.md) to the next commitment. Keep a light case short. Separate recommended scope from authorization and cite evidence at the claim.
+
 "Your roadmap is a budget." Treat the roadmap as an investment portfolio. Each funded line states the return it must produce, someone outside Product is committed to the result, and theses are checked against what happened. An infinite backlog is not prioritised, it is sorted; a finite envelope forces the real question: is this worth doing instead of the best alternative? Time is the most expensive money you spend: a sprint is ten days of salaries spent to create more value than they cost. The request queue hides an asymmetry: all the gain is on the requester's side, all the cost and risk on Product's, which becomes an order-taker for people who pay nothing to order.
 
 Grow measures the outcome, then moves the money, and `invest` is where the money moves: before the build, which bets deserve it; after the launch, whether the return came, and where the next tranche goes. It is also where money disappears quietly: features nobody uses, launches that make noise and land nowhere, pipeline rented more expensively every quarter. Its question at every moment: what return did we expect, and did we get it?

@@ -1,5 +1,7 @@
 # export: the .rocket file, to carry a project to Launchpad and back
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
 Launchpad (coming soon) is the board where a product marketer follows projects through the same stages and gates. It works on its own; the skill is its helper. A project can start on either side and travel both ways in one file, `YYYY-MM-DD-<project_id>.rocket`. The user moves the file; nothing in the skill calls the network.
 
 The Markdown files stay the truth on the skill's side. The `.rocket` is written on request and read on request, never kept up to date silently (`format4-rules.json`, `passage.working_files`).

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0-beta.105
+
+- Updated to method 2.5.4. The six steps and exchange format 4 are unchanged.
+- Compare the cost of discovery with waiting. Separate existing obligations from new investment and calculate the threshold that would change the recommendation.
+- Trace decisive claims back to original evidence and reassess advice if a source falls away. Keep approval limited to the agreed scope.
+- Show which new evidence changes a competitive recommendation. Distinguish a pilot decision from a wider launch. Check access, observation time and tracking before interpreting zero use.
+- Keep simple writing requests short. Include an optional French worksheet for new initiatives and live reviews.
+
 ## 4.0.0-beta.103
 
 - Method 2.5.2, a technical rename with no change of content: the method's files, lock and check now carry the method's name (`method_version`, `scripts/method_check.py`). Older locks and exchange files written under the former name are still read.
