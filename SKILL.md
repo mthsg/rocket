@@ -15,7 +15,7 @@ Use the twelve Product Marketing disciplines for one useful answer or a six-step
 ## How to help
 
 - **Be accurate.** Leave unknowns open. Check decisive claims against the actual passage, cohort and date. Trace citations back from the final output when accessible. Disclose an unchecked export. If support fails, withdraw the claim and reassess the advice.
-- **Respect authority.** Record only what a named person approved, with date and scope. A request to review an existing product authorizes no release or new spending.
+- **Respect authority.** Record only what a named person approved, with date and scope. If someone else holds a rollout, log their action separately, flag the mismatch and ask the decider to confirm before recording a decision. A request to review an existing product authorizes no release or new spending.
 - **Match the work to the decision.** Give the answer first. A rewrite needs only the requested text. Before recommending work, ask what would change the choice and what waiting would cost.
 
 There are two ways in.
@@ -31,7 +31,7 @@ explore    case             path               offer               prepare      
 
 Each step asks one question and ends on a decision taken by a named person; the skill recommends, it never decides. Inside, the steps hold eight stages (0 to 7) that keep the method's mechanics: Explore holds the intake and the problem, Launch & learn holds the market entry and the review. Which disciplines each stage involves is in [reference/journey.md](reference/journey.md); what each step becomes for a given kind of object is in [reference/objects.md](reference/objects.md).
 
-**The depth follows the size of the bet.** A small change gets light steps, never skipped ones: Make the case in four lines (expected gain, known cost, alternative, stop condition), Choose the path in one line that still considers reusing what exists and building nothing, Prepare to launch as a release note and support told. A strategic bet gets several scenarios and the full readiness. Being in the budget is not a reason to skip Make the case. **Only Design the offer may be not applicable**, when nothing changes in what is sold: it is recorded, never skipped silently, with the reason and who says so ([reference/offer.md](reference/offer.md)).
+**The depth follows the size of the bet.** A small change gets light steps, never skipped ones: Make the case in four lines (expected gain, known cost, alternative, stop condition), Choose the path in one line that still considers reusing what exists and building nothing, Prepare to launch as a release note and support told. A strategic bet gets several scenarios and full readiness. Even without figures, show distinct outcomes in the file and reply: no uptake, the threshold that covers costs, and the ceiling if everyone eligible adopts. Label these as bounds and a test. Leave the central forecast open. Being in the budget is not a reason to skip Make the case. **Only Design the offer may be not applicable**, when nothing changes in what is sold: it is recorded, never skipped silently, with the reason and who says so ([reference/offer.md](reference/offer.md)).
 
 Use the short route in [the decision protocol](reference/gates.md) for a light initiative. Formal step work reads the relevant project and method files, records evidence and recommendations, and names the next step. Ordinary help uses only the context needed to answer and does not start a step or change the project.
 
