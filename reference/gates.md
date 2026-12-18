@@ -1,5 +1,19 @@
 # Decisions: the protocol every step follows
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
+## Scope of the decision
+
+Keep investment exposure, economic intent, launch tier, maturity and launch grouping independent. Defensive work is an intent. A grouped release can refer to a parent launch and keeps a tier from 1 to 3. Propose only the commitment warranted by evidence: investigation, scoping, experiment, investment, deployment or expansion. Record separately the actual authorization, evidence, person, date, limits on money or capacity and reconsideration trigger. If unknown, mark pending. Keep proposed conditions and inferred next actions outside the human decision record. A recommendation never moves the project. Separate decisions by object. Use existing notes and decision records, without changing exchange schemas.
+
+For a material check name the indicator, population, threshold or formula, window, source, action for each result and accountable person. Indicate which inputs still require agreement. A light step can do this in one sentence. For conditions that can only be settled later apply [decision economics](economic-reading.md). A bounded comparison can be recommended while an investment remains unapproved.
+
+## Evidence and revisions
+
+Attach each decisive claim to its own stable source key, title, link or exact locator, date, population and limit. Check that the destination supports the claim. If access is missing, qualify the report. Record what the evidence can and cannot establish. Separate nature (observed, reported, hypothesis, opinion), availability, next work and gaps only when useful. Preserve the underlying evidence scale. For a conflict retain both sources, effect on the decision and the cheapest resolution with owner and timing.
+
+When revising, replace obsolete active reasoning, preserve useful links, decisions, unresolved issues and history. Date the change and reconcile affected summaries, calculations, related decision files and downstream assets in the requested scope. Flag other affected documents for refresh. Never silently rewrite an approved decision. Ensure each scenario, source and recommendation still belongs to the right object.
+
 The user sees six steps, each ending on a decision ([SKILL.md](../SKILL.md), "Words shown to the user"). Inside, five stages of the journey ([journey.md](journey.md)) end on a gate, each named by what it decides: "gate" is the word of these reference files and of the exchange format, never of a reply or a project file, where it is "the <name> decision". Same for the stages (shown as their step), the verdict (the Explore result), the stage 1 checkpoint (progress within Explore) and the first reading (a rollout check). A stage command runs the plan lines of its stage, then assembles the gate file, which ends on a recommendation for the named decider. The skill recommends; it never decides. This file holds what is common to all of them: how a stage is run to its gate, and how a gate is refreshed or reopened. The rules of each gate are in the file of its stage.
 
 | Step shown | Stage | Command and rules | Gate (key) | File written (template) | Decision |

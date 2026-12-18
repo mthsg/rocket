@@ -1,5 +1,8 @@
 # Offer decision: [object]
 <!-- rocket:template gate-offer-decision -->
+
+<!-- Show plan, eligibility and channel separately. Verify scope of each approval independently. An offer exemption is never a signature on a brief. See reference/lifecycle.md. Apply only relevant supplemental rows and merge with existing sections. Do not copy this note. -->
+
 <!-- Choose the path (step 3, stage 3, `rocket path`) and Design the offer (step 4, stage 4, `rocket offer`): the path decision and the offer decision, in one file, written to the project as `decision-offer.md`. For a small change to an existing product the path may be one line, which still considers reusing what exists and building nothing. When nothing changes in what is sold, the offer is not applicable: section 3 holds the reason, who says so and the date, and sections 4 to 7 are left out. In the file, say decision, never gate. The path: nothing new, build, buy, partner or a mix, with what is committed to it (sections 1 and 2). The offer: which offer, for whom, at what price or in which plan, through which route; then the tier frozen and the launch brief started (sections 3 to 8). When the path is in question (buying or partnering is the candidate path), assemble sections 1 and 2 first and leave the others "not started". When it is not, section 2 holds one line and the path is decided with the offer. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/path.md` and `reference/offer.md`. Do not copy this comment into the deliverable. -->
 
 Project: · Decider: · Revenue owner (signs price and entitlements): · Decision asked for by: · Decision asked: [path, offer, both] · Path in question: [yes, no] · Status, path: [draft, awaiting inputs, ready for decision, decided, reopened] · Status, offer: [not started, draft, awaiting inputs, ready for decision, decided, not applicable, reopened] · Conditional on: [none, the business case decision, the path decision]
@@ -8,7 +11,9 @@ Project: · Decider: · Revenue owner (signs price and entitlements): · Decisio
 
 The recommendation, labelled opinion, in two sentences, with the evidence behind it. This section reads on its own; the detail below does not repeat it.
 
-- The path recommended, and what it asks to be underwritten:
+- Smallest credible path, best alternative and what would reverse the choice:
+- Time to first value, incremental economics versus keeping the current path and exit cost:
+- Proposed commitment versus actual authorization (person, date, capacity, evidence and next check):
 - The offer recommended (stage 4):
 - Confirmed by whoever brought the need that the offer covers it (who, date), or the gap accepted:
 - Questions the functions will ask, each with its answer or who gives it:
@@ -105,3 +110,12 @@ A decision reopened by later work on the same decision (a compare, a challenge, 
 | Date | What changed | Evidence behind it |
 |---|---|---|
 | | | |
+
+## Approval evidence
+
+| Scope | Proposed action and reason | Exact human authorization and locator | By and date |
+|---|---|---|---|
+| Path | | | |
+| Offer | | | |
+| Tier | | | |
+| Launch brief | | | |

@@ -1,5 +1,7 @@
 # Project files, markers, language and batch mode
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
 The rules for reading and writing project files. `init` creates them; formal stage and gate commands maintain them. Ordinary Assist requests, even when project context is used, do not write files or advance state unless explicitly asked.
 
 ## The layout
@@ -84,7 +86,7 @@ One rule replaces every other: **nothing is written to a file without a status.*
 
 - A fact carries its source (document, connector and filter, person and date).
 - An inferred entry is a hypothesis marked "inferred from <source>". `init` may write it.
-- It becomes a fact when the user confirms it or when a second source of a different kind establishes it; the line is then updated with a date.
+- Apply the ground rules in SKILL.md before promotion. Date the change and retain the evidence. User confirmation proves what was reported or authorized within the person’s remit.
 - An opinion carries whose it is.
 
 A claim that cannot carry any of these is not written.
@@ -135,7 +137,7 @@ When the user asks to keep it, its deliverable goes to `pmm/topics/<topic>/<temp
 Triggered by `--batch`, by a request such as "no questions", "async", "do it all", "sans questions", "en asynchrone", "fais tout", or by a one-shot context. In an interactive session, a round of questions that gets no answer switches the rest of the command to batch rules; say so.
 
 1. **No question, no wait.** Ask nothing and wait for no go between passes or commands.
-2. **Every assumption carries a status.** Write it as a hypothesis "inferred from <source>", or "default, no source" when nothing supports it (decider "to confirm", tier proposed at 2 when nothing argues for another). Nothing inferred is presented as confirmed.
+2. **Every assumption carries a status.** Write it as a hypothesis "inferred from <source>", or "method default, unconfirmed" only for an explicit method convention kept outside factual fields (decider "to confirm", tier proposed at 2 when nothing argues for another). Nothing inferred is presented as confirmed.
 3. **Run what was asked, in causal order.** The stages asked for, in order, then each gate file. Save every file, update the plan and the index.
 4. **Write the checkpoints instead of waiting for them.** After each deliverable, a dated line in the "Checkpoints" section of `PROJECT.md`: what was produced or recommended, which working hypotheses changed, what the next step will use.
 5. **Never cross a gate**, the path gate included ([path.md](path.md), "Two gates in one file"), nor a confidentiality rule of the project ([objects.md](objects.md)). A batch returns the gate deliverable with its recommendation and the status set by [gates.md](gates.md), step 9 ("ready for decision" or "awaiting inputs"), names the decider, and never marks a gate decided nor declares a go. Work that would reopen a decided gate is noted in the gate file as "pending review by the decider", and the gate is left as it is ([gates.md](gates.md), "Reopening a decision"). If later stages were asked for, it continues on the stated hypothesis that the pending recommendation is accepted, and marks every downstream deliverable "conditional on the <gate> decision". If the recommendation is to stop or park, it stops there and says what it did not run. If it is reshape with a test to run first, it stops there too. After a gate "awaiting inputs", it runs to the next gate in full; for the gates after that it writes the gate file only, and the plan lines say what each deliverable waits for. If it is reshape to a narrower object, it runs the later stages on the reshaped object only, and puts the reshape's test first in the plan as a blocking prerequisite of the next gate.

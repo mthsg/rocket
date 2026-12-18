@@ -1,5 +1,9 @@
 # problem: stage 1, problem and market
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
+For decisive evidence, separate the existence of internal work, exposure, customer behaviour and the outcome for the customer. Compare observed alternatives with the status quo. Split segments with different buyers or economics. Record conflicting sources and the boundary of each inference under [the decision protocol](gates.md).
+
 `rocket explore` on a project past the intake (earlier `rocket problem`) runs the rest of Explore (step 1, stage 1). It ends on the reading of the problem (established, established in part, not established), recorded as progress within Explore, with no decision file and no decider; to the user, say "Explore" and "progress", never "checkpoint" or "stage 1". Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage

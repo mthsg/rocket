@@ -1,12 +1,16 @@
 # rocket
 
-A Product Marketing skill for Claude, driven by commands. It runs the rocket.pm method on your own work, two ways: **Get expert help** on one question, an analysis or a deliverable, with no project and no tracking unless you ask; or **Run an initiative**, a project followed through six steps, from the moment an idea comes in to the review that reads the money it made. Six steps to guide the work. The right decisions at the right moment. No ceremony when you just need help.
+A Product Marketing skill for Claude. **What would have to be true for this to be worth building?**
 
-Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill for Claude, not an Anthropic product. Product Marketing is the function that turns a product into a business: it connects what you build to the market you sell into, the promise you make to the value the customer understands, and both to the revenue you collect.
+- **Ask a question.** Should reporting be part of the standard plan? Get a working recommendation without creating a project.
+- **Run an initiative.** Take a new opportunity through six decisions, from the first customer problem to the return on the investment.
+- **Review a live product.** Which promises must you keep? Is another week of engineering worth more here than elsewhere?
 
-**Building products is an investment activity.** Every step of the journey is a decision to put more money, time and people behind an idea, or not, and every recommendation answers the same question: **what would have to be true for this to be worth building?**
+**Building products is an investment activity.** Your team decides what to fund. Rocket helps compare the customer outcome, the value your business can capture and the work that would have to wait.
 
-This is version 4.0.0-beta.103. It is written for the person who does the work: a product marketer, a product manager or a founder.
+Built by Mathieu Seguy ([rocket.pm](https://rocket.pm)). An independent skill for Claude, unaffiliated with Anthropic.
+
+This is version 4.0.0-beta.105. It includes method 2.5.4. [Install Rocket](#install).
 
 ## The journey: six steps, from an idea to revenue
 
@@ -33,7 +37,7 @@ Every initiative starts in Explore. Ideas can be merged, parked with a trigger t
 
 The durations are starting points for the working session. Collection and observation take the time they need. A quick AI-assisted benchmark can surface examples from sources you can verify. Keep the source alongside the observation and label the inference as a hypothesis. If a change leaves what you sell untouched, the offer decision can be recorded as not applicable with a reason, a name and a date.
 
-At the review, the two questions are kept apart: is the offer worth keeping as it is, and does the next increment deserve new means? An iterate names the step it reopens; maintain keeps the offer and stops developing it; sunset withdraws it, designed like a launch. When a threshold cannot be read yet, the review stays open with its measure, its threshold and the date it will be read again: "we do not know yet" is not a decision.
+A review can stay open while the service keeps running. Record what you can verify, the next event worth observing and who can check it. Maintaining a product still takes support. Withdrawing it can require a migration. Compare those costs before deciding where to spend more.
 
 A step does not belong to one discipline. Each one says which of the twelve it involves: which lead, which contribute, and which must wait, and who must agree at its decision. `invest` leads the business case and the path, long before the launch; distribution matters as soon as you ask whether you can reach the people who have the problem. That matrix is the heart of the method ([reference/journey.md](reference/journey.md)).
 
@@ -60,38 +64,48 @@ Other commands: `init` (scope a project), `audit` (score the evidence for the ne
 
 Coming from an earlier version: the earlier step commands still work (`triage` and `problem` run Explore, `readiness` runs Prepare to launch, `entry` and `review` run Launch & learn; the skill says so once per project), and a project already started resumes at the right step. `land` now means the first value, and the launch is `launch` (the skill says so the first time); `activate` is split into `land` and `expand`; the pillar shortcuts (`understand`, `shape`, `launch`, `grow`) are gone.
 
-## What it holds you to
+## What supports a decision?
 
-- **Think of everything.** Each discipline carries the list of every input a senior PMM would check: competitive intelligence well beyond a rival's homepage, market catalysts, every seat at the buying table, pricing inputs, readiness in every function.
-- **Evidence or nothing.** Every claim is a fact with its source, a hypothesis, or an opinion with its author. No invented figure, no invented quote. An empty box is next week's work.
-- **No cost made up.** The skill never estimates a cost, an effort or a threshold. Those come from your team; when one is missing, it says which, and who can give it.
-- **The business, at rough grain.** Does it move the top line or the bottom line? What return, what payback, what does it cost to acquire a customer on the route it will use? A range can be enough when it covers the plausible outcomes and the trade-off is clear.
-- **The numbers come from you; the skill does the arithmetic.** It structures the drivers, the counterfactual, the scenarios, the return, the payback and the break-even from your team's figures. It never supplies a value, not even an "illustrative" one.
-- **Build, buy or partner, asked early.** At intake, then settled at the path. When buying clearly costs less than rebuilding something that does not differentiate you, that is the answer.
-- **The status quo is the competitor you forget.** Rarely the biggest competitor, the one most often forgotten: doing nothing is always the simplest option for a buyer. It is on the field with the rivals, every time.
-- **One decision, one named owner.** And before each decision, who must agree: you ask them, and you record the answer.
-- **Your data, when connected.** If a CRM, call recordings, analytics, a support tool or billing is available in Claude, each command says what to pull and uses it before asking you.
+- **Evidence.** A campaign open tells you someone opened a message. Did the customer see the offer, use it and get the intended result? A missing record leaves that answer open.
+- **Economics.** Rocket can calculate a break-even point from your inputs. Your team decides what return is worth pursuing.
+- **Authority.** An agreement to investigate covers only that investigation. Record who approved what and when.
+- **Access.** Your host and permissions determine which sources and exported files can be checked. Verify decisive citations against the original passages before committing resources.
+
+## Review a live feature
+
+In this fictional example, customers can already export invoices. A partner wants a deeper integration.
+
+```text
+rocket learn
+The pilot report arrives Friday. Should we start scoping the integration now?
+What would we lose by waiting? What would change your recommendation?
+```
+
+If a customer needs an existing export tomorrow, handle that commitment today. The integration can still wait for the report. If the intended buyers never had access to the first version, look for evidence about those buyers separately.
+
+See [review guidance](reference/lifecycle.md) for existing products and [decision economics](reference/economic-reading.md) for the calculation. The [French worksheet](templates/initiative-fr.md) is optional.
 
 ## A typical project
 
-The example below is invented. Tidewell sells scheduling software to small maintenance companies.
+Suppose your team sells scheduling software to maintenance firms.
 
 ```
-rocket explore "Sales wants an invoicing module, half our lost deals mention it"
+rocket explore "Sales wants an invoicing module. What should we check first?"
 ```
-Claude restates the idea as a problem, checks what traces exist, gives a first guess at build, buy or partner, and recommends going on to study it. It asks whoever brought the idea to confirm the problem as restated.
+
+Find the last job where billing broke down. Could a change to the existing export solve it? If the answer would change what you fund, agree on the smallest useful check and who can authorize it. Continue below only if the team approves a study.
 
 ```
 rocket init
 rocket audit
 ```
-The project is scoped: its object, the steps it will cover, the decision expected and who takes it. Use the audit when it can uncover a gap that changes the decision. For a light initiative, go straight from init to the current step.
+Identify the decision, the person who owns it and any earlier approvals. Use the audit when it can uncover a gap that changes the decision. For a light initiative, go straight from init to the current step.
 
 ```
 rocket explore
 rocket case
 ```
-Explore goes on: who has the problem, how hard, what they do instead. Then the business case, sized against what would happen anyway, with a few lines the customer would read on the day the thing exists. It ends on a recommendation for the decider: pursue, reshape, park or stop.
+Explore goes on: who has the problem, how hard, what they do instead. Then the business case, sized against what would happen anyway, with a few lines the customer would read on the day the thing exists. It ends on a recommendation for the person deciding whether to invest, reshape, defer or stop.
 
 ```
 rocket path
@@ -117,7 +131,9 @@ rocket compete "why do we lose to the spreadsheet?"
 rocket challenge "we should make the entry plan free to fight the free alternative"
 ```
 
-The discipline works on the topic alone, and keeps its deliverable apart from your projects. A plain question gets its answer in the reply; work of substance gets the discipline's deliverable.
+For a first try, paste a rival’s announcement and your last sales note. Ask `rocket compete "Should we change what we tell buyers?"` You get a recommendation, the evidence behind it and what would change it. A rival announcing a feature and a buyer switching because of it are different signals.
+
+For a launch review, give `rocket prepare` the intended audience and the latest test results. A team may be ready for a pilot while billing still blocks a paid rollout. The person responsible for the launch makes the call.
 
 `produce` writes a complete draft of one asset (a battlecard, a one-pager, a FAQ, page or email copy, an onboarding message, a section of the Feature Bible), standalone or for a named project, every claim to check listed apart from the copy. A draft is never approved or published by the skill: its owners review and approve it.
 
@@ -153,7 +169,7 @@ In Claude.ai there is no project folder: each file comes back as a document. Kee
 
 ### Check it works
 
-Start a new conversation or session and type `rocket`. The first line of every answer states the version. With no project yet, ask a question or use `rocket explore` to qualify an idea.
+Start a new conversation or session and type `rocket`. Check the version on the command response. With no project yet, ask a question or use `rocket explore` to qualify an idea.
 
 ## Languages
 
@@ -163,4 +179,4 @@ The skill is written in English. Claude answers in the language you write in, an
 
 [Apache License, Version 2.0](LICENSE). You may use, modify and redistribute rocket, including inside a company and in a commercial product or service. When you redistribute it, keep the licence and the [NOTICE](NOTICE), say where it comes from (Mathieu Seguy, rocket.pm) and mark the files you changed. The licence gives no right to the name "rocket" or to rocket.pm (section 6).
 
-Questions, feedback and ideas: [Discussions](https://github.com/mthsg/rocket/discussions). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions, feedback and ideas: [Discussions](https://github.com/mthsg/rocket/discussions).

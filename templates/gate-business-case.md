@@ -1,5 +1,8 @@
 # Preliminary business case: [object]
 <!-- rocket:template gate-business-case -->
+
+<!-- One recommendation and permission boundary per object. For an increment compare against continued operation and the next best use of capacity. See reference/lifecycle.md. Apply only relevant supplemental rows and merge with existing sections. Do not copy this note. -->
+
 <!-- Make the case: the business case decision (step 2, stage 2, `rocket case`). Written to the project as `decision-business-case.md`. Depth follows the size of the bet: for a small change, section 1 and four lines (expected gain, known cost, alternative, stop condition) may be the whole file; never skipped. In the file, say decision, never gate. An opportunity check: is the opportunity worth pursuing? It describes the object only as far as the assessment needs (what, for whom, which existing offer it changes) and does not say how to sell, package, position or price it: a sentence that decides a price, a tier, a channel or commercial terms with a partner belongs to the offer, at stage 4. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). The page is written for the decider: the first section is readable on its own in two minutes. Rules: `reference/case.md`. Do not copy this comment into the deliverable. -->
 
 Project: · Decider: · Decision asked for by: · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the decision it depends on]
@@ -50,6 +53,13 @@ Met, partly met (say what is missing), not met, unknown. A condition's score is 
 ## 4. It is worth it
 
 Horizon (given by the decider): ____
+
+- Customer outcome and unit, separately from company value: ____
+- Capture mechanism, payer and weakest causal link: ____
+- Incremental net contribution versus baseline, costs already included and losses elsewhere: ____
+- Alternative use of the constrained team and relative value: ____
+- Computed sensitivity or inverse bound, input status and source keys: ____
+- Unknown that could reverse the decision, when testable, owner and limit on work before then: ____
 
 | Sub-object | Lever, from the chain to profit of line 6 of `draft.md` (acquisition, expansion, retention, price, cost to serve, minus cannibalisation) | Formula and assumptions | Low | Central | High | Status and source |
 |---|---|---|---|---|---|---|
@@ -135,3 +145,9 @@ A dated line per revision: what changed, which condition or recommendation moved
 | Date | What changed | Evidence behind it |
 |---|---|---|
 | | | |
+
+## Incremental decision per object
+
+| Object | Baseline and horizon | Incremental net contribution | Capacity displaced | Evidence that would reverse the recommendation | Authorized scope and proof |
+|---|---|---|---|---|---|
+| | | | | | |

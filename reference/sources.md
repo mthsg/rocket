@@ -1,5 +1,7 @@
 # Figures and sources
 
+Apply the SKILL.md ground rules before publication. Treat examples and cited studies below as research leads until the original passage has been checked. Preserve claim-level references on every revision. Leave unsupported answers empty and record the reason separately.
+
 Rule: no invented figure. A statistic is cited with its source and year, or not at all. If the source is missing, keep the reasoning and drop the number.
 
 Evidence rules: ARR is not revenue, gross volume is not revenue; a derived ratio is an author's calculation; a constructed illustration is labelled as such; never pair two figures from different dates; a quote of a quote is not a source; a fruitless search is not a refutation.

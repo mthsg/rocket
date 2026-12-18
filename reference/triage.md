@@ -64,12 +64,14 @@ Each line is strong, medium, weak or unknown (say what would settle it; feasibil
 
 One of four, labelled opinion, with the line that decides it:
 
+Which result could change the decision in time? Check who already has it, when it arrives and what would be lost by waiting. Compare a short clarification, waiting and a dedicated study. If only one commitment expires, address that obligation separately. Fund discovery when the [value of earlier information](economic-reading.md) justifies the cost and displaced work. Otherwise recommend the best available action or park with a specific trigger.
+
 - **study**: worth a project; propose `rocket init <project>` with the object and its kind (feature, offer change, segment entry, repositioning) and the candidate path when it is to buy or to partner, the probable sub-objects and the stages to cover (usually from stage 1). Name what the study must learn first: the one or two unknowns that would end it early, and the cheapest evidence for each. Ask whoever owns the roadmap for the study's envelope (people, time, any spend) and the date its decision is due, and record the answer in their words; with no answer the two cells stay empty and the question goes on the card. A study with no end date is a parked idea that costs money;
 - **merge**: it belongs to a project that already exists; name it and add the idea to its working hypotheses or questions;
 - **park**: a sound idea at the wrong time; name the trigger that reopens it (a date, an event, a signal) and who watches it;
 - **drop**: written reason, addressed to whoever brought the idea, so they know why and what would change the answer.
 
-The skill recommends; whoever owns the roadmap decides, or the decider the object profile names. When that person brought the idea and asked for the study, the "study" decision is taken: record it as theirs. In batch, later commands proceed on the verdict as a hypothesis, and open questions stay on the card until a project exists. Record the verdict and, later, the decision on the idea's line.
+The skill recommends; whoever owns the roadmap decides, or the decider the object profile names. Record study only when explicitly authorized by the decider. Asking whether to study grants no resources. In batch, later commands proceed on the verdict as a hypothesis, and open questions stay on the card until a project exists. Record the verdict and, later, the decision on the idea's line.
 
 ## Step 5: record and close
 

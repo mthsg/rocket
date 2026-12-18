@@ -1,5 +1,8 @@
 # Go / no-go to market: [object]
 <!-- rocket:template gate-go-no-go -->
+
+<!-- For existing operations without a new launch replace launch-only rows with the operating record from lifecycle section 5. Distinguish review permission, operations and launch. No inferred tier or signer. See reference/lifecycle.md. Apply only relevant supplemental rows and merge with existing sections. Do not copy this note. -->
+
 <!-- Prepare to launch: the go / no-go decision (step 5, stage 5, `rocket prepare`), written to the project as `decision-go-no-go.md`. Light for a small change (release note, support told), complete for a new offer (billing, sales, support). In the file, say decision and rollout check, never gate or first reading. The skill frames the launch and structures the Feature Bible; the teams own and approve the Feature Bible's content (the skill drafts a section on request). Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/readiness.md`. Do not copy this comment into the deliverable. -->
 
 Project: · PMM owner: · Decider: · D0: · Tier (frozen on ____): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened] · Conditional on: [none, or the offer decision]
@@ -68,3 +71,15 @@ On the day of the decision, each criterion reread as it then stands, in one date
 | Date | What changed | Evidence behind it |
 |---|---|---|
 | | | |
+
+## Existing operation without a new launch
+
+Use this block in place of launch-only rows. Keep the decision record open unless the specific action was approved.
+
+| Control | Dated evidence and coverage | Gap and decision affected | Responsible person or proposed check |
+|---|---|---|---|
+| Live version, scope, eligibility and exposure | | | |
+| Support, liabilities and avoidable cost | | | |
+| Incidents, escalation and safe withdrawal | | | |
+| Existing observations and access | | | |
+| Review window and trigger | | | |

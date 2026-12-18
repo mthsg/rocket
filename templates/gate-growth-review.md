@@ -1,5 +1,8 @@
 # Growth review: [object], [D+30, D+60, D+90 or month]
 <!-- rocket:template gate-growth-review -->
+
+<!-- Separate evidence verdict, maintain versus withdrawal, new resources and portfolio status. Record run owner and cost, customer obligations, alternative, missing proof, trigger, branches and next decider. Keep the decision date blank while pending. See reference/lifecycle.md. Apply only relevant supplemental rows and merge with existing sections. Do not copy this note. -->
+
 <!-- Launch & learn: the review (step 6, stage 7, `rocket learn`), written to the project as `decision-review.md`. In the file, say decision and rollout check, never gate or first reading. Adoption read against the threshold set before, then scale, iterate, pivot, maintain or sunset. Every entry carries a status: fact (source), hypothesis (inferred from <source>), opinion (whose). Rules: `reference/review.md`. Do not copy this comment into the deliverable. -->
 
 Project: · Decider: · Released / launched / landed (dates): · Status: [draft, in progress, awaiting inputs, ready for decision, decided, reopened]
@@ -87,3 +90,19 @@ A decision reopened by later work on the same decision (a compare, a challenge, 
 | Date | What changed | Evidence behind it |
 |---|---|---|
 | | | |
+
+## Live product review supplement
+
+| Original commitment and dated source | Actual delivery and audience | Observed outcome and denominator | Missing evidence and consequence |
+|---|---|---|---|
+| | | | |
+
+| Option over the same period | Customer dependence and risks | Future cost, obligations and owner | Incremental contribution or information |
+|---|---|---|---|
+| Maintain | | | |
+| Limited investigation | | | |
+| Change direction or extend | | | |
+| Withdraw and migrate | | | |
+
+Evidence verdict and confidence [ ] · Operating recommendation [ ] · Additional investment proposed [ ] · Portfolio tracking [ ].
+Next check [source, cohort, window, proposed owner, trigger]. If successful [ ], adverse [ ], inconclusive [ ].

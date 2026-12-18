@@ -1,10 +1,12 @@
 # readiness: stage 5, readiness and the go / no-go gate
 
+Apply [lifecycle controls](lifecycle.md) first, including the final authority and evidence check. For existing products the retrospective route takes precedence over new-launch defaults.
+
 `rocket prepare` (earlier `rocket readiness`) runs Prepare to launch (step 5, stage 5) and assembles `decision-go-no-go.md`, from [gate-go-no-go.md](../templates/gate-go-no-go.md) (a project that holds `gate-go-no-go.md` keeps it). Light for a small change (a release note, support told, who owns the rollback), complete for a new offer (billing, sales, support). The decision: go or no-go to market, with a review date if no-go. Run it with the protocol of [gates.md](gates.md). Of [objects.md](objects.md), read only the section of the project's object, and of its path when it is to buy or to partner.
 
 ## The stage
 
-**The question.** Can we actually bill, and is the field ready?
+**The question.** Can we deliver what we promised to this audience now? For a paid release, verify billing. If a gap affects only a wider rollout, distinguish that blocker from the pilot decision. Never extend approval beyond its stated scope.
 
 **Comes in with** an offer decided and a tier. **Leaves with** the framing documents, the Feature Bible structure, the thresholds, and the go / no-go gate (below).
 
